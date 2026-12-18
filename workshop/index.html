@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="คู่มือการใช้งาน AEGIS สำหรับ user, builder และ admin">
+<title>Workshop · AEGIS Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#FFFFFF; --ground:#FFFFFF; --panel:#F7F7F9; --sunk:#EFEFF2;
+  --ink:#1D1D1F; --ink-2:#55555C; --ink-3:#6B6B72;
+  --accent:#0A6CFF; --accent-deep:#0047B3; --accent-soft:#E8F1FF;
+  --line:#DCDCE1; --hair:#E8E8EC;
+  --ok:#1E7E38; --warn:#9A5800; --bad:#B8271F;
+  --ok-bg:#E7F8ED; --warn-bg:#FFF3E0; --bad-bg:#FFEBEA;
+  --ok-ln:#9AD9AF; --warn-ln:#EFC38A; --bad-ln:#F0A9A3;
+  --mark:#FFE08A; --scrim:rgba(20,20,24,.42);
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 16px 40px rgba(16,24,40,.14);
+  --display:"Instrument Sans","IBM Plex Sans Thai",-apple-system,"Segoe UI",sans-serif;
+  --body:"IBM Plex Sans Thai",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --top:56px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --paper:#141416; --ground:#101012; --panel:#19191C; --sunk:#232327;
+  --ink:#F2F2F5; --ink-2:#B1B1B8; --ink-3:#8C8C94;
+  --accent:#5AA2FF; --accent-deep:#9CC7FF; --accent-soft:#12253F;
+  --line:#34343A; --hair:#26262B;
+  --ok:#4FD173; --warn:#F3B44C; --bad:#FF6B60;
+  --ok-bg:#122A19; --warn-bg:#2C2208; --bad-bg:#2E1412;
+  --ok-ln:#2C5E39; --warn-ln:#6A5115; --bad-ln:#6E332D;
+  --mark:#6A5314; --scrim:rgba(0,0,0,.6);
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.55);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#141416; --ground:#101012; --panel:#19191C; --sunk:#232327;
+  --ink:#F2F2F5; --ink-2:#B1B1B8; --ink-3:#8C8C94;
+  --accent:#5AA2FF; --accent-deep:#9CC7FF; --accent-soft:#12253F;
+  --line:#34343A; --hair:#26262B;
+  --ok:#4FD173; --warn:#F3B44C; --bad:#FF6B60;
+  --ok-bg:#122A19; --warn-bg:#2C2208; --bad-bg:#2E1412;
+  --ok-ln:#2C5E39; --warn-ln:#6A5115; --bad-ln:#6E332D;
+  --mark:#6A5314; --scrim:rgba(0,0,0,.6);
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--top) + 20px)}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:30;height:calc(var(--top) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);
+  background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.top-in{height:var(--top);display:flex;align-items:center;gap:18px;padding-inline:16px 20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+.brand .wm{height:17px;width:auto;display:block;color:var(--ink)}
+.brand .wm .i{fill:currentColor}.brand .wm .a{fill:var(--accent)}
+.brand span{font-size:13px;color:var(--ink-3);border-left:1px solid var(--line);padding-left:10px;white-space:nowrap}
+.sbtn{display:flex;align-items:center;gap:8px;min-width:220px;height:36px;padding:0 8px 0 12px;border-radius:9px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink-3);font-size:14px;cursor:pointer;flex:0 0 auto}
+.sbtn:hover{border-color:var(--ink-3)}
+.sbtn .kb{margin-left:auto;font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--paper)}
+.iconbtn{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--ink-2);flex:0 0 auto}
+.iconbtn:hover{background:var(--sunk);color:var(--ink)}
+.menubtn{display:none}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:268px minmax(0,1fr) 224px;max-width:1440px;margin:0 auto}
+.side{--sbg:var(--ground);position:sticky;top:calc(var(--top) + env(safe-area-inset-top,0px));height:calc(100vh - var(--top) - env(safe-area-inset-top,0px));overflow:auto;
+  background:var(--sbg);border-right:1px solid var(--hair);padding:16px 12px 48px 16px;
+  overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:transparent transparent}
+.side:hover,.side:focus-within,.toc:hover{scrollbar-color:var(--line) transparent}
+.side::-webkit-scrollbar,.toc::-webkit-scrollbar{width:8px}
+.side::-webkit-scrollbar-thumb,.toc::-webkit-scrollbar-thumb{background:transparent;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+.side:hover::-webkit-scrollbar-thumb,.side:focus-within::-webkit-scrollbar-thumb,.toc:hover::-webkit-scrollbar-thumb{background-color:var(--line)}
+@media (min-width:901px){.side.fb{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}}
+.grow{flex:1 1 auto}
+.side .home{display:block;padding:5px 10px;margin:0 0 6px;border-radius:7px;text-decoration:none;color:var(--ink-2);font-size:14.5px}
+.side .home:hover{background:var(--sunk);color:var(--ink)}
+.side .home.on{background:var(--accent-soft);color:var(--accent-deep);font-weight:600}
+.side .sec{border-top:1px solid var(--hair)}
+.side .sech{position:sticky;top:-16px;z-index:1;margin:0 0 2px;padding:10px 10px 5px;background:var(--sbg);font-weight:600;font-size:14px;color:var(--ink)}
+.side .secbody{display:block;padding:0 0 8px}
+.side .sec .g{margin:0}
+.side .g{margin:0 0 18px}
+.side .g h4{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 4px 10px}
+.side .g a{display:block;padding:4px 10px;border-radius:7px;text-decoration:none;color:var(--ink-2);font-size:14px;line-height:1.45}
+.side .g a:hover{background:var(--sunk);color:var(--ink)}
+.side .g a.on{background:var(--accent-soft);color:var(--accent-deep);font-weight:600}
+main{min-width:0;padding:34px clamp(16px,4vw,56px) 110px}
+.page{max-width:760px;margin:0 auto}
+.toc{position:sticky;top:calc(var(--top) + env(safe-area-inset-top,0px));height:calc(100vh - var(--top));overflow:auto;scrollbar-width:thin;scrollbar-color:transparent transparent;overscroll-behavior:contain;padding:34px 18px 40px 6px}
+.toc h5{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px;font-weight:600}
+.toc a{display:block;font-size:13.5px;line-height:1.45;padding:4px 0 4px 12px;border-left:1px solid var(--hair);text-decoration:none;color:var(--ink-3)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.mtoc a.on{font-weight:600}
+.toc a.h3,.mtoc a.h3{padding-left:24px;font-size:13px}
+.toc a.in{color:var(--ink);border-left-color:var(--ink-3)}
+.toc .sub[hidden]{display:none}
+
+/* Thai labels: no tracking — letter-spacing splits Thai vowel/tone marks from their consonants */
+.side .g h4,.toc h5,.note>b:first-child,th{font-family:var(--body)!important;letter-spacing:0!important;text-transform:none!important;font-size:12.5px!important}
+/* ---------- page ---------- */
+.crumbs{font-size:13.5px;color:var(--ink-3);margin:0 0 10px;display:flex;gap:6px;flex-wrap:wrap}
+.crumbs a{color:var(--ink-3);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+h1{font-family:var(--display);font-size:clamp(28px,4vw,36px);line-height:1.2;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+h1:focus{outline:none}
+h2{font-family:var(--display);font-size:23px;line-height:1.35;margin:44px 0 10px;text-wrap:balance;padding-top:4px}
+h3{font-size:18px;line-height:1.45;margin:30px 0 6px;font-weight:600}
+h4{font-size:16px;margin:22px 0 4px;font-weight:600;color:var(--ink-2)}
+.content>h2:first-child{margin-top:18px}
+p{margin:0 0 14px}
+.lede{font-size:18px;color:var(--ink-2);line-height:1.7}
+ul,ol{padding-left:1.35em;margin:0 0 14px}
+li{margin:6px 0}
+code,.ui{font-family:var(--mono);font-size:.84em;background:var(--sunk);border:1px solid var(--hair);padding:1px 6px;border-radius:5px;color:var(--ink);overflow-wrap:anywhere}
+.ui{font-weight:500}
+kbd{font-family:var(--mono);font-size:.8em;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--paper)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}
+.path{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);background:var(--panel);border:1px solid var(--hair);border-radius:7px;padding:2px 9px;line-height:1.7}
+.path i{font-style:normal;color:var(--ink-3);padding:0 3px}
+.role{font-size:12.5px;font-weight:600;padding:1px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+@media (max-width:600px){.role{white-space:normal;display:inline-block;max-width:100%}}
+.role.u{border-color:var(--ok-ln);color:var(--ok);background:var(--ok-bg)}
+.role.b{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-soft)}
+.role.a{border-color:var(--warn-ln);color:var(--warn);background:var(--warn-bg)}
+.role.s{border-color:var(--bad-ln);color:var(--bad);background:var(--bad-bg)}
+.perm{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.note{border:1px solid var(--hair);background:var(--panel);border-radius:12px;padding:12px 16px;margin:18px 0}
+.note>b:first-child{display:block;font-size:12px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;color:var(--ink-3)}
+.note p:last-child,.note ul:last-child,.note ol:last-child{margin-bottom:0}
+.note.tip{border-color:var(--ok-ln);background:var(--ok-bg)}.note.tip>b:first-child{color:var(--ok)}
+.note.warn{border-color:var(--warn-ln);background:var(--warn-bg)}.note.warn>b:first-child{color:var(--warn)}
+.note.bad{border-color:var(--bad-ln);background:var(--bad-bg)}.note.bad>b:first-child{color:var(--bad)}
+ol.steps{list-style:none;counter-reset:s;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding:1px 0 16px 40px;margin:0}
+ol.steps>li p{margin:6px 0 8px}
+.next{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:24px 0 10px;padding:12px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--accent-soft)}
+.next .lbl{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.next a.go{font-weight:600;color:var(--ink)}
+.next a.map{margin-left:auto;font-size:13.5px;color:var(--ink-3)}
+.flow.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){.flow.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:3px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:12.5px;font-weight:600;display:grid;place-items:center}
+ul.checks{list-style:none;padding:0}
+ul.checks li{position:relative;padding-left:28px}
+ul.checks li::before{content:"";position:absolute;left:2px;top:.55em;width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ok)}
+.tw{overflow-x:auto;margin:12px 0 22px;border:1px solid var(--hair);border-radius:12px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
+th,td{text-align:left;vertical-align:top;padding:9px 14px;border-bottom:1px solid var(--hair)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);background:var(--panel);font-weight:600;white-space:nowrap}
+td:first-child{min-width:150px;max-width:250px}
+td p{margin:0 0 6px}td p:last-child{margin:0}
+td ul{margin:0;padding-left:1.1em}
+.st{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:0 9px;border:1px solid var(--line);white-space:nowrap;line-height:1.7}
+.st.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-ln)}
+.st.warn{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-ln)}
+.st.bad{color:var(--bad);background:var(--bad-bg);border-color:var(--bad-ln)}
+.st.info{color:var(--accent-deep);background:var(--accent-soft);border-color:var(--accent)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:16px 0 22px}
+.flow .fs{flex:1 1 110px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.flow .fs b{display:block;font-size:14.5px;line-height:1.4}
+.flow .fs span{display:block;font-size:13px;color:var(--ink-3);line-height:1.5;margin-top:3px}
+.flow .fs.hl{border-color:var(--accent);background:var(--accent-soft)}
+.flow .ar{align-self:center;color:var(--ink-3);font-family:var(--mono)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 24px}
+.card{border:1px solid var(--hair);border-radius:14px;background:var(--paper);padding:15px 16px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit}
+.card h3,.card h4{margin:6px 0 0;font-size:17px;color:var(--ink)}
+.card p{font-size:14.5px;color:var(--ink-2);margin:0;flex:1}
+.card a,.card .more{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+a.card:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.linklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px 20px;margin:6px 0 18px}
+.linklist a{padding:6px 0;border-bottom:1px solid var(--hair);text-decoration:none;font-size:15px}
+.linklist a::after{content:" →";color:var(--ink-3)}
+dl.gl{display:grid;grid-template-columns:minmax(130px,210px) 1fr;margin:10px 0 22px;border-top:1px solid var(--hair)}
+dl.gl dt,dl.gl dd{padding:9px 0;border-bottom:1px solid var(--hair);margin:0}
+dl.gl dt{font-weight:600;padding-right:16px}
+dl.gl dd{color:var(--ink-2)}
+.prompt{position:relative;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--panel);padding:12px 76px 12px 16px;margin:10px 0 16px;font-size:15.5px}
+.prompt .copy{position:absolute;right:8px;top:8px;font-size:12.5px;padding:3px 10px;border-radius:7px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+.foot{margin-top:50px;font-size:13.5px;color:var(--ink-3)}
+
+/* tabs component */
+.tabs{border:1px solid var(--hair);border-radius:12px;margin:14px 0 20px;background:var(--paper);overflow:hidden}
+.tabs [role=tablist]{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--hair);background:var(--panel);padding:0 6px;scrollbar-width:thin}
+.tabs [role=tab]{border:0;background:transparent;padding:10px 12px;font-size:14px;color:var(--ink-2);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs [role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.tabs>section{padding:14px 16px 4px}
+.tabs>section[hidden]{display:none}
+
+/* pager + mobile toc */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid var(--hair)}
+.pager a{border:1px solid var(--hair);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;line-height:1.4}
+.pager a:hover{border-color:var(--accent)}
+.pager a small{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px}
+.pager .nx{text-align:right;grid-column:2}
+.mtoc{display:none;border:1px solid var(--hair);border-radius:10px;margin:0 0 18px;padding:0 14px}
+.mtoc summary{cursor:pointer;padding:9px 0;font-size:14px;font-weight:600;color:var(--ink-2)}
+.mtoc a{display:block;font-size:14px;padding:4px 0;text-decoration:none}
+.mtoc nav{padding-bottom:10px}
+
+/* search modal */
+.smodal{position:fixed;inset:0;z-index:60;background:var(--scrim);display:flex;justify-content:center;align-items:flex-start;padding:max(8vh,16px) 16px 16px}
+.smodal[hidden]{display:none}
+.sbox{width:min(640px,100%);max-height:78vh;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.sfield{display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--hair)}
+.sfield input{flex:1;border:0;background:transparent;font:inherit;font-size:16.5px;padding:15px 0;color:var(--ink);outline:none}
+.sfield .esc{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink-3);background:var(--panel);cursor:pointer}
+.sres{overflow:auto;padding:6px}
+.sres a{display:block;padding:9px 12px;border-radius:9px;text-decoration:none;color:var(--ink)}
+.sres a[aria-selected=true],.sres a:hover{background:var(--accent-soft)}
+.sres .t{font-weight:600;font-size:15px;line-height:1.4}
+.sres .c{font-size:12.5px;color:var(--ink-3)}
+.sres .x{font-size:13.5px;color:var(--ink-2);line-height:1.5;margin-top:2px}
+.sres mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.sres .none,.sres .hint{padding:18px 14px;color:var(--ink-3);font-size:14.5px}
+.sres .hint a{display:inline;padding:0;color:var(--accent)}
+
+@media (max-width:1200px){.layout{grid-template-columns:260px minmax(0,1fr)}.toc{display:none}.mtoc{display:block}}
+@media (max-width:1100px){.sbtn{min-width:0}.sbtn .lbl{display:none}}
+@media (max-width:900px){
+  .menubtn{display:grid}
+  .brand span{display:none}
+  .top-in{gap:8px;padding-inline:8px 12px}
+  .sbtn{margin-left:auto}
+  .layout{display:block}
+  .side{--sbg:var(--paper);position:fixed;top:0;bottom:0;left:0;width:min(86vw,320px);height:100%;z-index:50;background:var(--paper);transform:translateX(-105%);
+    transition:transform .2s ease;box-shadow:var(--shadow);padding-top:calc(18px + env(safe-area-inset-top,0px))}
+  .side.open{transform:none}
+  .side .g a{padding:8px 10px}
+  .dscrim{position:fixed;inset:0;background:var(--scrim);z-index:45}
+  main{padding-top:22px}
+  dl.gl{grid-template-columns:1fr}dl.gl dt{border-bottom:0;padding-bottom:0}
+  td:first-child{min-width:120px}
+  .pager{grid-template-columns:1fr}.pager .nx{grid-column:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.content pre.term{font-family:var(--mono);font-size:13px;line-height:1.55;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--ink-3);border-radius:10px;padding:12px 14px;margin:10px 0 16px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}.content pre.term b{color:var(--ink)}
+/* ---------- screenshots ---------- */
+.shot{margin:14px 0 22px;padding:0}
+.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:zoom-in;box-shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.07)}
+.shot figcaption{font-size:13.5px;line-height:1.55;color:var(--ink-3);margin-top:8px}
+.shot figcaption .n,.callouts .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#E5243B;color:#fff;font-size:11.5px;font-weight:700;font-family:var(--body);margin:0 4px 0 0;vertical-align:1px}
+.steps>li .shot{margin:10px 0 18px}
+.callouts{list-style:none;padding:0;margin:-8px 0 20px;font-size:14.5px}
+.callouts li{margin:3px 0}
+.shots2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0 22px}
+.shots2 .shot{margin:0}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,14,.86);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+.lb .x{position:absolute;top:12px;right:16px;color:#fff;font-size:28px;line-height:1;background:transparent;border:0;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shot img{border-color:var(--line);filter:brightness(.92)}}
+:root[data-theme="dark"] .shot img{filter:brightness(.92)}
+
+/* PDF downloads (files made by tools/make-pdf.mjs) */
+.pdfbtn{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink-2);font-size:14px;text-decoration:none;flex:0 0 auto}
+.pdfbtn:hover{border-color:var(--ink-3);color:var(--ink)}
+.pdfmenu{position:relative;flex:0 0 auto}
+.pdfmenu>summary{list-style:none;cursor:pointer}
+.pdfmenu>summary::-webkit-details-marker{display:none}
+.pdfpop{position:absolute;right:0;top:calc(100% + 6px);min-width:180px;padding:6px;border:1px solid var(--line);border-radius:10px;
+  background:var(--paper);box-shadow:var(--shadow);z-index:60;display:flex;flex-direction:column}
+.pdfpop a{padding:8px 10px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:14px}
+.pdfpop a:hover,.pdfpop a:focus-visible{background:var(--sunk)}
+.pdfpop .sep{height:1px;background:var(--hair);margin:4px 6px}
+.page{position:relative}
+.pdfdl{position:absolute;top:0;right:0;display:inline-flex;align-items:center;gap:5px;font-size:13.5px;color:var(--ink-3);text-decoration:none;
+  padding:2px 0}
+.pdfdl:hover{color:var(--accent)}
+@media (max-width:1100px){.pdfbtn{padding:0 9px}.pdfbtn .lbl{display:none}}
+@media print{
+  header.top,.side,.toc,.mtoc,.pager,.pdfmenu,.pdfdl,.sbtn,.lb,.smodal{display:none!important}
+  .layout{display:block!important}
+  body,html{background:#fff!important}
+  .shot img{break-inside:avoid;max-height:120mm;width:auto;max-width:100%}
+  figure.shot,.callouts,.note,tr{break-inside:avoid}
+  h2,h3{break-after:avoid}
+}
+.cards .card .role{align-self:flex-start}.content pre{overflow-x:auto;max-width:100%}
+</style>
+
+<header class="top"><div class="top-in">
+  <button class="iconbtn menubtn" id="menuBtn" type="button" aria-label="เปิดเมนู" aria-controls="side" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="#home" aria-label="หน้าแรกของคู่มือ"><svg class="wm" viewBox="0 0 1188 176" role="img" aria-label="AEGIS"><path class="i" d="M43 175.5L42.7 175 43 174.5 43.3 174 43.5 174 43.7 174 44 174.5 44.3 175 44 175.5 43.7 176 43.5 176 43.3 176 43 175.5Z"/><path class="i" d="M171 175.5L171 175 171.5 175 172 175 172 175.5 172 176 171.5 176 171 176 171 175.5Z"/><path class="i" d="M170 173.5L170 173 170.5 173 171 173 171 173.5 171 174 170.5 174 170 174 170 173.5Z"/><path class="i" d="M45 171.5L45 171 45.5 171 46 171 46 171.5 46 172 45.5 172 45 172 45 171.5Z"/><path class="i" d="M169 171.5L169 171 169.5 171 170 171 170 171.5 170 172 169.5 172 169 172 169 171.5Z"/><path class="i" d="M47 168.5L47 168 47.5 168 48 168 48 168.5 48 169 47.5 169 47 169 47 168.5Z"/><path class="i" d="M167 168.5L167 168 167.5 168 168 168 168 168.5 168 169 167.5 169 167 169 167 168.5Z"/><path class="i" d="M165.6 166.3L165 165.7 165 165.4 165 165 165.4 165 165.7 165 166.4 165.6 167 166.3 167 166.6 167 167 166.6 167 166.1 166.9 165.6 166.3Z"/><path class="i" d="M49 165.5L49 165 49.5 165 50 165 50 165.5 50 166 49.5 166 49 166 49 165.5Z"/><path class="i" d="M51 162.5L51 162 51.5 162 52 162 52 162.5 52 163 51.5 163 51 163 51 162.5Z"/><path class="i" d="M53 159.5L53 159 53.5 159 54 159 54 159.5 54 160 53.5 160 53 160 53 159.5Z"/><path class="i" d="M161 158.5L161 158 161.5 158 162 158 162 158.5 162 159 161.5 159 161 159 161 158.5Z"/><path class="i" d="M55.1 156.7L54.9 156.5 55.2 156.2 55.4 156 56.2 156 56.9 156.1 56.9 156.5 56.9 156.9 56.1 157 55.3 157 55.1 156.7Z"/><path class="i" d="M160 156.5L160 156 160.5 156 161 156 161 156.5 161 157 160.5 157 160 157 160 156.5Z"/><path class="i" d="M313.2 155.8L313 155.7 313 116.1 313 76.5 313.7 75.7 314.5 75 384.5 75 454.5 75 455.3 75.7 456 76.5 456 81.1 456 85.7 455.5 86 455 86.3 454.9 89.1 454.9 91.9 392.5 92 330.1 92.1 330.1 116 330.1 139.9 399.5 140 468.9 140.1 468.9 148 468.9 155.9 391.1 155.9 313.3 156 313.2 155.8Z"/><path class="i" d="M638 155.5L637.7 155 635.5 155 633.3 155 633 154.5 632.7 154 631 154 629.3 154 629 153.5 628.7 153 627.5 153 626.3 153 626 152.5 625.7 152 624.5 152 623.3 152 623 151.5 622.7 151 622 151 621.3 151 621 150.5 620.7 150 619.5 150 618.3 150 618 149.5 617.7 149 617 149 616.3 149 616 148.5 615.7 148 615.1 148 614.4 148 613.5 147 612.6 146 611.9 146 611.3 146 611 145.5 610.7 145 610.1 145 609.4 145 608.5 144 607.6 143 607 143 606.5 143 604.5 141 602.5 139 602 139 601.5 139 598.2 135.8 595 132.5 595 132 595 131.5 592.5 129 590 126.5 590 126 590 125.4 589 124.5 588 123.6 588 122.9 588 122.3 587.5 122 587 121.7 587 121 587 120.3 586.5 120 586 119.7 586 119 586 118.3 585.5 118 585 117.7 585 117 585 116.3 584.5 116 584 115.7 584 115 584 114.3 583.5 114 583 113.7 583 113 583 112.3 582.5 112 582 111.7 582 111 582 110.3 581.5 110 581 109.7 581 108.5 581 107.3 580.5 107 580 106.7 580 105.5 580 104.3 579.5 104 579 103.7 579 102 579 100.3 578.5 100 578 99.7 578 97.5 578 95.3 577.5 95 577 94.7 577 82.5 577 70.3 577.5 70 578 69.7 578 67.5 578 65.3 578.5 65 579 64.7 579 63 579 61.3 579.5 61 580 60.7 580 59.5 580 58.3 580.5 58 581 57.7 581 56.5 581 55.3 581.5 55 582 54.7 582 54 582 53.3 582.5 53 583 52.7 583 51.5 583 50.3 583.5 50 584 49.7 584 49.1 584 48.4 585 47.5 586 46.6 586 45.9 586 45.3 586.5 45 587 44.7 587 44.1 587 43.4 588 42.5 589 41.6 589 41 589 40.4 590 39.5 591 38.6 591 38.1 591 37.5 595 33.5 599 29.6 599 28.8 599.1 28.1 599.8 28 600.6 28 603 25.5 605.5 23 606 23 606.6 23 607.5 22 608.4 21 609 21 609.6 21 610.5 20 611.4 19 612 19 612.6 19 613.5 18 614.4 17 615.1 17 615.7 17 616 16.5 616.3 16 617 16 617.7 16 618 15.5 618.3 15 619 15 619.7 15 620 14.5 620.3 14 621.5 14 622.7 14 623 13.5 623.3 13 624 13 624.7 13 625 12.5 625.3 12 627 12 628.7 12 629 11.5 629.3 11 630 11 630.7 11 631 10.5 631.3 10 633 10 634.7 10 635 9.5 635.3 9 637.5 9 639.7 9 640 8.5 640.3 8 698.6 8.1 756.9 8.1 756.9 16.5 756.9 24.9 698.1 24.9 639.3 25 639 25.5 638.7 26 637 26 635.3 26 635 26.5 634.7 27 633.5 27 632.3 27 632 27.5 631.7 28 630.5 28 629.3 28 629 28.5 628.7 29 628 29 627.3 29 627 29.5 626.7 30 626 30 625.3 30 625 30.5 624.7 31 624 31 623.3 31 623 31.5 622.7 32 622.1 32 621.4 32 620.5 33 619.6 34 619 34 618.4 34 617.5 35 616.6 36 616 36 615.5 36 613 38.5 610.5 41 610 41 609.5 41 608.7 41.7 608 42.5 608 43 608 43.5 606 45.5 604 47.5 604 48 604 48.6 602.5 50 601 51.4 601 52.1 601 52.7 600.5 53 600 53.3 600 54 600 54.7 599.5 55 599 55.3 599 56 599 56.7 598.5 57 598 57.3 598 58 598 58.7 597.5 59 597 59.3 597 60.5 597 61.7 596.5 62 596 62.3 596 63.5 596 64.7 595.5 65 595 65.3 595 67 595 68.7 594.5 69 594 69.3 594 71 594 72.7 593.5 73 593 73.3 593 82.5 593 91.7 593.5 92 594 92.3 594 94.5 594 96.7 594.5 97 595 97.3 595 99 595 100.7 595.5 101 596 101.3 596 102.5 596 103.7 596.5 104 597 104.3 597 105 597 105.7 597.5 106 598 106.3 598 107.4 598 108.6 599 109.5 600 110.4 600 111.1 600 111.7 600.5 112 601 112.3 601 112.9 601 113.6 602 114.5 603 115.4 603 116 603 116.6 604.5 118 606 119.4 606 120 606 120.5 608.7 123.3 611.5 126 612 126 612.5 126 614.5 128 616.5 130 617 130 617.6 130 618.5 131 619.4 132 620.1 132 620.7 132 621 132.5 621.3 133 622 133 622.7 133 623 133.5 623.3 134 624 134 624.7 134 625 134.5 625.3 135 626 135 626.7 135 627 135.5 627.3 136 628.5 136 629.7 136 630 136.5 630.3 137 631.5 137 632.7 137 633 137.5 633.3 138 635 138 636.7 138 637 138.5 637.3 139 640 139 642.7 139 643 139.5 643.3 140 692.1 139.9 740.9 139.9 740.9 116 740.9 92.1 710.5 92 680.1 91.9 680.1 84.2 680 76.5 680.7 75.7 681.5 75 719.2 75.1 756.9 75.1 756.9 115.5 756.9 155.9 697.6 155.9 638.3 156 638 155.5Z"/><path class="i" d="M886.1 155.7L886 155.4 886.1 81.8 886.1 8.1 893.8 8.1 901.5 8 902.3 8.7 903 9.5 902.9 82.7 902.9 155.9 894.6 155.9 886.2 156 886.1 155.7Z"/><path class="i" d="M1030.1 155.7L1030 155.4 1030.1 147.7 1030.1 140.1 1090.9 140.1 1151.7 140 1152 139.5 1152.3 139 1154.5 139 1156.7 139 1157 138.5 1157.3 138 1158 138 1158.7 138 1159 137.5 1159.3 137 1160 137 1160.7 137 1161 136.5 1161.3 136 1161.9 136 1162.5 136 1165.3 133.3 1168 130.5 1168 129.9 1168 129.4 1169 128.5 1170 127.6 1170 126.4 1170 125.3 1170.5 125 1171 124.7 1171 123 1171 121.3 1171.5 121 1172 120.7 1172 115.5 1172 110.3 1171.5 110 1171 109.7 1171 108.5 1171 107.3 1170.5 107 1170 106.7 1170 106 1170 105.3 1169.5 105 1169 104.7 1169 104.1 1169 103.4 1167.5 102 1166 100.6 1166 100 1166 99.5 1165.3 98.7 1164.5 98 1164 98 1163.4 98 1162.5 97 1161.6 96 1161 96 1160.4 96 1159.5 95 1158.6 94 1157.4 94 1156.3 94 1156 93.5 1155.7 93 1154 93 1152.3 93 1152 92.5 1151.7 92 1107 92 1062.3 92 1062 91.5 1061.7 91 1060 91 1058.3 91 1058 90.5 1057.7 90 1056.5 90 1055.3 90 1055 89.5 1054.7 89 1054 89 1053.3 89 1053 88.5 1052.7 88 1052 88 1051.3 88 1051 87.5 1050.7 87 1050 87 1049.3 87 1049 86.5 1048.7 86 1048.1 86 1047.4 86 1046.5 85 1045.6 84 1045.1 84 1044.5 84 1040.2 79.8 1036 75.5 1036 74.9 1036 74.4 1035 73.5 1034 72.6 1034 71.9 1034 71.3 1033.5 71 1033 70.7 1033 70 1033 69.3 1032.5 69 1032 68.7 1032 68 1032 67.3 1031.5 67 1031 66.7 1031 66 1031 65.3 1030.5 65 1030 64.7 1030 63 1030 61.3 1029.5 61 1029 60.7 1029 58.5 1029 56.3 1028.5 56 1028 55.7 1028 49.5 1028 43.3 1028.5 43 1029 42.7 1029 40.5 1029 38.3 1029.5 38 1030 37.7 1030 36.5 1030 35.3 1030.5 35 1031 34.7 1031 33.5 1031 32.3 1031.5 32 1032 31.7 1032 31 1032 30.3 1032.5 30 1033 29.7 1033 29.1 1033 28.4 1034.5 27 1036 25.6 1036 25 1036 24.5 1040.2 20.2 1044.5 16 1045.1 16 1045.7 16 1046 15.5 1046.3 15 1046.9 15 1047.6 15 1048.5 14 1049.4 13 1050.1 13 1050.7 13 1051 12.5 1051.3 12 1052 12 1052.7 12 1053 11.5 1053.3 11 1054.5 11 1055.7 11 1056 10.5 1056.3 10 1057.5 10 1058.7 10 1059 9.5 1059.3 9 1061 9 1062.7 9 1063 8.5 1063.3 8 1125.1 8.1 1186.9 8.1 1186.9 16.5 1186.9 24.9 1125.1 24.9 1063.3 25 1063 25.5 1062.7 26 1061.5 26 1060.3 26 1060 26.5 1059.7 27 1058.6 27 1057.4 27 1056.5 28 1055.6 29 1055.1 29 1054.5 29 1051.2 32.2 1048 35.5 1048 36.1 1048 36.7 1047.5 37 1047 37.3 1047 38 1047 38.7 1046.5 39 1046 39.3 1046 40 1046 40.7 1045.5 41 1045 41.3 1045 43.5 1045 45.7 1044.5 46 1044 46.3 1044 50 1044 53.7 1044.5 54 1045 54.3 1045 56.5 1045 58.7 1045.5 59 1046 59.3 1046 60 1046 60.7 1046.5 61 1047 61.3 1047 62 1047 62.7 1047.5 63 1048 63.3 1048 63.9 1048 64.6 1049 65.5 1050 66.4 1050 67 1050 67.5 1050.7 68.3 1051.5 69 1052 69 1052.6 69 1054 70.5 1055.4 72 1056.1 72 1056.7 72 1057 72.5 1057.3 73 1058.5 73 1059.7 73 1060 73.5 1060.3 74 1061.5 74 1062.7 74 1063 74.5 1063.3 75 1108 75 1152.7 75 1153 75.5 1153.3 76 1155.5 76 1157.7 76 1158 76.5 1158.3 77 1159.5 77 1160.7 77 1161 77.5 1161.3 78 1162.5 78 1163.7 78 1164 78.5 1164.3 79 1165 79 1165.7 79 1166 79.5 1166.3 80 1166.9 80 1167.6 80 1168.5 81 1169.4 82 1170 82 1170.5 82 1172.5 84 1174.5 86 1175 86 1175.5 86 1176.8 87.2 1178 88.5 1178 89 1178 89.6 1179.5 91 1181 92.4 1181 93 1181 93.6 1182 94.5 1183 95.4 1183 96.1 1183 96.7 1183.5 97 1184 97.3 1184 98 1184 98.7 1184.5 99 1185 99.3 1185 100.5 1185 101.7 1185.5 102 1186 102.3 1186 103.5 1186 104.7 1186.5 105 1187 105.3 1187 107 1187 108.7 1187.5 109 1188 109.3 1188 115.5 1188 121.7 1187.5 122 1187 122.3 1187 124.5 1187 126.7 1186.5 127 1186 127.3 1186 129 1186 130.7 1185.5 131 1185 131.3 1185 132 1185 132.7 1184.5 133 1184 133.3 1184 134 1184 134.7 1183.5 135 1183 135.3 1183 136 1183 136.7 1182.5 137 1182 137.3 1182 137.9 1182 138.6 1180.5 140 1179 141.4 1179 142 1179 142.5 1176.8 144.8 1174.5 147 1174 147 1173.4 147 1172 148.5 1170.6 150 1169.9 150 1169.3 150 1169 150.5 1168.7 151 1168.1 151 1167.4 151 1166.5 152 1165.6 153 1164.4 153 1163.3 153 1163 153.5 1162.7 154 1161.5 154 1160.3 154 1160 154.5 1159.7 155 1158.5 155 1157.3 155 1157 155.5 1156.7 156 1093.5 156 1030.2 156 1030.1 155.7Z"/><path class="i" d="M200 152.5L199.7 152 197.5 152 195.3 152 195 151.5 194.7 151 193.6 151 192.5 151 189.7 148.3 187 145.5 187 144.9 187 144.3 186.5 144 186 143.7 186 143.1 186 142.4 185 141.5 184 140.6 184 140 184 139.4 183 138.5 182 137.6 182 137 182 136.4 181 135.5 180 134.6 180 134 180 133.4 179 132.5 178 131.6 178 131 178 130.4 177 129.5 176 128.6 176 127.9 176 127.3 175.5 127 175 126.7 175 126.1 175 125.4 174 124.5 173 123.6 173 123 173 122.4 172 121.5 171 120.6 171 120 171 119.4 170 118.5 169 117.6 169 116.9 169 116.3 168.5 116 168 115.7 168 115.1 168 114.4 167 113.5 166 112.6 166 112 166 111.4 165 110.5 164 109.6 164 109 164 108.4 163 107.5 162 106.6 162 106 162 105.4 161 104.5 160 103.6 160 103 160 102.4 159 101.5 158 100.6 158 100 158 99.4 157 98.5 156 97.6 156 96.9 156 96.3 155.5 96 155 95.7 155 95.1 155 94.4 154 93.5 153 92.6 153 92 153 91.4 152 90.5 151 89.6 151 89 151 88.4 150 87.5 149 86.6 149 86 149 85.4 148 84.5 147 83.6 147 83 147 82.4 146 81.5 145 80.6 145 80 145 79.4 144 78.5 143 77.6 143 77 143 76.4 142 75.5 141 74.6 141 74 141 73.4 140 72.5 139 71.6 139 70.9 139 70.3 138.5 70 138 69.7 138 69.1 138 68.4 136.5 67 135 65.6 135 65 135 64.4 134 63.5 133 62.6 133 62 133 61.4 132 60.5 131 59.6 131 58.9 131 58.3 130.5 58 130 57.7 130 57.1 130 56.4 129 55.5 128 54.6 128 54 128 53.4 127 52.5 126 51.6 126 51 126 50.4 125 49.5 124 48.6 124 48 124 47.4 123 46.5 122 45.6 122 45 122 44.4 121 43.5 120 42.6 120 42 120 41.4 118.5 40 117 38.6 117 38 117 37.4 116 36.5 115 35.6 115 34.9 115 34.3 114.5 34 114 33.7 114 33.1 114 32.4 113 31.5 112 30.6 112 30 112 29.4 111 28.5 110 27.6 110 26.9 109.9 26.1 109 26.1 108.1 26.1 108 26.9 108 27.6 107 28.5 106 29.4 106 30 106 30.6 105 31.5 104 32.4 104 33 104 33.6 103 34.5 102 35.4 102 36 102 36.6 101 37.5 100 38.4 100 39 100 39.6 99 40.5 98 41.4 98 42 98 42.6 97 43.5 96 44.4 96 45 96 45.6 94.5 47 93 48.4 93 49 93 49.6 92 50.5 91 51.4 91 52 91 52.6 90 53.5 89 54.4 89 55 89 55.6 88 56.5 87 57.4 87 58 87 58.6 86 59.5 85 60.4 85 61 85 61.6 84 62.5 83 63.4 83 64 83 64.6 82 65.5 81 66.4 81 67 81 67.6 80 68.5 79 69.4 79 70 79 70.6 78 71.5 77 72.4 77 73 77 73.6 76 74.5 75 75.4 75 76 75 76.6 74 77.5 73 78.4 73 79 73 79.6 72 80.5 71 81.4 71 82 71 82.6 69.5 84 68 85.4 68 86 68 86.6 67 87.5 66 88.4 66 89 66 89.6 65 90.5 64 91.4 64 92 64 92.6 63 93.5 62 94.4 62 95 62 95.6 61 96.5 60 97.4 60 98 60 98.6 59 99.5 58 100.4 58 101 58 101.6 57 102.5 56 103.4 56 104 56 104.6 55 105.5 54 106.4 54 107 54 107.6 53 108.5 52 109.4 52 110 52 110.6 51 111.5 50 112.4 50 113 50 113.6 49 114.5 48 115.4 48 116 48 116.6 47 117.5 46 118.4 46 119 46 119.6 45 120.5 44 121.4 44 122 44 122.6 43 123.5 42 124.4 42 125 42 125.6 41 126.5 40 127.4 40 128 40 128.6 39 129.5 38 130.4 38 131 38 131.6 37 132.5 36 133.4 36 134 36 134.6 35 135.5 34 136.4 34 137 34 137.6 33 138.5 32 139.4 32 140 32 140.6 31 141.5 30 142.4 30 143 30 143.6 29 144.5 28 145.4 28 145.9 28 146.5 25.8 148.8 23.5 151 22.9 151 22.3 151 22 151.5 21.7 152 10.9 151.9 0.1 151.9 0 151.1 -0 150.3 0.5 150 1 149.7 1 149.1 1 148.4 2 147.5 3 146.6 3 145.9 3 145.3 3.5 145 4 144.7 4 144.1 4 143.4 5 142.5 6 141.6 6 141 6 140.4 7.5 139 9 137.6 9 137 9 136.4 10 135.5 11 134.6 11 134 11 133.4 12 132.5 13 131.6 13 131 13 130.4 14 129.5 15 128.6 15 128 15 127.4 16 126.5 17 125.6 17 125 17 124.4 18 123.5 19 122.6 19 122 19 121.4 20 120.5 21 119.6 21 119 21 118.4 22 117.5 23 116.6 23 116 23 115.4 24 114.5 25 113.6 25 113 25 112.4 26 111.5 27 110.6 27 110 27 109.4 28.5 108 30 106.6 30 106 30 105.4 31 104.5 32 103.6 32 103 32 102.4 33 101.5 34 100.6 34 100 34 99.4 35 98.5 36 97.6 36 97 36 96.4 37 95.5 38 94.6 38 94 38 93.4 39 92.5 40 91.6 40 91 40 90.4 41 89.5 42 88.6 42 88 42 87.4 43 86.5 44 85.6 44 85 44 84.4 45 83.5 46 82.6 46 82 46 81.4 47.5 80 49 78.6 49 78 49 77.4 50 76.5 51 75.6 51 75 51 74.4 52 73.5 53 72.6 53 72 53 71.4 54 70.5 55 69.6 55 69 55 68.4 56 67.5 57 66.6 57 66 57 65.4 58 64.5 59 63.6 59 63 59 62.4 60 61.5 61 60.6 61 60 61 59.4 62 58.5 63 57.6 63 57 63 56.4 64 55.5 65 54.6 65 54 65 53.4 66 52.5 67 51.6 67 51 67 50.4 68 49.5 69 48.6 69 48 69 47.4 70 46.5 71 45.6 71 45 71 44.4 72 43.5 73 42.6 73 42 73 41.4 74 40.5 75 39.6 75 39 75 38.4 76 37.5 77 36.6 77 36 77 35.4 78 34.5 79 33.6 79 33 79 32.4 80 31.5 81 30.6 81 30 81 29.4 82 28.5 83 27.6 83 27 83 26.4 84 25.5 85 24.6 85 24 85 23.4 86 22.5 87 21.6 87 21 87 20.4 88 19.5 89 18.6 89 18 89 17.4 90 16.5 91 15.6 91 15 91 14.4 92 13.5 93 12.6 93 12 93 11.4 94 10.5 95 9.6 95 9 95 8.4 96 7.5 97 6.6 97 6.1 97 5.5 98.2 4.2 99.5 3 100.1 3 100.7 3 101 2.5 101.3 2 102 2 102.7 2 103 1.5 103.3 1 104 1 104.7 1 105 0.5 105.3 0 109.5 0 113.7 0 114 0.5 114.3 1 115 1 115.7 1 116 1.5 116.3 2 116.9 2 117.5 2 120.3 4.7 123 7.5 123 8.1 123 8.7 123.5 9 124 9.3 124 9.9 124 10.6 125 11.5 126 12.4 126 13 126 13.6 127 14.5 128 15.4 128 16.1 128 16.7 128.5 17 129 17.3 129 17.9 129 18.6 130 19.5 131 20.4 131 21 131 21.6 132 22.5 133 23.4 133 24.1 133 24.7 133.5 25 134 25.3 134 25.9 134 26.6 135 27.5 136 28.4 136 29 136 29.6 137 30.5 138 31.4 138 32 138 32.6 139 33.5 140 34.4 140 35 140 35.6 141 36.5 142 37.4 142 38.1 142 38.7 142.5 39 143 39.3 143 39.9 143 40.6 144.5 42 146 43.4 146 44.1 146 44.7 146.5 45 147 45.3 147 45.9 147 46.6 148 47.5 149 48.4 149 49 149 49.6 150 50.5 151 51.4 151 52 151 52.6 152 53.5 153 54.4 153 55.1 153 55.7 153.5 56 154 56.3 154 56.9 154 57.6 155 58.5 156 59.4 156 60 156 60.6 157 61.5 158 62.4 158 63 158 63.6 159 64.5 160 65.4 160 66 160 66.6 161 67.5 162 68.4 162 69 162 69.6 163 70.5 164 71.4 164 72.1 164 72.7 164.5 73 165 73.3 165 73.9 165 74.6 166 75.5 167 76.4 167 77 167 77.6 168 78.5 169 79.4 169 80 169 80.6 170 81.5 171 82.4 171 83 171 83.6 172 84.5 173 85.4 173 86 173 86.6 174 87.5 175 88.4 175 89 175 89.6 176 90.5 177 91.4 177 92.1 177 92.7 177.5 93 178 93.3 178 93.9 178 94.6 179 95.5 180 96.4 180 97 180 97.6 181 98.5 182 99.4 182 100 182 100.6 183 101.5 184 102.4 184 103 184 103.6 185 104.5 186 105.4 186 106 186 106.6 187 107.5 188 108.4 188 109 188 109.6 189 110.5 190 111.4 190 112.1 190 112.7 190.5 113 191 113.3 191 113.9 191 114.6 192 115.5 193 116.4 193 117 193 117.6 194 118.5 195 119.4 195 120 195 120.6 196 121.5 197 122.4 197 123 197 123.6 198 124.5 199 125.4 199 126 199 126.6 200 127.5 201 128.4 201 129 201 129.6 202 130.5 203 131.4 203 132.1 203 132.7 203.5 133 204 133.3 204 133.9 204 134.6 205 135.5 206 136.4 206 137 206 137.6 207.5 139 209 140.4 209 141 209 141.6 210 142.5 211 143.4 211 144.1 211 144.7 211.5 145 212 145.3 212 145.9 212 146.6 213 147.5 214 148.4 214 149 214 149.6 215 150.5 216 151.3 216 151.7 216 152 209.6 152 203.3 152 203 152.5 202.7 153 201.5 153 200.3 153 200 152.5Z"/><path class="i" d="M313.7 24.3L313 23.5 313 16.5 313 9.5 313.7 8.7 314.5 8 391.7 8.1 468.9 8.1 468.9 16.5 468.9 24.9 391.6 24.9 314.4 25 313.7 24.3Z"/><path class="a" d="M44.2 175.8L44 175.7 44 174.5 44 173.4 45 172.5 46 171.6 46 171 46 170.4 47 169.5 48 168.6 48 168 48 167.4 49 166.5 50 165.6 50 165 50 164.4 51 163.5 52 162.6 52 162 52 161.4 53 160.5 54 159.6 54 159 54 158.5 54.7 157.7 55.5 157 56.1 157 56.7 157 57 156.5 57.3 156 108.4 156 159.5 156 160.3 156.7 161 157.5 161 158 161 158.6 162 159.5 163 160.4 163 161.1 163 161.7 163.5 162 164 162.3 164 163 164 163.7 164.5 164 165 164.3 165 164.9 165 165.6 166 166.5 167 167.4 167 168 167 168.6 168 169.5 169 170.4 169 171.1 169 171.7 169.5 172 170 172.3 170 173 170 173.7 170.5 174 171 174.3 171 175.1 170.9 175.9 107.6 175.9 44.3 176 44.2 175.8Z"/></svg><span>Workshop</span></a>
+  <span class="grow"></span>
+  <button class="sbtn" id="sbtn" type="button" aria-label="ค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span class="lbl">ค้นหา…</span><span class="kb" id="kbhint">Ctrl K</span></button>
+  
+  <button class="iconbtn" id="themeBtn" type="button" aria-label="สลับโหมดสว่าง/มืด">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+</div></header>
+
+<div class="layout">
+  <aside class="side" id="side" aria-label="สารบัญของหมวด">
+    <a class="home" href="#home" data-p="home">หน้าแรก</a><div class="sec" data-tab="start"><h4 class="sech">เริ่มต้น</h4><div class="secbody"><div class="g"><a href="#prepare" data-p="prepare">ก่อนวันงาน: เตรียมเครื่อง</a></div></div></div><div class="sec" data-tab="day"><h4 class="sech">วัน workshop</h4><div class="secbody"><div class="g"><a href="#step-signin" data-p="step-signin">1 · Sign in และเปิด Store</a><a href="#step-create" data-p="step-create">2 · สร้าง app</a><a href="#step-build" data-p="step-build">3 · ให้ AI เขียน app</a><a href="#step-submit" data-p="step-submit">4 · ส่งขึ้นทดสอบ</a><a href="#step-golive" data-p="step-golive">5 · ขอ go-live</a><a href="#prompts" data-p="prompts">ไอเดีย app + คำสั่ง</a></div></div></div><div class="sec" data-tab="org"><h4 class="sech">ผู้จัดและ IT</h4><div class="secbody"><div class="g"><a href="#admin" data-p="admin">สำหรับผู้จัด / admin</a><a href="#help" data-p="help">ติดปัญหา</a><a href="#it" data-p="it">สำหรับทีม IT</a></div></div></div><div class="sec"><h4 class="sech">คู่มือฉบับเต็ม</h4><div class="secbody"><div class="g"><a href="../index.html">เปิดคู่มือการใช้งาน ↗</a></div></div></div>
+  </aside>
+  <main id="main">
+<article class="page" data-page="home"><h1 tabindex="-1">Workshop: สร้าง app แรกด้วย AI</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<p class="lede">คู่มือวัน workshop ของ บริษัทของคุณ: สร้าง app แรกด้วย AI ตั้งแต่ sign in จนขอขึ้นใช้งานจริง ทำตามทีละหน้า</p>
+<h2 id="home-path">วันนี้ทำอะไร</h2>
+<div class="flow" role="list">
+  <div class="fs" role="listitem"><b>1 Sign in</b><span>เข้า store</span></div><div class="ar" aria-hidden="true">→</div>
+  <div class="fs" role="listitem"><b>2 สร้าง app</b><span>ตั้งชื่อใน Console</span></div><div class="ar" aria-hidden="true">→</div>
+  <div class="fs hl" role="listitem"><b>3 ให้ AI เขียน</b><span>พิมพ์บอกเป็นภาษาไทย</span></div><div class="ar" aria-hidden="true">→</div>
+  <div class="fs" role="listitem"><b>4 ส่ง + ทดสอบ</b><span>ขึ้น Staging</span></div><div class="ar" aria-hidden="true">→</div>
+  <div class="fs hl" role="listitem"><b>5 ขอ go-live</b><span>admin อนุมัติ</span></div>
+</div>
+<h2 id="home-who">เริ่มตรงไหน</h2>
+<div class="cards home">
+  <a class="card" href="#prepare"><span class="role u">ก่อนวันงาน</span><h3>เตรียมเครื่อง</h3><p>สิ่งที่ต้องมีในเครื่องก่อนมา workshop</p><span class="more">เช็กลิสต์ →</span></a>
+  <a class="card" href="#step-signin"><span class="role b">ผู้เข้าร่วม</span><h3>เริ่ม workshop</h3><p>ทำตาม 5 ขั้นในวันงาน</p><span class="more">ขั้นที่ 1 →</span></a>
+  <a class="card" href="#prompts"><span class="role b">ผู้เข้าร่วม</span><h3>ไอเดีย app + คำสั่ง</h3><p>คัดลอกไปพิมพ์ให้ AI ได้เลย</p><span class="more">ดูไอเดีย →</span></a>
+  <a class="card" href="#admin"><span class="role a">admin</span><h3>สำหรับผู้จัด / admin</h3><p>ตั้งค่า store ก่อนวันงาน และงานอนุมัติ</p><span class="more">เตรียม store →</span></a>
+  <a class="card" href="#help"><span class="role u">ทุกคน</span><h3>ติดปัญหา</h3><p>อาการที่เจอบ่อยและวิธีแก้</p><span class="more">ดูวิธีแก้ →</span></a>
+  <a class="card" href="#it"><span class="role a">IT</span><h3>สำหรับทีม IT</h3><p>ระบบอยู่ที่ไหน ข้อมูลเก็บยังไง ปลอดภัยไหม</p><span class="more">อ่าน →</span></a>
+</div>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><span></span><a class="nx" href="#prepare"><small>ถัดไป →</small>ก่อนวันงาน: เตรียมเครื่อง</a></nav></article>
+<article class="page" data-page="prepare" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>เริ่มต้น</span></nav><h1 tabindex="-1">ก่อนวันงาน: เตรียมเครื่อง</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<p class="lede">ทำให้เสร็จก่อนวันงาน วันจริงจะได้เริ่มสร้าง app ได้ทันที</p>
+<ol class="steps">
+  <li><b>Notebook ของตัวเอง</b> Mac หรือ Windows ต่อ internet ได้</li>
+  <li><b>บัญชีของบริษัท</b> sign in ด้วยบัญชี Google ของบริษัท ต้องอยู่ในรายชื่อสมาชิกของ store (admin เพิ่มให้)</li>
+  <li><b>ติดตั้ง Node.js รุ่น 18 ขึ้นไป</b> ดาวน์โหลดจาก nodejs.org เช็กด้วยคำสั่ง <code>node --version</code></li>
+  <li><b>ติดตั้ง AI coding agent หนึ่งตัว</b> เช่น Claude Code, Google Antigravity, Cursor หรือ Codex พร้อม sign in บัญชีของ agent</li>
+  <li><b>ลองเปิด</b> <code>appstore.company.co.th</code> ใน browser ให้เห็นหน้า sign in</li>
+</ol>
+<div class="note warn"><b>ยังไม่มี AI agent</b><p>ขอ link ติดตั้งและบัญชีจาก admin ของ store ก่อนวันงาน</p></div>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#home"><small>← ก่อนหน้า</small>หน้าแรก</a><a class="nx" href="#step-signin"><small>ถัดไป →</small>1 · Sign in และเปิด Store</a></nav></article>
+<article class="page" data-page="step-signin" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>วัน workshop</span></nav><h1 tabindex="-1">1 · Sign in และเปิด Store</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<p class="lede">เปิด <code>appstore.company.co.th</code> แล้ว sign in ด้วยบัญชี Google ของบริษัท</p>
+<ol class="steps">
+  <li><b>เปิด store</b> แล้วกดปุ่ม sign in<figure class="shot"><img width="460" height="298" src="../img/signin/google-01-card.webp" alt="กล่อง sign in ของ AEGIS Store" loading="lazy"></figure></li>
+  <li><b>ยอมรับเงื่อนไขการใช้งาน</b> ครั้งแรกครั้งเดียว</li>
+  <li><b>เห็นหน้า Store</b> ลองค้นและเปิด app ที่มีอยู่<figure class="shot"><img width="1280" height="600" src="../img/store/shelves.webp" alt="หน้า Store แสดง app แบ่งเป็นหมวด" loading="lazy"></figure></li>
+</ol>
+<div class="note"><b>เห็นข้อความว่าไม่มีสิทธิ์</b><p>บอกผู้จัดให้เพิ่มคุณเป็นสมาชิกของ store</p></div>
+<div class="note tip"><b>อ่านเพิ่มในคู่มือ</b><p><a href="../index.html#signin">Sign in</a> · <a href="../index.html#store">Store</a></p></div>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#prepare"><small>← ก่อนหน้า</small>ก่อนวันงาน: เตรียมเครื่อง</a><a class="nx" href="#step-create"><small>ถัดไป →</small>2 · สร้าง app</a></nav></article>
+<article class="page" data-page="step-create" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>วัน workshop</span></nav><h1 tabindex="-1">2 · สร้าง app</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<p class="lede">ลงทะเบียน app ใน Console ใช้เวลา 1 นาที</p>
+<ol class="steps">
+  <li><b>กด Console</b> มุมขวาบน แล้วกด <span class="ui">Create App</span></li>
+  <li><b>ตั้งชื่อ</b> ใน <span class="ui">App name</span> เช่น Equipment Loans · ช่อง <span class="ui">Short name</span> สร้างให้เอง<figure class="shot"><img width="651" height="257" src="../img/build-start/create-name.webp" alt="ฟอร์มตั้งชื่อ app และ short name" loading="lazy"></figure></li>
+  <li><b>เลือก team</b> แล้วกดสร้าง<figure class="shot"><img width="700" height="332" src="../img/build-start/create-submit.webp" alt="ปุ่มสร้าง app" loading="lazy"></figure></li>
+</ol>
+<div class="note warn"><b>short name เปลี่ยนไม่ได้</b><p>เป็นที่อยู่ถาวรของ app ใช้ a–z, 0–9 และขีด (-) ส่วนชื่อที่แสดงแก้ได้ตลอด</p></div>
+<div class="note tip"><b>อ่านเพิ่มในคู่มือ</b><p><a href="../index.html#build-start">เริ่มสร้าง app</a></p></div>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#step-signin"><small>← ก่อนหน้า</small>1 · Sign in และเปิด Store</a><a class="nx" href="#step-build"><small>ถัดไป →</small>3 · ให้ AI เขียน app</a></nav></article>
+<article class="page" data-page="step-build" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>วัน workshop</span></nav><h1 tabindex="-1">3 · ให้ AI เขียน app</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<p class="lede">โหลด kit เปิดใน AI agent แล้วพิมพ์บอกว่าอยากได้อะไร</p>
+<ol class="steps">
+  <li><b>กด Download the kit</b> ใน tab <span class="ui">Get started</span> ของ app<figure class="shot"><img width="1030" height="373" src="../img/build-start/app-get-started-chat.webp" alt="tab Get started ของ app ที่มีปุ่ม Download the kit" loading="lazy"></figure></li>
+  <li><b>แตกไฟล์ zip</b> แล้วเปิดโฟลเดอร์ของ app ใน AI agent</li>
+  <li><b>พิมพ์อะไรก็ได้</b> บรรทัดแรกที่ agent ตอบต้องเป็น<pre class="term">AEGIS builder kit · Equipment Loans · พร้อมแล้ว</pre></li>
+  <li><b>บอกว่าอยากได้ app แบบไหน</b><div class="prompt">สร้าง app บันทึกการยืม-คืนอุปกรณ์สำนักงาน มีฟอร์มบันทึกว่าใครยืมอะไร คืนวันไหน และตารางของที่ยังไม่คืน กดปุ่ม "คืนแล้ว" เพื่อปิดรายการ</div></li>
+  <li><b>ลองเปิดดู</b><div class="prompt">เปิด app ให้ดูในเบราว์เซอร์หน่อย</div><figure class="shot"><img width="1280" height="420" src="../img/kit-workflow/local-preview.webp" alt="app เปิดบนเครื่องตัวเองใน browser" loading="lazy"></figure>ข้อมูลที่กรอกตอนนี้อยู่ในเครื่องคุณเท่านั้น</li>
+  <li><b>แก้จนพอใจ</b> พิมพ์บอกต่อ เช่น "เพิ่มช่องเบอร์โทร" แล้ว reload หน้า</li>
+</ol>
+<div class="note"><b>ไม่เห็นบรรทัด "พร้อมแล้ว"</b><p>มักเปิดโฟลเดอร์สูงไปหนึ่งชั้น ให้เปิดโฟลเดอร์ข้างในที่มีไฟล์ของ app</p></div>
+<div class="note tip"><b>อ่านเพิ่มในคู่มือ</b><p><a href="../index.html#kit-start">เริ่มใช้ Builder Kit</a> · <a href="../index.html#kit-start-preview">ลองเปิด app ในเครื่อง</a></p></div>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#step-create"><small>← ก่อนหน้า</small>2 · สร้าง app</a><a class="nx" href="#step-submit"><small>ถัดไป →</small>4 · ส่งขึ้นทดสอบ</a></nav></article>
+<article class="page" data-page="step-submit" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>วัน workshop</span></nav><h1 tabindex="-1">4 · ส่งขึ้นทดสอบ</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<p class="lede">สั่ง agent ส่ง app store ตรวจ code อัตโนมัติ แล้วขึ้น Staging ให้ลองใช้</p>
+<ol class="steps">
+  <li><b>สั่งส่ง</b><div class="prompt">ส่ง app</div>agent เตรียมบันทึกการเปลี่ยนแปลงให้ และขอ sign in ครั้งแรกครั้งเดียว</li>
+  <li><b>รอตรวจ code</b> สถานะเป็น Scanning<figure class="shot"><img width="1018" height="163" src="../img/kit-workflow/scan-running.webp" alt="สถานะกำลังตรวจ code" loading="lazy"></figure></li>
+  <li><b>ขึ้น Staging</b> กดเปิด version ทดสอบ<figure class="shot"><img width="1018" height="238" src="../img/kit-workflow/after-submit.webp" alt="หน้า app หลังส่งสำเร็จ อยู่บน Staging" loading="lazy"></figure></li>
+  <li><b>ชวนเพื่อนลอง</b> เพิ่ม tester ใน tab <span class="ui">Testing</span> แล้วส่ง link ให้<figure class="shot"><img width="1018" height="491" src="../img/kit-workflow/testing-tab.webp" alt="tab Testing สำหรับเพิ่ม tester" loading="lazy"></figure></li>
+</ol>
+<div class="note warn"><b>ตรวจไม่ผ่าน</b><p>คัดลอกเหตุผลจากหน้า app ไปให้ agent พิมพ์ว่า "แก้ตามนี้แล้วส่งใหม่"</p></div>
+<div class="note tip"><b>อ่านเพิ่มในคู่มือ</b><p><a href="../index.html#kit-workflow-submit">ส่งขึ้น Staging</a> · <a href="../index.html#kit-workflow-testing">ทดสอบบน Staging</a></p></div>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#step-build"><small>← ก่อนหน้า</small>3 · ให้ AI เขียน app</a><a class="nx" href="#step-golive"><small>ถัดไป →</small>5 · ขอ go-live</a></nav></article>
+<article class="page" data-page="step-golive" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>วัน workshop</span></nav><h1 tabindex="-1">5 · ขอ go-live</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<p class="lede">ทดสอบพอใจแล้ว ขอให้ admin อนุมัติขึ้นใช้งานจริง</p>
+<ol class="steps">
+  <li><b>กด Request go-live</b> ใน tab <span class="ui">Overview</span></li>
+  <li><b>เลือกว่าใครเห็น app</b> Everyone (ทุกคนใน team) หรือ Handpicked (เลือกเอง)<figure class="shot"><img width="760" height="437" src="../img/app-page/golive-02-dialog.webp" alt="หน้าต่าง Request go-live เลือกผู้เห็น app" loading="lazy"></figure></li>
+  <li><b>รอ admin อนุมัติ</b> ได้ email เมื่อ app live<figure class="shot"><img width="940" height="210" src="../img/app-page/golive-03-requested.webp" alt="สถานะ Go-live requested รอ admin" loading="lazy"></figure></li>
+</ol>
+<div class="note tip"><b>เสร็จแล้ว</b><p>app ของคุณอยู่ใน Store ให้เพื่อนร่วมงานเปิดใช้ได้ อยากแก้ต่อ: แก้ในโฟลเดอร์เดิม แล้วทำขั้น 4–5 อีกครั้ง</p></div>
+<div class="note tip"><b>อ่านเพิ่มในคู่มือ</b><p><a href="../index.html#kit-workflow-golive">ขอ go-live</a> · <a href="../index.html#app-page">App page</a></p></div>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#step-submit"><small>← ก่อนหน้า</small>4 · ส่งขึ้นทดสอบ</a><a class="nx" href="#prompts"><small>ถัดไป →</small>ไอเดีย app + คำสั่ง</a></nav></article>
+<article class="page" data-page="prompts" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>วัน workshop</span></nav><h1 tabindex="-1">ไอเดีย app + คำสั่ง</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content"><p class="lede">เลือกหนึ่งอัน คัดลอกไปพิมพ์ให้ AI แล้วค่อยปรับให้ตรงงานของคุณ</p><h2 id="idea-0">ขอลา <small style="font-weight:400;color:var(--ink-3)">· HR</small></h2><div class="prompt">สร้าง app ขอลา พนักงานกรอกประเภทการลา วันที่ เหตุผล หัวหน้าเห็นรายการรออนุมัติ กดอนุมัติหรือไม่อนุมัติได้ และแต่ละคนดูประวัติการลาของตัวเองได้</div><h2 id="idea-1">ยืม-คืนอุปกรณ์ <small style="font-weight:400;color:var(--ink-3)">· Admin</small></h2><div class="prompt">สร้าง app บันทึกการยืม-คืนอุปกรณ์สำนักงาน มีฟอร์มบันทึกว่าใครยืมอะไร คืนวันไหน และตารางของที่ยังไม่คืน กดปุ่ม "คืนแล้ว" เพื่อปิดรายการ</div><h2 id="idea-2">นับสต็อก <small style="font-weight:400;color:var(--ink-3)">· คลังสินค้า</small></h2><div class="prompt">สร้าง app นับสต็อก มีรายการสินค้า จำนวนคงเหลือ ปุ่มรับเข้าและเบิกออก แจ้งเตือนสีแดงเมื่อของต่ำกว่าจำนวนขั้นต่ำ และ export เป็น Excel ได้</div><h2 id="idea-3">จองห้องประชุม <small style="font-weight:400;color:var(--ink-3)">· ทุกแผนก</small></h2><div class="prompt">สร้าง app จองห้องประชุม แสดงตารางรายสัปดาห์ของแต่ละห้อง เลือกช่วงเวลาที่ว่างแล้วจอง ห้ามจองซ้อน และยกเลิกการจองของตัวเองได้</div><h2 id="idea-4">เบิกค่าใช้จ่าย <small style="font-weight:400;color:var(--ink-3)">· บัญชี</small></h2><div class="prompt">สร้าง app เบิกค่าใช้จ่าย กรอกรายการ จำนวนเงิน แนบรูปใบเสร็จ ฝ่ายบัญชีเห็นรายการรอตรวจ และสรุปยอดรายเดือนแยกตามแผนก</div><h2 id="idea-5">แจ้งซ่อม <small style="font-weight:400;color:var(--ink-3)">· อาคาร / IT</small></h2><div class="prompt">สร้าง app แจ้งซ่อม กรอกปัญหา สถานที่ แนบรูป ทีมช่างเห็นรายการ เปลี่ยนสถานะ รับเรื่อง กำลังซ่อม เสร็จแล้ว ผู้แจ้งติดตามสถานะได้</div>
+<h2 id="idea-tips">พิมพ์ยังไงให้ได้ผลดี</h2>
+<div class="cards">
+  <div class="card"><h3>บอกว่าใครใช้</h3><p>"พนักงานกรอก หัวหน้าอนุมัติ"</p></div>
+  <div class="card"><h3>บอกข้อมูลที่ต้องเก็บ</h3><p>"ชื่อ วันที่ จำนวนเงิน รูปใบเสร็จ"</p></div>
+  <div class="card"><h3>แก้ทีละเรื่อง</h3><p>เปิดดูก่อน แล้วค่อยสั่งเพิ่มทีละอย่าง</p></div>
+</div>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#step-golive"><small>← ก่อนหน้า</small>5 · ขอ go-live</a><a class="nx" href="#admin"><small>ถัดไป →</small>สำหรับผู้จัด / admin</a></nav></article>
+<article class="page" data-page="admin" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>ผู้จัดและ IT</span></nav><h1 tabindex="-1">สำหรับผู้จัด / admin</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<p class="lede">ตั้งค่าให้เสร็จก่อนวันงาน วันจริงจะได้ไม่ติด</p>
+<h2 id="ad-before">ก่อนวันงาน</h2>
+<ol class="steps">
+  <li><b>เพิ่มผู้เข้าร่วมเป็นสมาชิก</b> ใน Console → Members</li>
+  <li><b>ใส่ผู้เข้าร่วมใน team</b> app ที่สร้างจะสังกัด team นั้น</li>
+  <li><b>ตั้ง AI ของ store</b> ถ้า app ไหนจะใช้ AI ใน app (ไม่จำเป็นสำหรับการสร้าง app)</li>
+  <li><b>ส่งเช็กลิสต์เตรียมเครื่อง</b> ให้ผู้เข้าร่วมล่วงหน้า (หน้า <a href="#prepare">ก่อนวันงาน</a>)</li>
+</ol>
+<h2 id="ad-day">ในวันงาน</h2>
+<div class="cards">
+  <div class="card"><h3>อนุมัติ go-live</h3><p>คำขอเข้าคิวใน Console → Reviews เปิดดู version บน Staging ก่อนอนุมัติ</p></div>
+  <div class="card"><h3>อนุมัติคำขออื่น</h3><p>app ที่ขอใช้ AI, server code หรือข้อมูลของ app อื่น รอ admin อนุมัติ</p></div>
+  <div class="card"><h3>ดูภาพรวม</h3><p>Admin overview แสดง app ใหม่และสิ่งที่รอจัดการ</p></div>
+</div>
+<div class="note tip"><b>อ่านเพิ่มในคู่มือ</b><p><a href="../index.html#members">Members</a> · <a href="../index.html#reviews">Reviews</a> · <a href="../index.html#admin-overview">Admin overview</a></p></div>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#prompts"><small>← ก่อนหน้า</small>ไอเดีย app + คำสั่ง</a><a class="nx" href="#help"><small>ถัดไป →</small>ติดปัญหา</a></nav></article>
+<article class="page" data-page="help" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>ผู้จัดและ IT</span></nav><h1 tabindex="-1">ติดปัญหา</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<p class="lede">อาการที่เจอบ่อยในวัน workshop</p>
+<div class="tw"><table class="wide"><thead><tr><th>อาการ</th><th>แก้ยังไง</th></tr></thead><tbody>
+<tr><td>sign in แล้วขึ้นว่าไม่มีสิทธิ์</td><td>ให้ admin เพิ่มเป็นสมาชิกของ store</td></tr>
+<tr><td>agent ไม่ขึ้นบรรทัด "พร้อมแล้ว"</td><td>เปิดโฟลเดอร์ผิดชั้น เปิดโฟลเดอร์ข้างในที่มีไฟล์ของ app</td></tr>
+<tr><td><code>This tool needs Node 18 or newer</code></td><td>ติดตั้ง Node.js รุ่นใหม่จาก nodejs.org แล้วเปิด agent ใหม่</td></tr>
+<tr><td>ตรวจ code ไม่ผ่าน</td><td>คัดลอกเหตุผลให้ agent พิมพ์ "แก้ตามนี้แล้วส่งใหม่"</td></tr>
+<tr><td>admin ไม่อนุมัติ (Rejected)</td><td>อ่านเหตุผลใน tab Overview ให้ agent แก้ แล้วส่งใหม่</td></tr>
+<tr><td>เปิด app แล้วขึ้น 403</td><td>ยังไม่มีสิทธิ์เปิด app นั้น ขอจาก builder ของ app</td></tr>
+<tr><td>short name ใช้ไม่ได้</td><td>มีคนใช้แล้ว หรือมีตัวอักษรที่ไม่อนุญาต ลองชื่ออื่น</td></tr>
+</tbody></table></div>
+<div class="note tip"><b>อ่านเพิ่มในคู่มือ</b><p><a href="../index.html#reference">Reference</a> · <a href="../index.html#kit-workflow">ส่ง version</a></p></div></div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#admin"><small>← ก่อนหน้า</small>สำหรับผู้จัด / admin</a><a class="nx" href="#it"><small>ถัดไป →</small>สำหรับทีม IT</a></nav></article>
+<article class="page" data-page="it" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>ผู้จัดและ IT</span></nav><h1 tabindex="-1">สำหรับทีม IT</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<p class="lede">ระบบทั้งหมดอยู่ใน Google Cloud project ของบริษัทเอง</p>
+<div class="flow g4" role="list">
+  <div class="fs" role="listitem"><b>ข้อมูล store</b><span>Firestore (NoSQL)</span></div>
+  <div class="fs hl" role="listitem"><b>ข้อมูล app</b><span>PostgreSQL (SQL) 1 database ต่อ app</span></div>
+  <div class="fs" role="listitem"><b>ไฟล์</b><span>Cloud Storage</span></div>
+  <div class="fs" role="listitem"><b>code</b><span>GitLab</span></div>
+</div>
+<div class="cards">
+  <div class="card"><h3>app ไม่ถือ key</h3><p>รหัส database และ AI key อยู่ฝั่ง store ทั้งหมด</p></div>
+  <div class="card"><h3>ตรวจก่อนใช้</h3><p>ตรวจ code อัตโนมัติ + admin อนุมัติทุก version</p></div>
+  <div class="card"><h3>Backup</h3><p>ย้อนข้อมูลได้ 7 วัน · region สิงคโปร์</p></div>
+</div>
+<p><a class="more" href="architecture.html">อ่านเอกสารสถาปัตยกรรมระบบฉบับเต็ม →</a></p>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#help"><small>← ก่อนหน้า</small>ติดปัญหา</a></nav></article>
+  </main>
+  <aside class="toc" id="toc" aria-label="ในหน้านี้"></aside>
+</div>
+
+<div class="smodal" id="smodal" hidden role="dialog" aria-modal="true" aria-label="ค้นหา">
+  <div class="sbox">
+    <div class="sfield">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="sq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">คำค้นหา</label>
+      <input id="sq" type="search" autocomplete="off" placeholder="ค้นหา เช่น sign in, ส่ง app, go-live" aria-controls="sres">
+      <button class="esc" id="sclose" type="button">Esc</button>
+    </div>
+    <div class="sres" id="sres" role="listbox"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var PAGES={"home": {"tab": "start", "title": "หน้าแรก", "crumb": "เริ่มต้น"}, "prepare": {"tab": "start", "title": "ก่อนวันงาน: เตรียมเครื่อง", "crumb": "เริ่มต้น"}, "step-signin": {"tab": "day", "title": "1 · Sign in และเปิด Store", "crumb": "วัน workshop"}, "step-create": {"tab": "day", "title": "2 · สร้าง app", "crumb": "วัน workshop"}, "step-build": {"tab": "day", "title": "3 · ให้ AI เขียน app", "crumb": "วัน workshop"}, "step-submit": {"tab": "day", "title": "4 · ส่งขึ้นทดสอบ", "crumb": "วัน workshop"}, "step-golive": {"tab": "day", "title": "5 · ขอ go-live", "crumb": "วัน workshop"}, "prompts": {"tab": "day", "title": "ไอเดีย app + คำสั่ง", "crumb": "วัน workshop"}, "admin": {"tab": "org", "title": "สำหรับผู้จัด / admin", "crumb": "ผู้จัดและ IT"}, "help": {"tab": "org", "title": "ติดปัญหา", "crumb": "ผู้จัดและ IT"}, "it": {"tab": "org", "title": "สำหรับทีม IT", "crumb": "ผู้จัดและ IT"}}, ANCH={}, GLOSS={"ร้านแอปภายในองค์กร": "internal app store", "ผู้สร้างแอป": "builder", "ผู้ร่วมสร้าง": "builder", "ผู้สร้าง": "builder", "ซูเปอร์แอดมิน": "super admin", "แอดมิน": "admin", "ผู้ทดสอบ": "tester", "บุคคลภายนอก": "external user", "ผู้ช่วย AI": "AI agent", "ผู้ช่วย": "agent", "โค้ดฝั่งเซิร์ฟเวอร์": "server code", "อีเมลแจ้งเตือน": "notification email", "งานตั้งเวลา": "scheduled job", "ชุดข้อมูลอ้างอิง": "reference dataset", "ชุดข้อมูล": "dataset", "ชุดเครื่องมือ": "Builder Kit", "แอปเดสก์ท็อป": "desktop app", "เว็บแอป": "web app", "เว็บไซต์": "website", "แอปพลิเคชัน": "application", "หน้าร้าน": "Store", "ทีมย่อย": "sub-team", "ทีมแม่": "parent team", "ทีมพี่น้อง": "sibling team", "ทีมบนสุด": "top-level team", "ทีมรวม": "root team", "แอป": "app", "ร้าน": "store", "ทีม": "team", "เวอร์ชัน": "version", "ไฟล์แนบ": "attachment", "ไฟล์": "file", "อีเมล": "email", "โค้ด": "code", "แท็บ": "tab", "สแกน": "scan", "เข้าสู่ระบบ": "sign in", "ออกจากระบบ": "sign out", "ล็อกอิน": "login", "ลิงก์": "link", "โควต้า": "quota", "เซิร์ฟเวอร์": "server", "โฟลเดอร์": "folder", "รหัสผ่าน": "password", "รหัสลับ": "secret", "เมนู": "menu", "คำสั่ง": "command", "โมเดล": "model", "เบราว์เซอร์": "browser", "แชร์": "share", "ดาวน์โหลด": "download", "อัปโหลด": "upload", "อัปเดต": "update", "ฐานข้อมูล": "database", "สวิตช์": "switch", "แดชบอร์ด": "dashboard", "การ์ด": "card", "คีย์": "key", "เครดิต": "credits", "คอลัมน์": "column", "โลโก้": "logo", "ไอคอน": "icon", "ไซต์": "site", "แชต": "chat", "เว็บ": "web", "คลิกขวา": "right-click", "ดับเบิลคลิก": "double-click", "คลิก": "click", "รีเซ็ต": "reset", "ฟอร์ม": "form", "โหมด": "mode", "ฟีเจอร์": "feature", "ไลบรารี": "library", "รีเฟรช": "refresh", "ชิป": "chip", "ไดรฟ์": "drive", "ส่วนขยาย": "extension", "เทอร์มินัล": "terminal", "โดเมน": "domain", "เมาส์": "mouse", "เดสก์ท็อป": "desktop", "สเปรดชีต": "spreadsheet", "ชีต": "sheet", "ป๊อปอัป": "popup", "ลูป": "loop", "แพลตฟอร์ม": "platform", "พอร์ทัล": "portal", "เกตเวย์": "gateway", "อินเทอร์เน็ต": "internet", "ไอที": "IT", "คอนโซล": "console", "รัน": "run", "โหลด": "load", "เช็ก": "check", "อาร์กิวเมนต์": "argument", "โฮสต์": "host", "คิว": "queue", "เข้ารหัส": "encrypted", "คอมพิวเตอร์": "computer", "ดิสก์": "disk", "โปรแกรมเมอร์": "programmer", "รีสตาร์ท": "restart", "แบรนด์": "brand", "บั๊ก": "bug", "ฟอนต์": "font", "วงจรชีวิตของ app": "app lifecycle", "วงจรชีวิต": "lifecycle", "สภาพแวดล้อม": "environment", "ประเภท app": "app type", "สถานะของ app": "app status", "อนุมัติอัตโนมัติ": "auto-approve", "สิทธิ์": "permission", "บทบาท": "role", "สถานะ": "status", "ค่าเริ่มต้น": "default", "ข้อจำกัดการเรียกใช้": "rate limit", "ขีดจำกัด": "limit", "ข้อจำกัด": "limit", "คำขอ": "request", "ความสามารถขั้นสูง": "advanced capabilities", "ความสามารถของ app": "app capabilities", "รายการความสามารถ": "capability list", "ความสามารถ": "capability", "หมวดหมู่": "category", "ตัวกรอง": "filter", "กรอง": "filter", "ช่องค้นหา": "search box", "ค้นหา": "search", "ช่องกรอกข้อมูล": "form field", "ประวัติ version": "version history", "ประวัติการ scan": "scan history", "ผลการ scan ความปลอดภัย": "security scan result", "ผลการ scan": "scan result", "ผล scan": "scan result", "scan ความปลอดภัย": "security scan", "การใช้งานและ quota": "usage และ quota", "การเชื่อมต่อ": "connection", "ผู้ให้บริการ": "provider", "ขอบเขต": "scope", "ตัวชี้วัด": "measure", "สรุปการเปลี่ยนแปลง": "change summary", "เขตเวลา": "time zone", "ข้อผิดพลาด": "error", "ข้อมูลทดสอบ": "test data", "ข้อมูลอ้างอิง": "reference data", "ช่องโหว่": "vulnerability", "ปัญหาความปลอดภัย": "security issue", "เหตุด้านความปลอดภัย": "security incident", "ความปลอดภัย": "security", "หมดเวลา": "timeout", "รายชื่อสมาชิก": "member roster", "กลุ่มสมาชิก": "member group", "สมาชิก": "member", "กติกาเรื่องข้อมูล": "data rule", "กติกาข้อมูล": "data rule", "กฎ": "rule", "กติกา": "rule", "ชื่อสั้น": "short name", "เส้นทาง": "route", "ระงับ": "block", "หยุดชั่วคราว": "pause", "บัญชีบริการ": "service account", "บริการกลาง": "shared service", "บริการภายนอก": "external service", "ระบบภายนอก": "external system", "บริการ": "service", "หรืองบ AI": "หรือ AI budget", "งบ AI": "AI budget", "อภิธานศัพท์": "glossary", "ปัญหาที่พบบ่อย": "FAQ", "ผู้ใช้งาน": "user", "ผู้ใช้": "user", "ผู้ส่ง": "sender", "ผู้รับ": "recipient", "กล่องแจ้งเตือน": "notification box", "แจ้งเตือน": "notification", "ที่อยู่ web": "URL", "ที่อยู่เว็บ": "URL", "queue พิจารณา": "review queue", "หน้า app": "app page", "เอกสารของ app": "app documentation", "ดูตัวอย่างบนเครื่อง": "local preview", "ข้อมูลอ้างอิงของบริษัท": "company reference data", "อ้างอิง": "reference", "ให้บริการ": "ให้บริการ", "ผู้รับผิดชอบ": "ผู้รับผิดชอบ", "คู่มือการใช้งาน": "คู่มือการใช้งาน"};
+  var GKEYS=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length});
+  function toEn(q){GKEYS.forEach(function(k){q=q.split(k).join(' '+GLOSS[k]+' ')});return q}
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+  /* theme */
+  var root=document.documentElement, saved=store('aegis-docs-theme');
+  if(saved)root.setAttribute('data-theme',saved);
+  $('#themeBtn').onclick=function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var nx=cur==='dark'?'light':'dark';root.setAttribute('data-theme',nx);store('aegis-docs-theme',nx);
+  };
+
+  /* drawer */
+  var side=$('#side'),mb=$('#menuBtn'),scrim=null;
+  function sideFade(){side.classList.toggle('fb',side.scrollTop+side.clientHeight<side.scrollHeight-2)}
+  side.addEventListener('scroll',sideFade,{passive:true});addEventListener('resize',sideFade);
+  function closeDrawer(){side.classList.remove('open');mb.setAttribute('aria-expanded','false');if(scrim){scrim.remove();scrim=null}}
+  mb.onclick=function(){if(side.classList.contains('open'))return closeDrawer();side.classList.add('open');mb.setAttribute('aria-expanded','true');
+    scrim=document.createElement('div');scrim.className='dscrim';scrim.onclick=closeDrawer;document.body.appendChild(scrim)};
+
+  /* tabs component */
+  var isWin=/Win/i.test((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent);
+  function tabPref(key,labels){var v=store('aegis-docs-tab-'+key);if(v&&labels.indexOf(v)>=0)return v;if(key==='os')return isWin?'Windows':'macOS';return labels[0]}
+  function selectTab(key,label){store('aegis-docs-tab-'+key,label);$$('.tabs[data-sync="'+key+'"]').forEach(function(g){applyTab(g,label)})}
+  function applyTab(g,label){
+    var secs=$$(':scope>section',g),has=secs.some(function(s){return s.dataset.tab===label});if(!has)label=secs[0].dataset.tab;
+    secs.forEach(function(s){s.hidden=s.dataset.tab!==label});
+    $$('[role=tab]',g).forEach(function(b){b.setAttribute('aria-selected',b.textContent===label?'true':'false');b.tabIndex=b.textContent===label?0:-1});
+  }
+  $$('.tabs').forEach(function(g,gi){
+    var secs=$$(':scope>section',g),key=g.dataset.sync||('t'+gi),labels=secs.map(function(s){return s.dataset.tab});
+    var bar=document.createElement('div');bar.setAttribute('role','tablist');
+    labels.forEach(function(l,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=l;
+      b.onclick=function(){g.dataset.sync?selectTab(key,l):applyTab(g,l)};
+      b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var n=(i+d+labels.length)%labels.length;
+        g.dataset.sync?selectTab(key,labels[n]):applyTab(g,labels[n]);bar.children[n].focus()};
+      bar.appendChild(b)});
+    secs.forEach(function(s){s.setAttribute('role','tabpanel')});
+    g.insertBefore(bar,g.firstChild);applyTab(g,tabPref(key,labels));
+  });
+
+  /* copy buttons on prompts */
+  $$('.prompt').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent='คัดลอก';
+    b.onclick=function(){var t=p.firstChild.textContent.trim();var done=function(){b.textContent='คัดลอกแล้ว';setTimeout(function(){b.textContent='คัดลอก'},1500)};
+      try{navigator.clipboard.writeText(t).then(done,function(){sel(p)})}catch(e){sel(p)}};p.appendChild(b)});
+  function sel(el){var r=document.createRange();r.selectNodeContents(el.firstChild);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+
+  /* router — every internal link is handled here, not left to the browser: a click on the link that is
+     already in the address bar fires no hashchange, and hash handling inside a sandboxed frame is not
+     something to depend on. The hash is still written, for deep links and the back button. */
+  var cur=null,spyLock=0;
+  function headerH(){var t=$('.top');return t?t.getBoundingClientRect().height:56}
+  function resolve(h){
+    h=decodeURIComponent((h||'').replace(/^#/,''));if(!h)return {p:'home',a:''};
+    var i=h.indexOf('.'),p=i<0?h:h.slice(0,i),a=i<0?'':h.slice(i+1);
+    if(PAGES[p])return {p:p,a:a};
+    if(ANCH[h]){var d=ANCH[h],j=d.indexOf('.');return j<0?{p:d,a:''}:{p:d.slice(0,j),a:d.slice(j+1)}}
+    return {p:'home',a:''};
+  }
+  function setSection(){}
+  function scrollToEl(el){var y=el.getBoundingClientRect().top+window.pageYOffset-headerH()-16;window.scrollTo(0,Math.max(0,y))}
+  function go(h,push){
+    var r=resolve(h),art=$('article[data-page="'+r.p+'"]');if(!art)return;
+    var changed=cur!==art;
+    if(changed){
+      $$('article.page').forEach(function(a){a.hidden=a!==art});cur=art;
+      setSection(PAGES[r.p].tab,true);
+      $$('.side a[data-p]').forEach(function(a){var on=a.dataset.p===r.p;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+      buildToc(art);closeDrawer();
+      var on=$('.side a.on');if(on&&innerWidth>900){var sr=side.getBoundingClientRect(),ar=on.getBoundingClientRect(),d=0;
+        if(ar.top<sr.top+44)d=ar.top-sr.top-44;else if(ar.bottom>sr.bottom-44)d=ar.bottom-sr.bottom+44;
+        if(d)side.scrollTo({top:side.scrollTop+d,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+      sideFade()
+    }
+    var t=r.a&&document.getElementById(r.a);
+    if(t&&art.contains(t)){scrollToEl(t);markToc(r.a);spyLock=Date.now()+700}
+    else{window.scrollTo(0,0);if(changed){var h1=$('h1',art);if(h1)h1.focus({preventScroll:true})}markToc(tocHs[0]?tocHs[0].id:null);spyLock=0}
+    var want='#'+r.p+(t?'.'+r.a:'');
+    if(push&&location.hash!==want){try{history.pushState(null,'',want)}catch(e){try{location.hash=want}catch(e2){}}}
+  }
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+    e.preventDefault();if(!modal.hidden)closeS();go(a.getAttribute('href'),true);
+  });
+  addEventListener('hashchange',function(){go(location.hash,false)});
+  addEventListener('popstate',function(){go(location.hash,false)});
+
+  /* "on this page": every section (h2) always listed; the sub-sections (h3) of the section being read
+     open under it, so a long page keeps a short list */
+  var tocHs=[];
+  function markToc(id){
+    var h2=null;
+    if(id){var el=document.getElementById(id);if(el){if(el.tagName==='H2')h2=el.id;else{var i=tocHs.indexOf(el);for(;i>=0;i--)if(tocHs[i].tagName==='H2'){h2=tocHs[i].id;break}}}}
+    $$('#toc a,.mtoc a').forEach(function(a){a.classList.toggle('on',!!id&&a.dataset.h===id);a.classList.toggle('in',!!h2&&a.dataset.h===h2&&id!==h2)});
+    $$('#toc .sub').forEach(function(g){g.hidden=g.dataset.of!==h2});
+  }
+  function buildToc(art){
+    var hs=$$('.content>h2[id],.content>h3[id]',art),toc=$('#toc'),m=$('.mtoc',art);tocHs=hs;
+    var n2=hs.filter(function(h){return h.tagName==='H2'}).length;
+    if(n2<2&&hs.length<3){toc.innerHTML='';if(m)m.hidden=true;tocHs=[];return}
+    var id=art.dataset.page,html='',open=null;
+    hs.forEach(function(h){
+      var link='<a href="#'+id+'.'+h.id+'" data-h="'+h.id+'"'+(h.tagName==='H3'?' class="h3"':'')+'>'+h.textContent+'</a>';
+      if(h.tagName==='H2'){if(open){html+='</div>';open=null}html+=link;html+='<div class="sub" data-of="'+h.id+'" hidden>';open=h.id}
+      else html+=link;
+    });
+    if(open)html+='</div>';
+    toc.innerHTML='<h5>ในหน้านี้</h5>'+html;
+    if(m){m.hidden=false;$('nav',m).innerHTML=html;$$('.sub',m).forEach(function(g){g.hidden=false})}
+  }
+  function spy(){
+    if(!tocHs.length||Date.now()<spyLock)return;
+    var line=headerH()+28,act=null;
+    for(var i=0;i<tocHs.length;i++){if(tocHs[i].getBoundingClientRect().top<=line)act=tocHs[i];else break}
+    if(window.innerHeight+window.pageYOffset>=document.documentElement.scrollHeight-4)act=tocHs[tocHs.length-1];
+    markToc(act?act.id:(tocHs[0]&&tocHs[0].id));
+  }
+  var spyQ=false;addEventListener('scroll',function(){if(spyQ)return;spyQ=true;requestAnimationFrame(function(){spyQ=false;spy()})},{passive:true});
+  ['wheel','touchmove','keydown'].forEach(function(ev){addEventListener(ev,function(){if(spyLock){spyLock=0;requestAnimationFrame(spy)}},{passive:true})});
+
+
+
+  /* search */
+  var idx=[];
+  $$('article.page').forEach(function(art){
+    var pid=art.dataset.page,meta=PAGES[pid],c=$('.content',art),seg={a:'',h:'',t:''},segs=[seg];
+    [].forEach.call(c.children,function(el){
+      if(el.tagName==='H2'&&el.id){seg={a:el.id,h:el.textContent,t:''};segs.push(seg)}
+      else if(!el.classList.contains('mtoc'))seg.t+=' '+el.textContent;
+    });
+    segs.forEach(function(s,i){if(!s.h&&i>0)return;idx.push({p:pid,a:s.a,title:meta.title,crumb:meta.crumb,h:s.h,t:s.t.replace(/\s+/g,' ').trim()})});
+  });
+  var modal=$('#smodal'),sq=$('#sq'),sres=$('#sres'),sel_i=0,lastFocus=null;
+  $('#kbhint').textContent=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?'⌘ K':'Ctrl K';
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function hl(s,terms){var o=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');o=o.replace(re,function(m){return '<mark>'+m+'</mark>'})});return o}
+  function openS(){lastFocus=document.activeElement;modal.hidden=false;sq.value='';render();sq.focus();document.body.style.overflow='hidden'}
+  function closeS(){modal.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  function render(){
+    var q=sq.value.trim().toLowerCase();
+    if(!q){sres.innerHTML='<div class="hint">พิมพ์คำที่ต้องการหา ค้นได้ทั้งภาษาไทยและภาษาอังกฤษ<br>ลองดู: <a href="#golive">ขอเผยแพร่</a> · <a href="#kit-setup">เตรียมเครื่อง</a> · <a href="#faq">ปัญหาที่พบบ่อย</a></div>';return}
+    var terms=toEn(q).toLowerCase().split(/\s+/).filter(Boolean);
+    var hits=idx.map(function(e){var T=e.title.toLowerCase(),H=e.h.toLowerCase(),X=e.t.toLowerCase(),sc=0;
+      for(var i=0;i<terms.length;i++){var t=terms[i],w=0;if(T.indexOf(t)>=0)w=6;else if(H.indexOf(t)>=0)w=4;else if(X.indexOf(t)>=0)w=1;else return null;sc+=w}
+      return {e:e,s:sc}}).filter(Boolean).sort(function(a,b){return b.s-a.s}).slice(0,30);
+    if(!hits.length){sres.innerHTML='<div class="none">ไม่พบผลลัพธ์สำหรับ “'+esc(sq.value)+'” ลองใช้คำที่สั้นลง หรือชื่อปุ่มตามที่เห็นบนหน้าจอ</div>';return}
+    sel_i=0;
+    sres.innerHTML=hits.map(function(h,i){var e=h.e,x=e.t,lx=x.toLowerCase(),pos=-1;terms.some(function(t){pos=lx.indexOf(t);return pos>=0});
+      var snip=pos<0?x.slice(0,120):(pos>50?'…':'')+x.slice(Math.max(0,pos-50),pos+90)+'…';
+      return '<a role="option" id="sr'+i+'" href="#'+e.p+(e.a?'.'+e.a:'')+'" aria-selected="'+(i===0)+'"><div class="t">'+hl(e.h||e.title,terms)+'</div><div class="c">'+esc(e.crumb+(e.h?' › '+e.title:''))+'</div><div class="x">'+hl(snip,terms)+'</div></a>'}).join('');
+  }
+  function move(d){var as=$$('a[role=option]',sres);if(!as.length)return;as[sel_i].setAttribute('aria-selected','false');sel_i=(sel_i+d+as.length)%as.length;as[sel_i].setAttribute('aria-selected','true');as[sel_i].scrollIntoView({block:'nearest'});sq.setAttribute('aria-activedescendant',as[sel_i].id)}
+  sq.addEventListener('input',render);
+  sq.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();move(1)}else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}
+    else if(e.key==='Enter'){var a=$$('a[role=option]',sres)[sel_i];if(a){e.preventDefault();closeS();go(a.getAttribute('href'),true)}}});
+  $('#sbtn').onclick=openS;
+  go(location.hash,false);$('#sclose').onclick=closeS;
+  modal.addEventListener('mousedown',function(e){if(e.target===modal)closeS()});
+  document.addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();modal.hidden?openS():closeS();return}
+    if(e.key==='Escape'){if(!modal.hidden)closeS();else if(side.classList.contains('open'))closeDrawer();return}
+    if(e.key==='/'&&modal.hidden&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){e.preventDefault();openS()}
+  });
+})();
+</script>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="ภาพขยาย"><button class="x" type="button" aria-label="ปิด">×</button><img alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),im=lb.querySelector('img');
+  document.addEventListener('click',function(e){var t=e.target;
+    if(t.tagName==='IMG'&&t.closest('.shot')){im.src=t.currentSrc||t.src;im.alt=t.alt;lb.hidden=false;document.body.style.overflow='hidden';return}
+    if(!lb.hidden&&(t===lb||t===im||t.classList.contains('x'))){lb.hidden=true;document.body.style.overflow='';}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden){lb.hidden=true;document.body.style.overflow='';}});
+})();
+</script>
+<script>
+(function(){ // PDF menu: close on a pick, an outside click or Escape
+  var m=document.querySelector('.pdfmenu'); if(!m) return;
+  document.addEventListener('click',function(e){if(m.open&&(!m.contains(e.target)||e.target.closest('.pdfpop a')))m.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
+})();
+</script>
+</body>
+</html>
