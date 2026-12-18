@@ -1,0 +1,233 @@
+<article class="page" data-page="settings" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Admin</span></nav><h1 tabindex="-1">Store Settings</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="settings-overview">หน้า Store Settings</h2>
+<div class="tags"><span class="path">Console <i>›</i> Store Settings</span><span class="role a">admin</span><span class="role s">super admin</span></div>
+<p class="lede">บทนี้สำหรับ admin ของ AEGIS Store: ตั้งค่าของทั้ง store ในที่เดียว ได้แก่ การเปิด/ปิดรับ app ใหม่, ชื่อและ logo, time zone, หมวดหมู่, app แนะนำ, กติกาสำหรับ AI ของ builder, การตรวจ code, website ภายนอกที่ app ใช้, บัญชีส่ง email, การ sign in สองขั้นของ external user และสิ่งที่อนุมัติเองโดยไม่ต้องรอ admin ทุกการเปลี่ยนแปลงถูกบันทึกใน <a href="#activity">Store Activity</a></p>
+
+<figure class="shot"><img width="1280" height="800" src="img/settings/tour.webp" alt="หน้า Store Settings tab General กรอบหมายเลข 1 ที่เมนู Store Settings ทางซ้าย หมายเลข 2 ที่แถว tab และหมายเลข 3 ที่กล่อง Publishing" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>Store Settings</b> ในเมนู Admin ทางซ้าย</li>
+  <li><span class="n">2</span> <b>แถว tab</b>: <span class="ui">General</span>, <span class="ui">Categories</span>, <span class="ui">Featured</span>, <span class="ui">Builder Kit Rules</span>, <span class="ui">Scan Prompts</span>, <span class="ui">CSP Allow List</span>, <span class="ui">Email</span>, <span class="ui">Sign-in</span>, <span class="ui">Approvals</span></li>
+  <li><span class="n">3</span> <b>เนื้อหาของ tab</b> tab <span class="ui">General</span> มีสี่กล่อง: <span class="ui">Publishing</span>, <span class="ui">Store name</span>, <span class="ui">Logo &amp; icon</span> และ <span class="ui">Time zone</span></li>
+</ol>
+<div class="note"><b>ใครเห็น tab ไหน</b><p>แถว tab แสดงเฉพาะ tab ที่ role ของคุณเปิดได้ และหน้านี้เปิดที่ tab แรกที่คุณมีสิทธิ์ permission ที่ใช้: <span class="perm">Store settings</span> (General, Categories, Featured, CSP Allow List), <span class="perm">Builder kit rules</span>, <span class="perm">Scan prompts</span>, <span class="perm">Email configuration</span> ส่วน tab <span class="ui">Sign-in</span> และ <span class="ui">Approvals</span> เห็นเฉพาะ super admin ถ้าเปิด link ไปยัง tab ที่ไม่มีสิทธิ์ ระบบแสดงข้อความว่าเปิดไม่ได้แทนเนื้อหา (กำหนด permission ได้ที่ <a href="#members">Members</a>)</p></div>
+
+<h2 id="settings-general">General</h2>
+<div class="tags"><span class="path">Store Settings <i>›</i> General</span><span class="perm">Store settings</span></div>
+
+<h3 id="settings-publishing">Publishing: เปิด หยุดรับ app ใหม่ หรือหยุดการส่งทั้งหมด</h3>
+<p>กล่อง <span class="ui">Publishing</span> บอกว่าตอนนี้ builder ทำอะไรได้ เลือกได้สามแบบ app ที่ live อยู่ทำงานปกติทุกแบบ</p>
+<figure class="shot"><img width="932" height="210" src="img/settings/pub-01-box.webp" alt="กล่อง Publishing มีปุ่มสามตัว Open, No new apps และ Paused ถูกกรอบหมายเลข 1 ปัจจุบันเลือก Open" loading="lazy"><figcaption><span class="n">1</span> ตัวเลือกสามแบบ</figcaption></figure>
+<div class="tw"><table class="wide">
+  <thead><tr><th>ตัวเลือก</th><th>ผลกับ builder</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Open</span></td><td>สร้าง app ใหม่และส่ง version ใหม่ได้ตามปกติ</td></tr>
+    <tr><td><span class="ui">No new apps</span></td><td>สร้าง app ใหม่ไม่ได้ menu <span class="ui">Create App</span> ถูกซ่อน แต่ยัง update app เดิมได้ (รวม app ร่าง)</td></tr>
+    <tr><td><span class="ui">Paused</span></td><td>สร้าง app ใหม่ไม่ได้ และส่ง version ใหม่ไม่ได้ ใช้ระหว่างเปลี่ยนแปลงใหญ่ของ store</td></tr>
+  </tbody>
+</table></div>
+<ol class="steps">
+  <li><b>กด <span class="ui">No new apps</span></b> (หรือ <span class="ui">Paused</span>) ระบบเปิดหน้าต่าง <span class="ui">Stop new apps?</span></li>
+  <li><b>พิมพ์ข้อความถึง builder</b> ในช่อง <span class="ui">Message builders see (optional)</span> เช่น เหตุผลและวันที่จะเปิดอีกครั้ง แล้วกด <span class="ui">Stop new apps</span>
+    <figure class="shot"><img width="520" height="334" src="img/settings/pub-02-nonew-dialog.webp" alt="หน้าต่าง Stop new apps? ช่อง Message builders see (optional) มีข้อความภาษาไทยถูกกรอบหมายเลข 2 และปุ่ม Stop new apps ถูกกรอบหมายเลข 3" loading="lazy"><figcaption><span class="n">2</span> ข้อความถึง builder <span class="n">3</span> ปุ่ม Stop new apps</figcaption></figure>
+    สำหรับ <span class="ui">Paused</span> หน้าต่างชื่อ <span class="ui">Pause publishing?</span> และปุ่มชื่อ <span class="ui">Pause publishing</span>
+    <figure class="shot"><img width="520" height="313" src="img/settings/pub-04-pause-dialog.webp" alt="หน้าต่าง Pause publishing? มีข้อความภาษาไทยในช่องข้อความถูกกรอบหมายเลข 1 และปุ่ม Pause publishing ถูกกรอบหมายเลข 2" loading="lazy"><figcaption><span class="n">1</span> ข้อความถึง builder <span class="n">2</span> ปุ่ม Pause publishing</figcaption></figure></li>
+  <li><b>ตรวจผล</b> ปุ่มที่เลือกเปลี่ยนเป็นตัวที่ active ใต้ปุ่มบอกผลของตัวเลือกและข้อความที่คุณพิมพ์
+    <figure class="shot"><img width="932" height="245" src="img/settings/pub-03-nonew-state.webp" alt="กล่อง Publishing เลือก No new apps อยู่ถูกกรอบหมายเลข 4 ใต้ปุ่มมีคำอธิบายและข้อความภาษาไทยในเครื่องหมายคำพูด" loading="lazy"><figcaption><span class="n">4</span> สถานะที่เลือก</figcaption></figure>
+    ทุกหน้าของ console มีแถบบอกสถานะพร้อมข้อความของคุณ builder เห็นแบบนี้:
+    <div class="shots2">
+      <figure class="shot"><img width="1280" height="200" src="img/settings/pub-06-nonew-banner.webp" alt="ส่วนบนของ console ของ somchai มีแถบสีส้มข้อความ New app creation is turned off — you can still update existing apps. ตามด้วยข้อความภาษาไทย" loading="lazy"><figcaption>No new apps: แถบสีส้ม</figcaption></figure>
+      <figure class="shot"><img width="1280" height="200" src="img/settings/pub-05-paused-banner.webp" alt="ส่วนบนของ console ของ somchai มีแถบสีแดงข้อความ Publishing is paused — new apps and new versions can’t be submitted. Live apps keep working. ตามด้วยข้อความภาษาไทย" loading="lazy"><figcaption>Paused: แถบสีแดง</figcaption></figure>
+    </div></li>
+  <li><b>กด <span class="ui">Open</span></b> เพื่อเปิดรับตามปกติ (ไม่มีหน้าต่างยืนยัน) ระบบแสดง <span class="ui">Publishing open</span> และแถบด้านบนหายไป
+    <figure class="shot"><img width="932" height="210" src="img/settings/pub-07-open.webp" alt="กล่อง Publishing กลับมาเลือก Open พร้อมคำอธิบาย Builders can create apps and submit new versions." loading="lazy"></figure></li>
+</ol>
+<p>ถ้ากล่องนี้แสดง <span class="ui">🛠 Muze has paused publishing for maintenance — that takes precedence and you can’t lift it here.</span> แปลว่า Muze (ผู้ให้บริการระบบ AEGIS) เป็นผู้หยุด admin ของ store ยกเลิกเองไม่ได้</p>
+
+<h3 id="settings-name">Store name</h3>
+<p>ชื่อที่แสดงบนแถบด้านบนและใต้ logo ในหน้า sign in ของ store เช่น ชื่อบริษัทของคุณตามด้วย Store ไม่เกิน 80 ตัวอักษร เว้นว่างแล้วบันทึก = ใช้ชื่อมาตรฐาน “AEGIS”</p>
+<ol class="steps">
+  <li><b>แก้ชื่อ</b> ในช่องของกล่อง <span class="ui">Store name</span> แล้วกด <span class="ui">Save name</span> ระบบแสดง <span class="ui">Store name saved</span> และชื่อใหม่แสดงทันที
+    <figure class="shot"><img width="932" height="235" src="img/settings/name-01.webp" alt="กล่อง Store name ช่องชื่อมีค่า AEGIS Store ถูกกรอบหมายเลข 1 และปุ่ม Save name ถูกกรอบหมายเลข 2" loading="lazy"><figcaption><span class="n">1</span> ชื่อ store <span class="n">2</span> ปุ่ม Save name</figcaption></figure></li>
+</ol>
+
+<h3 id="settings-brand">Logo &amp; icon</h3>
+<p>กล่อง <span class="ui">Logo &amp; icon</span> มีสามแถว แต่ละแถวแสดงตัวอย่างที่คนเห็นตอนนี้ ทุก file ต้องเป็น PNG ไม่เกิน 1 MB แถวที่ไม่ได้ upload ใช้เครื่องหมายมาตรฐานของระบบ</p>
+<figure class="shot"><img width="944" height="419" src="img/settings/brand-01-logos.webp" alt="กล่อง Logo &amp; icon สามแถว Logo, Dark-mode logo และ Favicon แต่ละแถวมีตัวอย่างภาพ ปุ่ม Upload PNG และ Reset ถูกกรอบหมายเลข 1 ถึง 3" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">Logo</span></b>: แถบด้านบน หน้า sign in และ notification email ใช้ PNG แนวนอนพื้นใส ประมาณ 480 × 120 px (แสดงสูงประมาณ 24 px)</li>
+  <li><span class="n">2</span> <b><span class="ui">Dark-mode logo</span></b> (ไม่บังคับ): ใช้เมื่อ logo ปกติเป็นตัวอักษรสีเข้มที่มองไม่เห็นบนพื้นมืด ถ้าไม่ใส่ ระบบใช้ logo ปกติทั้งสอง mode ตัวอย่างตรงกลางเป็นพื้นดำ ใช้ตรวจว่ายังอ่านได้</li>
+  <li><span class="n">3</span> <b><span class="ui">Favicon</span></b>: icon บน tab ของ browser สำหรับ store และ app PNG สี่เหลี่ยม 64 × 64 px</li>
+</ol>
+<ol class="steps">
+  <li><b>กด <span class="ui">Upload PNG</span></b> ในแถวที่ต้องการ แล้วเลือก file ระบบแสดง <span class="ui">Uploading…</span> แล้วตัวอย่างในแถวและแถบด้านบนเปลี่ยนทันที file ที่ไม่ใช่ PNG ได้ข้อความ <span class="ui">PNG only</span> file ใหญ่เกินได้ <span class="ui">Max 1MB</span></li>
+  <li><b>กด <span class="ui">Reset</span></b> เพื่อกลับไปใช้เครื่องหมายมาตรฐาน (ปุ่มนี้แสดงเฉพาะแถวที่ upload ไว้แล้ว)</li>
+</ol>
+
+<h3 id="settings-tz">Time zone</h3>
+<p>กำหนดว่า “วันนี้” ของ store คือวันไหน ใช้กับวันที่ใน notification email และปฏิทินของงานที่ app ตั้งเวลาไว้ store ในไทยใช้ <code>Asia/Bangkok</code></p>
+<ol class="steps">
+  <li><b>กดช่อง time zone แล้วพิมพ์ชื่อเมือง</b> เพื่อค้นหา แล้วเลือกจากรายการ ตัวเลือก <span class="ui">Not set — use Asia/Bangkok</span> อยู่บนสุด
+    <figure class="shot"><img width="932" height="297" src="img/settings/tz-01-pick.webp" alt="รายการ time zone ที่เปิดอยู่ พิมพ์ Bangkok แล้วเหลือ Not set — use Asia/Bangkok และ Asia/Bangkok UTC+07:00 ถูกกรอบหมายเลข 1" loading="lazy"><figcaption><span class="n">1</span> รายการ time zone</figcaption></figure></li>
+  <li><b>กด <span class="ui">Save time zone</span></b> (กดได้เมื่อค่าต่างจากที่บันทึกไว้) ตรวจเวลาที่บรรทัด <span class="ui">Server Time:</span>
+    <figure class="shot"><img width="945" height="232" src="img/settings/tz-02-save.webp" alt="กล่อง Time zone ปุ่ม Save time zone ถูกกรอบหมายเลข 2 และบรรทัด Server Time ถูกกรอบหมายเลข 3" loading="lazy"><figcaption><span class="n">2</span> ปุ่ม Save time zone <span class="n">3</span> เวลาปัจจุบันตาม time zone</figcaption></figure></li>
+</ol>
+
+<h2 id="settings-categories">Categories</h2>
+<div class="tags"><span class="path">Store Settings <i>›</i> Categories</span><span class="perm">Store settings</span></div>
+<p>หมวดแสดงเป็น chip สำหรับกรองบนหน้า Store แต่ละ team มีรายการหมวดของตัวเอง ชื่อเดียวกันในสอง team คือสองหมวดแยกกัน การเลือกว่า app อยู่หมวดไหนทำที่ <a href="#admin-apps">App Settings</a></p>
+<ol class="steps">
+  <li><b>เลือก team</b> จากช่อง <span class="ui">Team</span> (แสดงเมื่อ store มีมากกว่าหนึ่ง team <span class="ui">Global</span> คือระดับบนสุด)
+    <figure class="shot"><img width="932" height="347" src="img/settings/cat-01-box.webp" alt="กล่อง Category list ช่อง Team เลือก Global และรายการหมวด Ops, People, Finance, Productivity" loading="lazy"></figure></li>
+  <li><b>พิมพ์ชื่อหมวด</b> ในช่อง <span class="ui">Add category…</span> แล้วกด <kbd>Enter</kbd> หรือจุลภาค กด ✕ บน chip เพื่อลบ ลาก chip เพื่อเรียงลำดับ ลำดับ chip คือลำดับที่แสดงบน Store</li>
+  <li><b>กด <span class="ui">Save categories</span></b> ระบบแสดง <span class="ui">Categories saved</span>
+    <figure class="shot"><img width="932" height="347" src="img/settings/cat-02-add.webp" alt="chip ใหม่ Sales ถูกกรอบหมายเลข 2 และปุ่ม Save categories ถูกกรอบหมายเลข 3" loading="lazy"><figcaption><span class="n">2</span> หมวดใหม่ <span class="n">3</span> ปุ่ม Save categories</figcaption></figure></li>
+</ol>
+
+<h2 id="settings-featured">Featured</h2>
+<div class="tags"><span class="path">Store Settings <i>›</i> Featured</span><span class="perm">Store settings</span></div>
+<p>การ์ดใหญ่ด้านบนของหน้า Store แต่ละคนเห็นการ์ดเรียงตามลำดับของตัวเอง app ที่ยังไม่เคยเปิดมาก่อน จึงทุก app ได้ขึ้นก่อนสลับกัน เลือกได้เฉพาะ app ที่ live และแสดงใน Store</p>
+<figure class="shot"><img width="932" height="403" src="img/settings/feat-01-box.webp" alt="กล่อง Featured apps ช่อง Add an app… ถูกกรอบหมายเลข 1 การ์ด Expense Tracker ถูกกรอบหมายเลข 2 และปุ่ม × บนการ์ด Meeting Rooms ถูกกรอบหมายเลข 3" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>ช่อง <span class="ui">Add an app…</span></b> เลือก app เพื่อเพิ่มการ์ด (กด ✕ บน chip เพื่อเอาออก) ระบบแสดง <span class="ui">Added to the featured row</span> และเปิดการ์ดใหม่ให้ใส่ tagline ทันที</li>
+  <li><span class="n">2</span> <b>การ์ด</b> กดเพื่อแก้ tagline และสีพื้น การ์ดที่ขึ้น <span class="ui">Not shown</span> คือ app ที่ไม่ live, ถูก unpublish หรือไม่แสดงใน Store</li>
+  <li><span class="n">3</span> <b>ปุ่ม ×</b> เอา app ออกจากแถว ระบบแสดง <span class="ui">Removed from the featured row</span> ถ้าไม่มี app ใดเลย Store จะไม่แสดงแถวนี้</li>
+</ol>
+<ol class="steps">
+  <li><b>กดการ์ด</b> แล้วพิมพ์ในช่อง <span class="ui">Tagline</span> (ไม่เกิน 200 ตัวอักษร เว้นว่าง = ใช้คำอธิบายของ app) การ์ดด้านบนเปลี่ยนตามที่พิมพ์ทันที</li>
+  <li><b>เลือกสีใน <span class="ui">Card background</span></b> แล้วกด <span class="ui">Save</span> (ข้างปุ่มขึ้น <span class="ui">Unsaved changes.</span> เมื่อยังไม่บันทึก) กด <span class="ui">Close</span> เพื่อปิดโดยไม่บันทึก
+    <figure class="shot"><img width="886" height="478" src="img/settings/feat-02-edit.webp" alt="การ์ด Expense Tracker ถูกเลือก ช่อง Tagline มีข้อความภาษาไทยถูกกรอบหมายเลข 1 แถวสี Card background ถูกกรอบหมายเลข 2 และปุ่ม Save ถูกกรอบหมายเลข 3" loading="lazy"><figcaption><span class="n">1</span> Tagline <span class="n">2</span> Card background <span class="n">3</span> ปุ่ม Save</figcaption></figure></li>
+</ol>
+
+<h2 id="settings-rules">Builder Kit Rules</h2>
+<div class="tags"><span class="path">Store Settings <i>›</i> Builder Kit Rules</span><span class="perm">Builder kit rules</span></div>
+<p>กติกาของ store ที่ AI ของ builder ทุกคนทำตาม เพิ่มจากกติกามาตรฐาน ทุกการส่ง app ถูกตรวจกับกติกาเหล่านี้ และการส่งที่ผิดกติกาจะถูกปฏิเสธ ถ้ากติกาของ store ขัดกับกติกาความปลอดภัยพื้นฐาน กติกาความปลอดภัยชนะ</p>
+<figure class="shot"><img width="945" height="673" src="img/settings/rules-01-list.webp" alt="tab Builder Kit Rules กล่อง Rules · 3/50 มีกติกาสามข้อ ปุ่ม Add rule ถูกกรอบหมายเลข 1 ปุ่ม Edit ของข้อแรกถูกกรอบหมายเลข 2 และปุ่ม Remove ถูกกรอบหมายเลข 3" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">Add rule</span></b> เพิ่มกติกา (สูงสุด 50 ข้อ หัวกล่องแสดงจำนวน เช่น <span class="ui">Rules · 3/50</span>)</li>
+  <li><span class="n">2</span> <b><span class="ui">Edit</span></b> แก้ข้อความในหน้าต่าง <span class="ui">Edit rule</span></li>
+  <li><span class="n">3</span> <b><span class="ui">Remove</span></b> ลบกติกา ระบบถามในหน้าต่าง <span class="ui">Remove rule?</span></li>
+</ol>
+<ol class="steps">
+  <li><b>กด <span class="ui">Add rule</span></b></li>
+  <li><b>พิมพ์กติกาเป็นประโยคคำสั่งธรรมดาหนึ่งข้อ</b> ในช่อง <span class="ui">Rule</span> แล้วกด <span class="ui">Save</span>
+    <figure class="shot"><img width="1040" height="380" src="img/settings/rules-02-add.webp" alt="หน้าต่าง Add rule มีข้อความภาษาไทยในช่อง Rule ถูกกรอบหมายเลข 1 และปุ่ม Save ถูกกรอบหมายเลข 2" loading="lazy"><figcaption><span class="n">1</span> ข้อความกติกา <span class="n">2</span> ปุ่ม Save</figcaption></figure>
+    ระบบบันทึกทันทีและแสดง <span class="ui">Rule added</span> การแก้และการลบก็บันทึกทันที</li>
+  <li><b>ลบกติกา</b>: กด <span class="ui">Remove</span> แล้วกด <span class="ui">Remove</span> ในหน้าต่าง ระบบแสดง <span class="ui">Rule removed</span>
+    <figure class="shot"><img width="520" height="230" src="img/settings/rules-03-remove.webp" alt="หน้าต่าง Remove rule? แสดงข้อความของกติกาที่จะลบ พร้อมปุ่ม Cancel และ Remove" loading="lazy"></figure></li>
+</ol>
+<h3 id="settings-rules-feedback">ผลจากการตรวจ และการขอถ้อยคำที่ชัดขึ้น</h3>
+<p>เมื่อ AI ของ builder ตัดสินกติกาข้อใดไม่ได้ หรือพบว่าการส่งผิดกติกา ใต้ข้อนั้นมีบรรทัด <span class="ui">Since this rule was last edited, …</span> กดเพื่อดูรายการ app, วันที่ และเหตุผลล่าสุด กติกาที่ AI ตัดสินไม่ได้บ่อย มักต้องเขียนให้ชัดขึ้น</p>
+<ul>
+  <li>ใต้กติกาที่มีผลการตรวจ มีปุ่ม <span class="ui">Suggest a clearer wording</span> ให้ AI ของ store เสนอถ้อยคำใหม่ (ใช้ credits ราคาแสดงในหัวข้อ <span class="ui">Suggested wording</span>) ปุ่มนี้ไม่แสดงเมื่อ AI ของ store ปิดอยู่หรือ credits หมด</li>
+  <li>กด <span class="ui">Use this wording</span> เพื่อเปิดหน้าต่าง <span class="ui">Edit rule</span> ที่ใส่ถ้อยคำใหม่ไว้ให้ตรวจก่อนบันทึก ถ้า AI เสนอให้แยกเป็นหลายข้อ ปุ่มชื่อ <span class="ui">Replace with these N</span> กด <span class="ui">Try again</span> เพื่อขอใหม่ หรือ <span class="ui">Dismiss</span> เพื่อทิ้ง</li>
+  <li>Builder ได้กติกาใหม่ในการ update หรือการส่งครั้งถัดไปโดยอัตโนมัติ</li>
+</ul>
+
+<h2 id="settings-scan">Scan Prompts</h2>
+<div class="tags"><span class="path">Store Settings <i>›</i> Scan Prompts</span><span class="perm">Scan prompts</span></div>
+<p>ทุกครั้งที่ builder ส่ง version ใหม่ AI code review อ่าน code ก่อนที่ version นั้นไปถึง Staging tab นี้ใช้เพิ่มสิ่งที่ store ต้องการให้ review ตรวจ เพิ่มจากการตรวจความปลอดภัยและความเสถียรมาตรฐาน (การกำหนดวิธีเขียน app ใช้ <a href="#settings.settings-rules">Builder Kit Rules</a>)</p>
+<figure class="shot"><img width="945" height="728" src="img/settings/scan-01.webp" alt="tab Scan Prompts switch AI code review ถูกกรอบหมายเลข 1 ช่อง Instructions มีข้อความภาษาไทยสองบรรทัดถูกกรอบหมายเลข 2 และปุ่ม Save ถูกกรอบหมายเลข 3" loading="lazy"></figure>
+<ol class="steps">
+  <li><b>พิมพ์สิ่งที่ต้องการให้ตรวจ</b> ในกล่อง <span class="ui">Instructions</span> เป็นภาษาธรรมดา ไม่เกิน 4,000 ตัวอักษร (ตัวนับอยู่ที่หัวกล่อง) เว้นว่าง = ตรวจเฉพาะเรื่องมาตรฐาน</li>
+  <li><b>กด <span class="ui">Save</span></b> ระบบแสดง <span class="ui">Scan prompts saved</span> ใช้กับการส่งครั้งถัดไปของทุก app</li>
+</ol>
+<h3 id="settings-scan-off">ปิด AI code review ชั่วคราว</h3>
+<div class="tags"><span class="role s">super admin</span></div>
+<p>switch <span class="ui">AI code review</span> (แสดงเฉพาะ super admin) ใช้เมื่อ AI ของ store ใช้ไม่ได้ชั่วคราว เช่น credits หมด และการเผยแพร่ต้องไม่หยุด กด switch แล้วกด <span class="ui">Turn off</span> ในหน้าต่าง <span class="ui">Turn off the AI code review?</span> ระบบแสดง <span class="ui">AI code review skipped from now on</span></p>
+<ul>
+  <li>ระหว่างปิด การตรวจ library ที่ app ใช้ยังทำงาน</li>
+  <li>ทุกการส่งที่ผ่านโดยไม่มี AI review ถูกบันทึกว่า “passed without the AI code review” ใน Store Activity และในประวัติการ scan ของ app นั้น การเปิด/ปิด switch ก็ถูกบันทึกด้วย</li>
+  <li>กด switch อีกครั้งเพื่อเปิดกลับ ระบบแสดง <span class="ui">AI code review runs again</span></li>
+</ul>
+
+<h2 id="settings-csp">CSP Allow List</h2>
+<div class="tags"><span class="path">Store Settings <i>›</i> CSP Allow List</span><span class="perm">Store settings</span></div>
+<p>รายการ website ภายนอกที่ app ใน store โหลดข้อมูลหรือส่งข้อมูลไปหา ระบบพบจาก code ของ app ตอนเผยแพร่ จากที่ browser ของผู้ใช้รายงาน และจากที่ admin เพิ่มเอง admin ตัดสินแต่ละ site ว่า Allow หรือ Block</p>
+<figure class="shot"><img width="932" height="637" src="img/settings/csp-01-tour.webp" alt="tab CSP Allow List ปุ่ม Add a site ถูกกรอบหมายเลข 1 switch Block outside sites that are not allowed ถูกกรอบหมายเลข 2 แถบ New, Allow, Block ถูกกรอบหมายเลข 3 และตัวควบคุม Block/Allow กับปุ่ม History ของแถวแรกถูกกรอบหมายเลข 4" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">Add a site</span></b> เพิ่ม site เอง</li>
+  <li><span class="n">2</span> <b>switch <span class="ui">Block outside sites that are not allowed</span></b> เปิดการ block จริง (ปิดอยู่ = บันทึกอย่างเดียว ไม่ block อะไร ข้างแถบมีป้าย <span class="ui">Not enforced</span>)</li>
+  <li><span class="n">3</span> <b>แถบ <span class="ui">New</span> / <span class="ui">Allow</span> / <span class="ui">Block</span></b> พร้อมจำนวน และช่อง <span class="ui">Search by site or app</span></li>
+  <li><span class="n">4</span> <b>ตัวควบคุมของแต่ละ site</b>: กดคำ <span class="ui">Block</span> หรือ <span class="ui">Allow</span> หรือกด switch ตรงกลาง (site ใหม่ที่ยังไม่ตัดสิน ปุ่มอยู่ตรงกลาง) และปุ่ม <span class="ui">History</span></li>
+</ol>
+<p>แต่ละแถวบอกที่มา (<span class="ui">Found in app code</span>, <span class="ui">Seen in a browser</span> หรือ <span class="ui">Added by an admin</span>), วันที่พบครั้งแรก, ใครตัดสินเมื่อไร และ app ที่ใช้ site นี้</p>
+<ol class="steps">
+  <li><b>กด <span class="ui">Add a site</span></b> พิมพ์ที่อยู่ในช่อง <span class="ui">Site address</span> แล้วกด <span class="ui">Add</span> (ใส่ https:// หรือ path มาก็ได้ ระบบเก็บเฉพาะชื่อ host) site ใหม่อยู่ในแถบ <span class="ui">New</span>
+    <figure class="shot"><img width="520" height="271" src="img/settings/csp-02-add.webp" alt="หน้าต่าง Add a site ช่อง Site address มี maps.googleapis.com ถูกกรอบหมายเลข 2 และปุ่ม Add ถูกกรอบหมายเลข 3" loading="lazy"><figcaption><span class="n">2</span> ที่อยู่ site <span class="n">3</span> ปุ่ม Add</figcaption></figure></li>
+  <li><b>ตัดสินแต่ละ site</b> กด <span class="ui">Allow</span> หรือ <span class="ui">Block</span> ระบบบันทึกทันทีและแสดงเช่น <span class="ui">api.line.me — blocked</span> site ย้ายไปแถบที่ตรงกัน
+    <figure class="shot"><img width="932" height="354" src="img/settings/csp-03-allowed.webp" alt="แถบ Allow · 2 ถูกเลือกและถูกกรอบหมายเลข 1 แถว fonts.googleapis.com แสดง allowed by Picha M. switch สีเขียวถูกกรอบหมายเลข 2 และปุ่ม History ถูกกรอบหมายเลข 3" loading="lazy"><figcaption><span class="n">1</span> แถบ Allow <span class="n">2</span> switch ของ site <span class="n">3</span> ปุ่ม History</figcaption></figure></li>
+  <li><b>กด <span class="ui">History</span></b> เพื่อดูว่าใครเปลี่ยนสถานะเมื่อไร
+    <figure class="shot"><img width="520" height="287" src="img/settings/csp-04-history.webp" alt="หน้าต่าง History of fonts.googleapis.com สองบรรทัด New → Allow และ Added as New พร้อมชื่อและเวลา" loading="lazy"></figure></li>
+  <li><b>เปิดการ block</b> เมื่อ Allow ทุก site ที่ app ต้องใช้แล้ว: กด switch แล้วกด <span class="ui">Turn on blocking</span> ในหน้าต่าง <span class="ui">Block outside sites for every app?</span> มีผลภายในประมาณหนึ่งนาที
+    <figure class="shot"><img width="520" height="272" src="img/settings/csp-05-enforce.webp" alt="หน้าต่าง Block outside sites for every app? อธิบายว่า site ที่อยู่ใน New หรือ Block จะใช้ไม่ได้ทันที ปุ่ม Turn on blocking ถูกกรอบหมายเลข 1" loading="lazy"><figcaption><span class="n">1</span> ปุ่ม Turn on blocking</figcaption></figure></li>
+</ol>
+<div class="note warn"><b>ก่อนเปิด block</b><p>เมื่อเปิดแล้ว browser ของทุกคน block ทุก site ที่ไม่อยู่ใน <span class="ui">Allow</span> site ที่อยู่ใน New หรือ Block หยุดทำงานในทุก app พร้อมกัน ระหว่างที่ปิด การตัดสินในรายการยังบันทึกได้และมีผลเมื่อเปิด</p></div>
+
+<h2 id="settings-email">Email</h2>
+<div class="tags"><span class="path">Store Settings <i>›</i> Email</span><span class="perm">Email configuration</span></div>
+<p>บัญชีที่ store ใช้ส่ง notification email ทั้งหมด เช่น ผลการพิจารณา go-live, request ขอสิทธิ์ และรหัส sign in 6 หลักของ external user ค่า password หรือ key ถูกเก็บแบบเข้ารหัสและไม่แสดงอีก ถ้าไม่ตั้ง store ใช้บัญชีมาตรฐานของระบบ</p>
+<ol class="steps">
+  <li><b>เลือก <span class="ui">Provider</span></b>: <span class="ui">SMTP (any mail server)</span>, <span class="ui">Amazon SES (API)</span>, <span class="ui">Resend (API)</span>, <span class="ui">SendGrid (API)</span> หรือ <span class="ui">Mailjet (API)</span>
+    <figure class="shot"><img width="504" height="267" src="img/settings/email-02-provider.webp" alt="รายการ Provider ที่เปิดอยู่ห้าตัวเลือก ถูกกรอบหมายเลข 1" loading="lazy"></figure></li>
+  <li><b>กรอกข้อมูล</b>
+    <figure class="shot"><img width="932" height="518" src="img/settings/email-01-form.webp" alt="ฟอร์ม SMTP ช่อง Provider ถูกกรอบหมายเลข 1 ช่อง From email ถูกกรอบหมายเลข 2 ช่อง SMTP host ถูกกรอบหมายเลข 3 ปุ่ม + Add header ถูกกรอบหมายเลข 4 และปุ่ม Save email settings ถูกกรอบหมายเลข 5" loading="lazy"><figcaption><span class="n">1</span> Provider <span class="n">2</span> From email <span class="n">3</span> SMTP host <span class="n">4</span> + Add header <span class="n">5</span> Save email settings</figcaption></figure>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Provider</th><th>ช่องที่ต้องกรอก</th></tr></thead>
+      <tbody>
+        <tr><td>ทุก provider</td><td><span class="ui">Sender name (optional)</span> และ <span class="ui">From email</span> (บังคับ)</td></tr>
+        <tr><td><span class="ui">SMTP (any mail server)</span></td><td><span class="ui">SMTP host</span>, <span class="ui">Port</span> (465 = TLS, 587 = STARTTLS), <span class="ui">Username</span>, <span class="ui">Password</span> และ header เพิ่มเติม (ไม่บังคับ)</td></tr>
+        <tr><td><span class="ui">Amazon SES (API)</span></td><td><span class="ui">Region</span>, <span class="ui">Access key ID</span>, <span class="ui">Secret access key</span> ที่อยู่ผู้ส่งต้องยืนยันใน SES แล้ว</td></tr>
+        <tr><td><span class="ui">Resend (API)</span>, <span class="ui">SendGrid (API)</span></td><td><span class="ui">API key</span></td></tr>
+        <tr><td><span class="ui">Mailjet (API)</span></td><td><span class="ui">API key : Secret key</span> สองค่าคั่นด้วยโคลอน</td></tr>
+      </tbody>
+    </table></div>
+    (SMTP เท่านั้น) กด <span class="ui">+ Add header</span> เพื่อเพิ่ม header ที่ใส่ในทุก email เช่น header ที่ Amazon SES ต้องใช้ ใส่ชื่อในช่องซ้ายและค่าในช่องขวา กด ✕ เพื่อลบแถว</li>
+  <li><b>กด <span class="ui">Save email settings</span></b> ระบบแสดง <span class="ui">Email settings saved</span> และบรรทัด <span class="ui">✓ Configured — …</span> บอก provider ผู้ส่ง และตัวท้ายของ credential เมื่อแก้ภายหลัง เว้นช่อง password หรือ key ว่างไว้เพื่อใช้ค่าเดิม
+    <figure class="shot"><img width="898" height="141" src="img/settings/email-03-saved.webp" alt="กล่อง Email credentials หลังบันทึก บรรทัด ✓ Configured — SMTP · from AEGIS Store ถูกกรอบหมายเลข 1" loading="lazy"><figcaption><span class="n">1</span> บัญชีที่ใช้ส่ง</figcaption></figure></li>
+  <li><b>ทดสอบ</b> ใส่ email ของคุณในช่อง <span class="ui">Send a test email</span> แล้วกด <span class="ui">Send test</span> ระบบส่งด้วยค่าที่บันทึกแล้ว จึงต้องบันทึกก่อน ส่งสำเร็จได้ข้อความ <span class="ui">Test sent to …</span> ตรวจว่าได้รับ email จริง
+    <figure class="shot"><img width="963" height="209" src="img/settings/email-05-test.webp" alt="ปุ่ม Remove ถูกกรอบหมายเลข 2 และกล่อง Send a test email กับปุ่ม Send test ถูกกรอบหมายเลข 3" loading="lazy"><figcaption><span class="n">2</span> ปุ่ม Remove <span class="n">3</span> ปุ่ม Send test</figcaption></figure></li>
+</ol>
+<p><b>ลบบัญชีส่ง:</b> กด <span class="ui">Remove</span> พิมพ์ <code>Remove</code> ในหน้าต่าง <span class="ui">Remove email settings?</span> แล้วกด <span class="ui">Confirm</span> หลังลบ notification กลับไปใช้บัญชีมาตรฐานของระบบ</p>
+<figure class="shot"><img width="520" height="288" src="img/settings/email-04-remove.webp" alt="หน้าต่าง Remove email settings? มีช่องให้พิมพ์ Remove และปุ่ม Confirm ที่ยังกดไม่ได้" loading="lazy"></figure>
+<div class="note warn"><b>Email กับการ sign in สองขั้น</b><p>ถ้าเปิด <a href="#settings.settings-signin">Two-step sign-in (2FA)</a> อยู่ การลบบัญชีส่งจะปิด 2FA ไปด้วย (หน้าต่างยืนยันบอกเรื่องนี้) เพราะไม่มีช่องทางส่งรหัส</p></div>
+
+<h2 id="settings-signin">Sign-in: Two-step sign-in (2FA)</h2>
+<div class="tags"><span class="path">Store Settings <i>›</i> Sign-in</span><span class="role s">super admin</span></div>
+<p>พนักงานของบริษัท sign in ด้วย Google ส่วน external user sign in ด้วย email + password tab นี้เปิดการ sign in สองขั้นสำหรับ external user: หลังใส่ password ระบบส่งรหัส 6 หลักไปที่ email และต้องพิมพ์รหัสนั้นจึงเข้าได้ password ที่ถูกขโมยหรือเดาได้จึงใช้อย่างเดียวไม่พอ (การเชิญและจัดการ external user อยู่ที่ <a href="#members">Members</a>)</p>
+<figure class="shot"><img width="945" height="332" src="img/settings/signin-01.webp" alt="tab Sign-in กล่อง Two-step sign-in (2FA) แถว External users สถานะ off ถูกกรอบหมายเลข 1 และปุ่ม Turn on ถูกกรอบหมายเลข 2" loading="lazy"><figcaption><span class="n">1</span> สถานะ on / off <span class="n">2</span> ปุ่ม Turn on / Turn off</figcaption></figure>
+<ol class="steps">
+  <li><b>กด <span class="ui">Turn on</span></b> ในแถว <span class="ui">External users</span> ระบบส่งรหัส 6 หลักไปที่ email ของคุณเอง เพื่อพิสูจน์ว่า email ของ store ส่งถึงจริง</li>
+  <li><b>พิมพ์รหัส</b> ในหน้าต่าง <span class="ui">Enter the code we emailed you</span> แล้วกด <span class="ui">Turn on</span> ระบบแสดง <span class="ui">Two-step sign-in turned on</span></li>
+</ol>
+<ul>
+  <li>ต้องตั้ง <a href="#settings.settings-email">Email</a> ก่อน ถ้ายังไม่มีบัญชีส่ง กล่องแสดง <span class="ui">The store has no email sender yet, so this can't be turned on. Set one up under Email first.</span></li>
+  <li>คนที่ sign in อยู่แล้วจะถูกถามรหัสใน sign in ครั้งถัดไป ในหน้ารหัส ผู้ใช้เลือกเชื่อถือ browser ของตัวเองได้ 5 วัน (ตัวเลขแสดงในกล่อง)</li>
+  <li>ปิด: กด <span class="ui">Turn off</span> แล้วกด <span class="ui">Turn off</span> ในหน้าต่าง <span class="ui">Turn off two-step sign-in?</span> หลังจากนั้น password อย่างเดียวก็ sign in ได้</li>
+  <li>ถ้าส่งรหัสไม่สำเร็จ หน้า Overview ของ admin แสดง <span class="ui">Sign-in codes are not being sent</span> พร้อมปุ่ม <span class="ui">Check the email settings</span> ระหว่างนั้นเข้าได้เฉพาะคนที่ sign in อยู่แล้วหรือใช้ browser ที่เชื่อถือไว้</li>
+</ul>
+
+<h2 id="settings-approvals">Approvals</h2>
+<div class="tags"><span class="path">Store Settings <i>›</i> Approvals</span><span class="role s">super admin</span></div>
+<p>request ใช้ server code ปกติรอให้ admin อ่านที่ <a href="#reviews">Server Access</a> กล่อง <span class="ui">Automatic approval</span> เลือกว่า request แบบใด store อนุมัติเองโดยไม่ต้องรอ admin การ scan code, quota และ switch ราย app ยังทำงานทุกกรณี</p>
+<figure class="shot"><img width="945" height="595" src="img/settings/appr-01.webp" alt="tab Approvals กล่อง Automatic approval สามแถว Server code, Scheduled jobs, Webhooks ทุกแถวสถานะ reviewed สถานะของแถวแรกถูกกรอบหมายเลข 1 และปุ่ม Approve automatically ถูกกรอบหมายเลข 2" loading="lazy"><figcaption><span class="n">1</span> สถานะ <span class="n">2</span> ปุ่ม Approve automatically</figcaption></figure>
+<div class="tw"><table class="wide">
+  <thead><tr><th>แถว</th><th>อนุมัติเองเมื่อ</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Server code</span></td><td>ทุก request ทั้งครั้งแรกและทุกการเปลี่ยนแปลง รวม host ภายนอกใหม่ ช่อง secret ใหม่ และ API ของ store ที่ขอใช้ใหม่ กว้างที่สุดในสามแถว</td></tr>
+    <tr><td><span class="ui">Scheduled jobs</span></td><td>เฉพาะเมื่อ scheduled job เป็นสิ่งเดียวที่เปลี่ยนจาก version ที่อนุมัติแล้ว การเปลี่ยน code, host, secret หรือ API ยังรอ admin</td></tr>
+    <tr><td><span class="ui">Webhooks</span></td><td>เฉพาะเมื่อ route webhook ขาเข้าเป็นสิ่งเดียวที่เปลี่ยน กติกาเดียวกับ scheduled job</td></tr>
+  </tbody>
+</table></div>
+<ol class="steps">
+  <li><b>กด <span class="ui">Approve automatically</span></b> ในแถวที่ต้องการ แถว <span class="ui">Scheduled jobs</span> และ <span class="ui">Webhooks</span> บันทึกทันที ระบบแสดง <span class="ui">Approved automatically from now on</span></li>
+  <li><b>(แถว <span class="ui">Server code</span> เท่านั้น) กด <span class="ui">Turn on</span></b> ในหน้าต่าง <span class="ui">Approve server code without reading it?</span>
+    <figure class="shot"><img width="520" height="314" src="img/settings/appr-02-dialog.webp" alt="หน้าต่าง Approve server code without reading it? อธิบายว่าทุก request จะอนุมัติทันที ปุ่ม Turn on ถูกกรอบหมายเลข 3" loading="lazy"><figcaption><span class="n">3</span> ปุ่ม Turn on</figcaption></figure></li>
+  <li><b>ตรวจผล</b> สถานะเปลี่ยนจาก <span class="st ok">reviewed</span> เป็น <span class="st bad">automatic</span> และปุ่มเปลี่ยนเป็น <span class="ui">Review these</span> (กดเพื่อกลับไปให้ admin ตรวจ ระบบแสดง <span class="ui">An admin reviews this again</span>)
+    <figure class="shot"><img width="945" height="395" src="img/settings/appr-03-auto.webp" alt="แถว Scheduled jobs สถานะ automatic ถูกกรอบหมายเลข 4 ปุ่ม Review these ถูกกรอบหมายเลข 5 และบรรทัดใต้กล่องอธิบายเรื่อง app ที่อนุมัติก่อนเปิดตัวเลือก" loading="lazy"><figcaption><span class="n">4</span> สถานะ automatic <span class="n">5</span> ปุ่ม Review these</figcaption></figure></li>
+</ol>
+<ul>
+  <li>สำหรับ app ที่อนุมัติก่อนเปิดแถว <span class="ui">Scheduled jobs</span> หรือ <span class="ui">Webhooks</span> การเปลี่ยนครั้งแรกหลังเปิดยังมาที่ admin ครั้งต่อไปจึงเทียบกับการตรวจครั้งนั้น</li>
+  <li><b>ถ้าเปิดแถว <span class="ui">Server code</span> ทุก request อนุมัติทันที</b> code ที่ทำงานพร้อม secret ของ app จะไม่มี admin คนใดเคยอ่าน</li>
+</ul>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#reviews"><small>← ก่อนหน้า</small>Reviews</a><a class="nx" href="#app-patches"><small>ถัดไป →</small>App Patches</a></nav></article>

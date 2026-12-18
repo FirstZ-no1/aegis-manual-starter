@@ -1,0 +1,96 @@
+<article class="page" data-page="capabilities" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>สร้าง App</span></nav><h1 tabindex="-1">App capabilities</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="capabilities-intro">Service ที่ app ใช้ได้</h2>
+<div class="tags"><span class="role b">builder</span></div>
+<p class="lede">รายการ service ที่ AEGIS Store เตรียมไว้ให้ app เรียกใช้ ใช้วางแผนว่า app ทำอะไรได้ บอก agent ว่าต้องการอะไร agent เลือก service ที่เหมาะให้เอง</p>
+<ul>
+  <li>app ไม่ถือ password หรือ key ของ service เหล่านี้ store เป็นผู้เรียกแทนด้วย credential ของ store app จึงทำ key รั่วไม่ได้</li>
+  <li>บาง service ใช้ได้ทันที บางอย่าง admin เปิดให้ทั้ง store บางอย่างต้องขอราย app (วิธีขอดูบท <a href="#advanced">Advanced capabilities</a>)</li>
+  <li>agent ตรวจได้ว่าตอนนี้ service ใดเปิดอยู่ จึงสร้าง feature ให้ทำงานต่อได้แม้ service นั้นยังปิด</li>
+</ul>
+
+<h2 id="capabilities-gates">การเปิดใช้สามแบบ</h2>
+<div class="flow">
+  <div class="fs"><b>เปิดทั้ง store</b><br>admin เปิดครั้งเดียว ทุก app ใช้ได้ ไม่มีอะไรให้ขอ<br><small>ข้อมูลของ app, file, ข้อมูลอ้างอิง, Google Workspace, OCR, email</small></div>
+  <div class="fs"><b>อนุมัติราย app</b><br>builder ขอ admin อนุมัติเฉพาะ app นั้น<br><small>AI, สร้างภาพ, server code, ถอดเสียง, Microsoft 365</small></div>
+  <div class="fs"><b>ยื่นคำขอแล้วรอตัดสิน</b><br>builder ยื่นคำขอ ผู้มีสิทธิ์ตัดสิน เรียกก่อนตัดสินจะถูกปฏิเสธ<br><small>extension, arsenal, ข้อมูลของ app อื่น (builder เจ้าของข้อมูลตัดสิน)</small></div>
+</div>
+<div class="note"><b>store ปิด service ไว้</b> ถ้า service แบบ "เปิดทั้ง store" ปิดอยู่ app ได้ข้อความ error ที่ชัดเจนตอนใช้งาน ขอไม่ได้ ให้ agent สร้าง feature ไว้และแสดงข้อความแทนเมื่อ service ปิด หรือติดต่อ admin ให้เปิด</div>
+
+<h2 id="capabilities-list">รายการ service</h2>
+<div class="tw"><table>
+<thead><tr><th>Service</th><th>ทำอะไรได้</th><th>การเปิดใช้</th></tr></thead>
+<tbody>
+<tr><td>ข้อมูลของ app</td><td>ตารางของ app เอง เพิ่ม ค้น แก้ ลบรายการ database แยก Production และ Staging</td><td>ใช้ได้ทันทีสำหรับ Data app มี quota พื้นที่</td></tr>
+<tr><td>File</td><td>upload แสดง และลบ file เช่น รูป PDF ภาพที่ AI สร้างก็เก็บที่นี่</td><td>ใช้ได้ทันที มี quota พื้นที่ต่อ app</td></tr>
+<tr><td>AI ข้อความและอ่านภาพ</td><td>สรุป จัดหมวด ดึงข้อมูล ร่างข้อความ อ่านรูปที่ส่งให้ ด้วย model ที่ store เปิดให้</td><td>ขอราย app ทีละ model ใช้ credits จากงบรายเดือนของ app</td></tr>
+<tr><td>สร้างภาพด้วย AI</td><td>สร้างภาพจากคำอธิบาย หรือแก้ภาพ (model ที่รองรับ) บันทึกลง file ของ app</td><td>ขอราย app แยกจาก model ข้อความ ใช้ credits</td></tr>
+<tr><td>OCR</td><td>อ่านข้อความจากภาพหรือ PDF เช่น ใบเสร็จ</td><td>เปิดทั้ง store มี quota รายเดือนต่อ app</td></tr>
+<tr><td>ถอดเสียงเป็นข้อความ</td><td>แปลงไฟล์เสียงเป็นข้อความ ครั้งละไม่เกิน 10 นาที model บางตัวแยกผู้พูดหรือตรวจภาษาได้ ไม่มีเวลากำกับแต่ละคำ</td><td>store เปิดบริการ แล้วขอราย app quota รายเดือนเป็นชั่วโมงเสียง (ค่าเริ่มต้น 20 ชั่วโมง)</td></tr>
+<tr><td>Email</td><td>ส่ง email ในนามของ store</td><td>เปิดทั้ง store มี quota ต่อ app และของ store</td></tr>
+<tr><td>Usage measures</td><td>บันทึกสิ่งที่ app ทำสำเร็จ (เช่น จำนวนคำขอที่อนุมัติ) ให้แสดงใน Insights</td><td>เปิดทั้ง store มี quota รายเดือน</td></tr>
+<tr><td>ข้อมูลของ app อื่น</td><td>อ่านตารางของ app อื่นใน team เดียวกัน อ่านอย่างเดียว</td><td>builder ของ app เจ้าของข้อมูลอนุมัติ</td></tr>
+<tr><td>ข้อมูลอ้างอิงของบริษัท</td><td>อ่านชุดข้อมูลกลางที่ admin ดูแล (Google Sheet, calendar, API, Excel บน SharePoint) ดูบท <a href="#datasets">Datasets</a></td><td>ไม่ต้องขอ อ่านอย่างเดียว</td></tr>
+<tr><td>Extension</td><td>เรียกระบบภายนอกที่ admin เชื่อมไว้ เช่น ระบบส่งข้อความ ERP SMS</td><td>ขอราย app admin อนุมัติ</td></tr>
+<tr><td>Google Workspace</td><td>อ่านและเขียน Sheet, Drive, Doc, Slides, Calendar ที่ share ให้ service account ของ store ผู้ใช้ไม่ต้อง sign in Google</td><td>store เปิด แล้ว builder เพิ่มรายการของ app เอง</td></tr>
+<tr><td>Microsoft 365</td><td>อ่านและเขียน file SharePoint/OneDrive และ workbook Excel (upload ไม่เกิน 4 MB ต่อ file)</td><td>ขอ connection ราย app admin อนุมัติ แล้ว builder เพิ่มรายการเอง</td></tr>
+<tr><td>Google Picker</td><td>ผู้ใช้เลือก file จาก Drive ของตัวเองใน browser</td><td>เปิดทั้ง store</td></tr>
+<tr><td>OneDrive Picker</td><td>ผู้ใช้เลือก file จาก OneDrive ของตัวเอง ด้วยการ sign in Microsoft ของผู้ใช้เอง</td><td>เปิดทั้ง store</td></tr>
+<tr><td>Server code</td><td>code ฝั่ง server เก็บ secret เรียกระบบภายนอก ครั้งละไม่เกิน 10 วินาที</td><td>ขอราย app มี quota จำนวนครั้งต่อเดือน</td></tr>
+<tr><td>Scheduled jobs</td><td>ทำงานตามรอบ ทุก 15 นาทีถึงวันละครั้ง โดยไม่มีคนเปิด app</td><td>อยู่ในสิทธิ์ server code</td></tr>
+<tr><td>Webhooks</td><td>รับเหตุการณ์ที่ระบบภายนอกส่งเข้ามา</td><td>อยู่ในสิทธิ์ server code</td></tr>
+<tr><td>API for other systems</td><td>ให้ระบบนอก store เรียก app แล้วได้ JSON กลับ ด้วย key ที่ builder สร้าง</td><td>อยู่ในสิทธิ์ server code admin ปิดทั้ง store ได้</td></tr>
+<tr><td>Webhook ระหว่าง app</td><td>แจ้ง app อื่นใน store ทันทีที่มีเหตุการณ์ ส่งต่อกันได้ไม่เกิน 3 ทอด</td><td>อยู่ในสิทธิ์ server code</td></tr>
+<tr><td>Store catalog</td><td>สร้างหน้ารวม app เอง เห็น app หมวด และ team ตามที่คนเรียกเห็นใน Store</td><td>ไม่ต้องขอ ใช้ใน server code เท่านั้น</td></tr>
+<tr><td>Arsenal</td><td>เรียก route ของ arsenal ที่ห่อระบบภายนอกและเก็บ credential ไว้</td><td>admin อนุมัติราย app หรือเปิดให้ทุก app</td></tr>
+<tr><td>Assistant actions</td><td>ให้ AI assistant ของพนักงานทำงานใน app แทนเขา</td><td>อยู่ในสิทธิ์ server code builder เปิดทีละ action</td></tr>
+</tbody></table></div>
+<p>ทุก app ได้เพิ่มโดยไม่ต้องขอ: รู้ว่าใคร sign in อยู่, แถบด้านบนของ store พร้อม logo, สีและ font ของ store, ชุดหน้าจอตารางและ form มาตรฐาน, ตรวจว่า service ใดเปิดอยู่ตอนนี้ และติดตั้งเป็น app บนมือถือได้ (เฉพาะชื่อและ icon ของ app ที่เปิดเผย)</p>
+
+<h2 id="capabilities-status">ดูว่า service ใดยังใช้ไม่ได้</h2>
+<ol class="steps">
+  <li><b>เปิดหน้า app ดูกล่องเตือนด้านบน</b> คำขอที่รอ admin หรือถูกปฏิเสธ แสดงพร้อมลิงก์ไป tab ที่เกี่ยวข้อง</li>
+  <li><b>เปิด tab ของ service นั้น</b> server code ที่ <span class="ui">Server code</span>, AI และถอดเสียงที่ <span class="ui">Usage &amp; quota</span>, Microsoft 365 ที่ <span class="ui">Microsoft 365</span>, arsenal ที่ <span class="ui">Arsenals</span>
+    <figure class="shot"><img src="img/advanced/ai-pending.webp" width="940" height="148" alt="กล่อง AI ของ Kudos Wall ข้อความ AI access is pending" loading="lazy"></figure></li>
+  <li><b>ถาม agent หรือ AI assistant</b> เช่น "AI ของ app นี้อนุมัติหรือยัง" ได้คำตอบรายการเดียวกัน</li>
+</ol>
+
+<h2 id="capabilities-limits">Limit และ quota</h2>
+<p>ตัวเลขข้างล่างเป็นค่าเริ่มต้น admin อาจตั้งค่าอื่นให้ store หรือราย app แต่ละ service จำกัดจำนวนครั้งต่อนาทีต่อ app เพื่อไม่ให้ app หนึ่งรบกวน app อื่น quota รายเดือนเริ่มใหม่วันที่ 1 ค่า quota ของ app ดูได้ที่ tab <span class="ui">Usage &amp; quota</span> (admin ปรับราย app ได้)</p>
+<figure class="shot"><img src="img/app-page/tab-usage-meters.webp" width="954" height="797" alt="tab Usage &amp; quota ของ Expense Tracker กล่อง AI เป็น credits กล่อง Email, OCR และ Audio transcription แต่ละกล่องมีแถบใช้ไปเทียบ quota" loading="lazy"></figure>
+<div class="tw"><table>
+<thead><tr><th>Service</th><th>ข้อจำกัด</th></tr></thead>
+<tbody>
+<tr><td>Server code</td><td>ครั้งละไม่เกิน 10 วินาที, ค่าเริ่มต้น 50,000 ครั้งต่อเดือน (รวมงานตามรอบ webhook และ API), 60 ครั้งต่อนาที</td></tr>
+<tr><td>Scheduled jobs</td><td>รอบ 15 นาทีถึง 24 ชั่วโมง, ไม่เกิน 5 งานต่อ app (admin เพิ่มได้), ครั้งละประมาณ 15 วินาที, ล้มเหลวติดกัน 5 ครั้งหยุดเอง</td></tr>
+<tr><td>Webhooks</td><td>ไม่เกิน 10 route, ข้อมูลครั้งละไม่เกิน 256 KB, 60 ครั้งต่อนาทีต่อ route, ล้มเหลวติดกัน 5 ครั้งหยุดเอง</td></tr>
+<tr><td>API for other systems</td><td>ไม่เกิน 40 endpoint และ 20 key ต่อ app, 120 ครั้งต่อนาทีต่อ key, ข้อมูลเข้าครั้งละไม่เกิน 256 KB, key หมดอายุได้ไกลสุด 730 วัน</td></tr>
+<tr><td>AI และสร้างภาพ</td><td>งบรายเดือนเป็น credits ต่อ app งบเดียวทั้ง Production, Staging และบนเครื่อง</td></tr>
+<tr><td>ถอดเสียง</td><td>ครั้งละไม่เกิน 10 นาทีเสียง, quota รายเดือนค่าเริ่มต้น 20 ชั่วโมง</td></tr>
+<tr><td>OCR, Email, Usage measures</td><td>quota รายเดือนต่อ app</td></tr>
+<tr><td>File และ database</td><td>quota พื้นที่แยก Production และ Staging และขนาดสูงสุดต่อ file (แสดงใน <span class="ui">File storage</span>)</td></tr>
+<tr><td>Microsoft 365</td><td>upload ไม่เกิน 4 MB ต่อ file</td></tr>
+</tbody></table></div>
+<ul>
+  <li>ข้อความว่าเรียกถี่เกินไป (rate limited): รอสักครู่แล้วลองใหม่</li>
+  <li>ข้อความว่า quota หมด: รอเดือนใหม่ หรือขอ admin เพิ่ม พื้นที่เต็ม: ลบข้อมูลหรือขอ admin เพิ่ม</li>
+  <li>ข้อความว่าไม่มีสิทธิ์: service นั้นยังไม่ได้รับอนุมัติ ดู<a href="#capabilities.capabilities-status">วิธีตรวจ</a></li>
+</ul>
+
+<h2 id="capabilities-cannot">สิ่งที่ app ทำไม่ได้</h2>
+<p>ข้อจำกัดเหล่านี้เป็นการออกแบบ ไม่ใช่สิ่งที่รอเพิ่ม:</p>
+<ul>
+  <li><b>ไม่มีทางเข้าอื่นนอกจากที่ store สร้างให้</b> app ทำงานเมื่อคนเปิด, ตามรอบที่ประกาศ, เมื่อมี webhook เข้ามาที่ที่อยู่ที่ store สร้าง หรือเมื่อระบบที่ถือ key เรียก endpoint ที่ประกาศ ระบบภายนอกเริ่ม app ด้วยวิธีอื่นไม่ได้</li>
+  <li><b>หน้าจอของ app ไม่ควรถือ key หรือ password ของระบบภายนอก</b> การเรียกระบบที่ต้องใช้ credential ต้องผ่าน extension, arsenal หรือ server code (เก็บ secret ไว้ฝั่ง server) host ภายนอกที่หน้าจอ app เรียก admin ดูแลเป็นรายการให้อนุญาตหรือปฏิเสธ ถ้า store เปิดการ block host ที่ไม่ได้อนุญาตจะเรียกไม่ได้</li>
+  <li><b>ไม่มีระบบ sign in ของตัวเอง</b> store เป็นผู้ตรวจว่าใครเข้าได้ app ไม่เห็น token, password หรือ key ของ provider</li>
+  <li><b>ไม่มีขั้นตอน build</b> file ถูกเสิร์ฟตามที่ upload ทุกตัวอักษร (HTML, CSS, JavaScript ธรรมดา)</li>
+</ul>
+
+<h2 id="capabilities-data">กติกาเรื่องข้อมูล</h2>
+<ul>
+  <li>ข้อมูลของ Staging และ Live แยกกัน และเริ่มว่างทั้งคู่ ข้อมูลตัวอย่างบนเครื่องไม่ถูกเขียนขึ้น store</li>
+  <li>ข้อมูลของ app อื่นอ่านได้อย่างเดียว และเฉพาะตารางที่เจ้าของอนุมัติ</li>
+  <li>ข้อมูลส่วนบุคคลที่ app เก็บต้องประกาศทุกครั้งที่ส่ง (ดู<a href="#app-page.app-page-personal">Personal data</a>)</li>
+</ul>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#advanced"><small>← ก่อนหน้า</small>Advanced capabilities</a><a class="nx" href="#kit-reference"><small>ถัดไป →</small>Kit reference</a></nav></article>

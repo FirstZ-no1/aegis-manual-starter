@@ -1,0 +1,21 @@
+// Storefront + Builders boxes (okr-board).
+import { open, go, shot, highlight, clear, bb, around, fastShot } from "./common.mjs";
+const C = "app-page";
+const s = await open(); const p = s.page;
+await go(s, "/console/app/okr-board");
+const SF = ".box:has(h3:text-is('Storefront'))", BU = ".box:has(h3:text-is('Builders'))";
+await p.locator(SF + " textarea").fill("Quarterly goals and live progress for every team. Update your key results in one place.");
+await p.locator(SF + " button:has-text('Payroll')").click();
+let b = await bb(p, SF);
+await highlight(p, [{ sel: SF + " input", n: 1, pos: "r" }, { sel: SF + " textarea", n: 2, pos: "r" }, { sel: SF + " button:has-text('Payroll')", n: 3, pos: "tl" }, { sel: SF + " button:has-text('Save storefront')", n: 4, pos: "r" }]);
+await shot(s, C, "storefront-edit", { clip: around(b) });
+await clear(p);
+await p.click(SF + " button:has-text('Save storefront')"); await p.waitForTimeout(900);
+const inp = p.locator(BU + " input").first();
+await inp.click(); await inp.type("kamon", { delay: 60 }); await p.waitForTimeout(800);
+await p.getByText("kamon@company.co.th").first().click(); await p.waitForTimeout(500);
+b = await bb(p, BU);
+await highlight(p, [{ sel: BU + " input", n: 1 }, { sel: BU + " button:has-text('Save builders')", n: 2, pos: "r" }]);
+await shot(s, C, "builders-add", { clip: around(b) });
+await clear(p);
+await s.close();

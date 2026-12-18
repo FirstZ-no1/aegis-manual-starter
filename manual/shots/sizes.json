@@ -1,0 +1,246 @@
+{
+ "members/tour": [
+  900,
+  250
+ ],
+ "members/list-tour": [
+  932,
+  640
+ ],
+ "members/add-01-button": [
+  830,
+  110
+ ],
+ "members/add-02-form": [
+  736,
+  720
+ ],
+ "members/add-03-teams": [
+  456,
+  347
+ ],
+ "members/add-04-ready": [
+  736,
+  720
+ ],
+ "members/add-05-done": [
+  932,
+  200
+ ],
+ "members/edit-form": [
+  736,
+  791
+ ],
+ "members/remove-01-select": [
+  932,
+  261
+ ],
+ "members/remove-02-confirm": [
+  456,
+  389
+ ],
+ "members/import": [
+  456,
+  389
+ ],
+ "members/export": [
+  456,
+  271
+ ],
+ "members/source-list": [
+  932,
+  473
+ ],
+ "members/ext-list": [
+  932,
+  473
+ ],
+ "members/sources": [
+  901,
+  262
+ ],
+ "members/source-teams": [
+  736,
+  485
+ ],
+ "members/ext-tour": [
+  932,
+  311
+ ],
+ "members/ext-add": [
+  736,
+  661
+ ],
+ "members/ext-apps": [
+  656,
+  370
+ ],
+ "members/ext-link": [
+  736,
+  342
+ ],
+ "members/sources-menu": [
+  640,
+  262
+ ],
+ "members/groups-list": [
+  932,
+  358
+ ],
+ "members/groups-new": [
+  976,
+  704
+ ],
+ "members/groups-rule": [
+  976,
+  905
+ ],
+ "members/groups-view": [
+  736,
+  491
+ ],
+ "members/teams-list": [
+  930,
+  731
+ ],
+ "members/teams-new": [
+  456,
+  486
+ ],
+ "members/teams-members": [
+  736,
+  563
+ ],
+ "members/teams-appmap": [
+  930,
+  640
+ ],
+ "members/teams-appmap-app": [
+  456,
+  401
+ ],
+ "members/admins": [
+  932,
+  517
+ ],
+ "members/roles-new": [
+  736,
+  820
+ ],
+ "members/roles-teams": [
+  456,
+  347
+ ],
+ "members/roles-assign": [
+  736,
+  273
+ ],
+ "members/roles-list": [
+  932,
+  295
+ ],
+ "members/admins-who": [
+  932,
+  290
+ ],
+ "members/cleanup": [
+  930,
+  470
+ ],
+ "reviews/golive-card": [
+  930,
+  160
+ ],
+ "reviews/golive-notes": [
+  930,
+  583
+ ],
+ "reviews/golive-approve": [
+  736,
+  454
+ ],
+ "reviews/golive-decline": [
+  456,
+  329
+ ],
+ "reviews/golive-delete": [
+  456,
+  306
+ ],
+ "reviews/access-card": [
+  930,
+  270
+ ],
+ "reviews/access-approve": [
+  736,
+  475
+ ],
+ "reviews/nav": [
+  574,
+  380
+ ],
+ "reviews/server-pending": [
+  949,
+  540
+ ],
+ "reviews/server-code": [
+  930,
+  900
+ ],
+ "reviews/server-approve": [
+  456,
+  206
+ ],
+ "reviews/server-approved": [
+  930,
+  600
+ ],
+ "reviews/server-past": [
+  930,
+  600
+ ],
+ "reviews/server-monitor": [
+  930,
+  930
+ ],
+ "reviews/ai-pending": [
+  930,
+  600
+ ],
+ "reviews/ai-decline": [
+  456,
+  329
+ ],
+ "reviews/ai-approved": [
+  930,
+  520
+ ],
+ "reviews/ai-past": [
+  930,
+  520
+ ],
+ "reviews/data-pending": [
+  930,
+  600
+ ],
+ "reviews/data-active": [
+  930,
+  600
+ ],
+ "reviews/data-past": [
+  930,
+  600
+ ],
+ "reviews/bugs-list": [
+  930,
+  820
+ ],
+ "reviews/bugs-answer": [
+  736,
+  640
+ ],
+ "reviews/bugs-dismiss": [
+  456,
+  241
+ ]
+}

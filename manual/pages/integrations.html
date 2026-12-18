@@ -1,0 +1,282 @@
+<article class="page" data-page="integrations" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Admin</span></nav><h1 tabindex="-1">Integrations</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<h2 id="integrations-overview">หน้า Integrations</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations</span><span class="role a">admin</span></div>
+<p class="lede">service ที่ app ใน store ใช้ได้ เช่น AI, email, Google Workspace, Microsoft 365 แต่ละ service ตั้งค่าและเปิด/ปิดแยกกัน และมีผลกับทุก app พร้อมกัน หน้า Integrations เป็นประตูไปยังหน้าตั้งค่าของแต่ละ service ทุกหน้ามีลิงก์ <span class="ui">← Integrations</span> ด้านบนเพื่อกลับมาที่นี่</p>
+<figure class="shot"><img width="1280" height="948" src="img/integrations/tour.webp" alt="หน้า Integrations เมนู Integrations ทางซ้ายถูกกรอบหมายเลข 1 card AI ถูกกรอบหมายเลข 2 และป้าย 2 waiting บน card Extensions ถูกกรอบหมายเลข 3 มี card ทั้งหมด 14 ใบ" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">Integrations</span></b> ในเมนู Admin ตัวเลขข้างเมนูคือจำนวน request ที่รอตัดสิน (request ขอใช้ Extension รวมกับ request ขอใช้ connection Microsoft 365)</li>
+  <li><span class="n">2</span> <b>card</b> หนึ่งใบต่อหนึ่ง service กด card เพื่อเปิดหน้าตั้งค่า</li>
+  <li><span class="n">3</span> <b>ป้าย <span class="ui">N waiting</span></b> บน card Extensions และ Microsoft 365 = มี request ของ app รอให้ตัดสิน</li>
+</ol>
+<p>card ที่ role ของคุณเปิดไม่ได้จะไม่แสดง ตารางนี้บอกว่า card ใดใช้ทำอะไร และต้องมี permission ใด (ชื่อ permission ตามที่ตั้งใน <a href="#members">Members → Roles</a>)</p>
+<div class="tw"><table class="wide">
+  <thead><tr><th>Card</th><th>ใช้ทำอะไร</th><th>Permission</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#datasets"><span class="ui">Data</span></a></td><td>dataset อ้างอิงของบริษัทที่ app อ่านได้ (บท <a href="#datasets">Datasets</a>)</td><td><span class="perm">Data integrations</span></td></tr>
+    <tr><td><a href="#integrations.integrations-db"><span class="ui">Database</span></a></td><td>พื้นที่ database เริ่มต้นของแต่ละ app</td><td><span class="perm">Integrations</span></td></tr>
+    <tr><td><a href="#integrations.integrations-storage"><span class="ui">Storage</span></a></td><td>พื้นที่ file เริ่มต้นของแต่ละ app</td><td><span class="perm">Integrations</span></td></tr>
+    <tr><td><a href="#integrations.integrations-ai"><span class="ui">AI</span></a></td><td>model AI ที่ app ใช้ได้ ราคาเป็น credits และ key ของ provider</td><td><span class="perm">AI &amp; OCR settings</span></td></tr>
+    <tr><td><a href="#integrations.integrations-email"><span class="ui">Email</span></a></td><td>ให้ app ส่ง email พร้อม limit ต่อเดือน</td><td><span class="perm">Email configuration</span></td></tr>
+    <tr><td><a href="#integrations.integrations-google"><span class="ui">Google Workspace</span></a></td><td>ให้ app อ่าน/เขียน Sheets, Docs, Slides, Drive และ Calendar ที่ share ให้ store</td><td><span class="perm">Integrations</span></td></tr>
+    <tr><td><a href="#integrations.integrations-mcp"><span class="ui">Assistant connector</span></a></td><td>ให้ member ต่อ AI assistant เข้ากับ store</td><td><span class="perm">Integrations</span></td></tr>
+    <tr><td><a href="#integrations.integrations-api"><span class="ui">App APIs</span></a></td><td>ให้ระบบนอก store เรียก app ด้วย key</td><td><span class="perm">Integrations</span></td></tr>
+    <tr><td><a href="#integrations.integrations-ms"><span class="ui">Microsoft 365</span></a></td><td>file SharePoint/OneDrive และ Excel ผ่าน connection ของบริษัท</td><td><span class="perm">Integrations</span>, <span class="perm">Grant Microsoft 365 access</span></td></tr>
+    <tr><td><a href="#integrations.integrations-gpicker"><span class="ui">Google Picker</span></a></td><td>ให้ user เลือก file จาก Google Drive ของตัวเองใน app</td><td><span class="perm">Integrations</span></td></tr>
+    <tr><td><a href="#integrations.integrations-odpicker"><span class="ui">OneDrive Picker</span></a></td><td>ให้ user เลือก file จาก OneDrive ของตัวเองใน app</td><td><span class="perm">Integrations</span></td></tr>
+    <tr><td><a href="#integrations.integrations-ocr"><span class="ui">OCR</span></a></td><td>อ่านข้อความจากภาพและเอกสารสแกน</td><td><span class="perm">AI &amp; OCR settings</span></td></tr>
+    <tr><td><a href="#integrations.integrations-audio"><span class="ui">Audio Transcription</span></a></td><td>แปลงเสียงพูดเป็นข้อความ</td><td><span class="perm">Integrations</span></td></tr>
+    <tr><td><a href="#extensions"><span class="ui">Extensions</span></a></td><td>connection กับ service ภายนอก (บท <a href="#extensions">Extensions</a>)</td><td><span class="perm">Extensions</span>, <span class="perm">Grant extension access</span></td></tr>
+  </tbody>
+</table></div>
+<div class="note warn"><b>switch เปิด/ปิด service บันทึกทันที</b><p>switch ที่หัวของแต่ละหน้า (เช่น <span class="ui">AI enabled</span>, <span class="ui">OCR enabled</span>) บันทึกทันทีที่กด ยกเว้น Google Picker และ OneDrive Picker ที่ต้องกด <span class="ui">Save</span> หลังเปลี่ยน switch การปิด service ขึ้นหน้าต่างยืนยัน ให้พิมพ์ <span class="ui">Turn off</span> ในช่องแล้วกด <span class="ui">Confirm</span> เมื่อปิดแล้ว app ที่ใช้ service นั้นได้ error ทันที ช่องอื่นในหน้ามีปุ่มบันทึกของกล่องตัวเอง</p></div>
+<p>แถบ <span class="ui">Store usage</span> ที่หัวของหน้า AI, OCR, Audio Transcription, Storage, Database และ Email แสดงปริมาณที่ทุก app ใช้รวมกันในเดือนนี้ (Storage และ Database แสดงพื้นที่ที่ใช้อยู่) ตัวเลขหลัง <code>/</code> คือเพดานของทั้ง store <code>∞</code> = ไม่จำกัด</p>
+
+<h2 id="integrations-ai">AI</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> AI</span><span class="perm">AI &amp; OCR settings</span></div>
+<p>กำหนดว่า app ใช้ model AI ใดได้ ราคาของแต่ละ model เป็น credits และ key ของ provider ที่อยู่เบื้องหลัง แต่ละ app ยังต้องขอใช้ AI และได้รับอนุมัติก่อน (คิว <span class="ui">AI Access</span> ในบท <a href="#reviews">App Reviews</a>)</p>
+
+<h3 id="integrations-ai-usage">ดูการใช้ AI และเปิด/ปิด AI</h3>
+<figure class="shot"><img width="900" height="353" src="img/integrations/ai-01-usage.webp" alt="หน้า AI กล่อง Store usage แยกเป็น Apps, Code checks และ Store operations ถูกกรอบหมายเลข 1 และ switch AI enabled ถูกกรอบหมายเลข 2" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">Store usage</span></b> credits ที่ใช้ไปในเดือนนี้ แยกสามส่วน: <span class="ui">Apps</span> (app ที่ publish แล้ว), <span class="ui">Code checks</span> (การตรวจ code ด้วย AI ทุกครั้งที่ builder submit) และ <span class="ui">Store operations</span> (งานที่ admin สั่ง AI เช่น App Patches, dashboard ใน Insights, เอกสาร app)</li>
+  <li><span class="n">2</span> <b><span class="ui">AI enabled</span></b> เปิด/ปิด AI ของทุก app พร้อมกัน ทั้งเขียนข้อความและสร้างภาพ การปิดขึ้นหน้าต่าง <span class="ui">Turn off AI?</span> ให้พิมพ์ <span class="ui">Turn off</span> แล้วกด <span class="ui">Confirm</span></li>
+</ol>
+
+<h3 id="integrations-ai-keys">ใส่ key ของ provider</h3>
+<figure class="shot"><img width="900" height="340" src="img/integrations/ai-02-keys.webp" alt="กล่อง Provider API keys แถว Anthropic ที่ตั้ง key แล้ว แสดง Key set ••••9fQ2 · Picha M. ถูกกรอบหมายเลข 1 ช่อง key ของ Gemini Enterprise (Vertex AI) ที่พิมพ์แล้วถูกกรอบหมายเลข 2 และปุ่ม Save ในแถวเดียวกันถูกกรอบหมายเลข 3" loading="lazy"></figure>
+<ol class="steps">
+  <li><b>วาง key</b> ในช่องของ provider (หมายเลข 2): <span class="ui">Anthropic</span>, <span class="ui">OpenAI</span>, <span class="ui">Gemini</span>, <span class="ui">Gemini Enterprise (Vertex AI)</span> หรือ service ที่เพิ่มเองใน <a href="#integrations.integrations-ai-service">Other AI services</a></li>
+  <li><b>กด <span class="ui">Save</span></b> ในแถวเดียวกัน (หมายเลข 3) ระบบแสดง <span class="ui">Key saved</span> และแถวเปลี่ยนเป็น <span class="ui">Key set ••••</span> ตามด้วยสี่ตัวท้ายและชื่อผู้ตั้ง (หมายเลข 1) key ถูกเก็บแบบ encrypted และไม่แสดงอีก</li>
+</ol>
+<p>model ของ provider ใดใช้ได้เมื่อ provider นั้นมี key แล้วเท่านั้น <span class="ui">Remove</span> ข้าง key ลบ key ทันที การเปลี่ยน key ให้พิมพ์ key ใหม่ในช่อง <span class="ui">Replace key…</span> แล้วกด <span class="ui">Save</span></p>
+
+<h3 id="integrations-ai-models">Models (allowlist + pricing)</h3>
+<p>รายการ model ที่ app ใช้ได้ แยกเป็น <span class="ui">Chat models — tried in this order</span> และ <span class="ui">Image models — tried in this order</span> แต่ละแถวแสดงราคาเป็น credits ต่อ 1 ล้าน token (ขาเข้า · ขาออก) หรือ credits ต่อภาพ</p>
+<figure class="shot"><img width="900" height="426" src="img/integrations/ai-03-models.webp" alt="กล่อง Models (allowlist + pricing) ตัวเลือก Fallback order แบบ Cheapest first และ My order ถูกกรอบหมายเลข 1 ป้าย Not called lately · granted to 1 ของ GPT-4o mini ถูกกรอบหมายเลข 2 ปุ่ม Remove later… ถูกกรอบหมายเลข 3 และปุ่ม Edit ถูกกรอบหมายเลข 4" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">Fallback order</span></b> model ที่ app ได้แทนเมื่อ model ที่ app เลือกใช้ไม่ได้ (ถูกลบ ไม่มีราคา หรือ key ของ provider หายไป) ระบบเลือกเฉพาะจาก model ที่ app นั้นได้รับอนุมัติ <span class="ui">Cheapest first</span> = ถูกที่สุดก่อน <span class="ui">My order</span> = เรียงเอง (แต่ละแถวมีปุ่ม ↑ ↓)</li>
+  <li><span class="n">2</span> <b>ป้ายการใช้งาน</b> บอกจำนวน app ที่เรียก model นี้ใน 30 วันล่าสุดหรือได้รับอนุมัติ model นี้ กดป้ายเพื่อดูรายชื่อ app และ model ที่แต่ละ app จะได้แทนถ้าลบ model นี้
+    <figure class="shot"><img width="752" height="310" src="img/integrations/ai-04-modelapps.webp" alt="หน้าต่าง GPT-4o mini แสดง app OKR Board okr-board ของ Somchai Jaidee สถานะ granted, not called yet และข้อความสีแดง No other model to run on — its AI calls would fail" loading="lazy"></figure></li>
+  <li><span class="n">3</span> <b><span class="ui">Remove later…</span></b> นัดลบ model ล่วงหน้า (หัวข้อ <a href="#integrations.integrations-ai-retire">ลบ model ล่วงหน้า</a>)</li>
+  <li><span class="n">4</span> <b><span class="ui">Edit</span></b> แก้ model ส่วน ✕ เอา model ออกจากรายการ (มีผลเมื่อกด <span class="ui">Save AI settings</span>)</li>
+</ol>
+
+<h3 id="integrations-ai-add">เพิ่ม model</h3>
+<ol class="steps">
+  <li><b>กด <span class="ui">+ Add model</span></b> ใต้รายการ model</li>
+  <li><b>เลือก model</b> จากรายการของ provider ในช่อง <span class="ui">Model</span> (รายการแสดงเมื่อ provider มี key แล้ว) หรือเลือก <span class="ui">Other — type an id…</span> เพื่อพิมพ์ชื่อ model เอง
+    <figure class="shot"><img width="540" height="494" src="img/integrations/ai-05-addmodel.webp" alt="หน้าต่าง Add model รายการ Model (3 available) ที่เปิดอยู่มี Claude Opus 4.8, Claude Sonnet 5, Claude Haiku 4.5 และ Other — type an id… ถูกกรอบหมายเลข 1" loading="lazy"><figcaption><span class="n">1</span> รายการ model ของ provider</figcaption></figure></li>
+  <li><b>ตรวจ <span class="ui">Provider</span>, <span class="ui">Kind</span> (<span class="ui">Chat</span> หรือ <span class="ui">Image</span>) และราคา</b> model ที่มีราคาเผยแพร่ ระบบเติมราคาให้ ถ้าช่อง <span class="ui">credits in / 1M</span> และ <span class="ui">credits out / 1M</span> (หรือ <span class="ui">credits / image</span>) เป็น 0 ให้ใส่ราคาเอง ราคานี้ใช้นับงบ AI รายเดือนของแต่ละ app แล้วกด <span class="ui">Done</span>
+    <figure class="shot"><img width="530" height="494" src="img/integrations/ai-06-done.webp" alt="หน้าต่าง Edit model ช่อง Model แสดง Claude Opus 4.8 ถูกกรอบหมายเลข 2 ช่อง Provider Anthropic, Kind Chat, credits in / 1M และ credits out / 1M และปุ่ม Done ถูกกรอบหมายเลข 3" loading="lazy"><figcaption><span class="n">2</span> model ที่เลือก <span class="n">3</span> ปุ่ม Done</figcaption></figure>
+    หน้าต่างนี้ยังไม่บันทึก (<span class="ui">Changes are saved when you click Save AI settings.</span>)</li>
+  <li><b>ตั้งค่าเริ่มต้นแล้วกด <span class="ui">Save AI settings</span></b> ระบบแสดง <span class="ui">AI settings saved</span>
+    <figure class="shot"><img width="900" height="407" src="img/integrations/ai-07-save.webp" alt="ปุ่ม + Add model ถูกกรอบหมายเลข 1 ช่อง Global default model (chat) แสดง Claude Sonnet 5 ถูกกรอบหมายเลข 2 ช่อง Rate (req/min) 30 ถูกกรอบหมายเลข 3 กล่อง Code checks มี Verdict model และ Notes model ถูกกรอบหมายเลข 4 และปุ่ม Save AI settings ถูกกรอบหมายเลข 5" loading="lazy"></figure>
+    <dl class="gl">
+      <dt><span class="ui">Global default model (chat)</span>, <span class="ui">Default image model</span></dt><dd>model ที่ app ได้เมื่อไม่ได้ระบุ model</dd>
+      <dt><span class="ui">Rate (req/min)</span></dt><dd>จำนวนครั้งต่อนาทีต่อ app (store ตัวอย่างตั้งไว้ 30)</dd>
+      <dt><span class="ui">Max tokens / call</span></dt><dd>ความยาวคำตอบสูงสุดต่อครั้ง</dd>
+      <dt><span class="ui">Code checks</span></dt><dd>model ที่ใช้ตรวจ code ทุกครั้งที่ builder submit <span class="ui">Verdict model</span> ตัดสินว่า submission ผ่านหรือไม่ ควรใช้ model ที่เก่ง <span class="ui">Notes model</span> ให้คำแนะนำเท่านั้น ใช้ model ที่ถูกกว่าได้ <span class="ui">(same as default)</span> = ใช้ default model</dd>
+    </dl></li>
+</ol>
+<p>ถ้าการบันทึกเอา model ที่มี app ใช้อยู่ออก ระบบแสดงหน้าต่างรายชื่อ app ที่ได้รับผลกระทบและ model ที่แต่ละ app จะได้แทน พร้อม switch <span class="ui">Email the builders of these apps</span> เพื่อส่ง email แจ้ง builder</p>
+
+<h3 id="integrations-ai-retire">ลบ model ล่วงหน้า</h3>
+<p>ใช้เมื่อจะเลิกใช้ model แต่อยากให้ builder มีเวลาเปลี่ยน model ยังใช้ได้จนถึงวันที่กำหนด แล้วออกจากรายการเอง app ที่ใช้อยู่ย้ายไปใช้ model อื่นที่ได้รับอนุมัติ</p>
+<ol class="steps">
+  <li><b>กด <span class="ui">Remove later…</span></b> ในแถวของ model</li>
+  <li><b>ใส่ <span class="ui">Remove in (days)</span></b> ใต้ช่องแสดงวันที่ลบ (ค่าเริ่มต้น 30 วัน)</li>
+  <li><b>เลือก <span class="ui">Email the builders of apps that use it</span></b> และพิมพ์ <span class="ui">Note to the builders (optional)</span> เช่น เหตุผลและ model ที่แนะนำ builder ได้ email ทันทีและอีกครั้งเมื่อ model ถูกลบ
+    <figure class="shot"><img width="472" height="582" src="img/integrations/ai-08-retire.webp" alt="หน้าต่าง Remove GPT-4o mini later กรอบ 2 ล้อมช่อง Remove in (days) ค่า 30 กรอบ 3 ล้อมช่องติ๊ก Email the builders of apps that use it ช่อง Note to the builders (optional) และกรอบ 4 ล้อมปุ่ม Schedule removal" loading="lazy"></figure></li>
+  <li><b>กด <span class="ui">Schedule removal</span></b> บันทึกทันที แถวของ model แสดง <span class="ui">Being removed on</span> วันที่ และปุ่มเปลี่ยนเป็น <span class="ui">Keep</span> (กดเพื่อยกเลิกการนัดลบ)</li>
+</ol>
+
+<h3 id="integrations-ai-service">Other AI services</h3>
+<p>เพิ่ม service AI ที่รับ request รูปแบบเดียวกับ OpenAI เช่น AI gateway ขององค์กร ได้สูงสุด 8 service model ของ service นั้นคิดราคาและนับ credits เหมือน model อื่น</p>
+<ol class="steps">
+  <li><b>กด <span class="ui">+ Add AI service</span></b> ในกล่อง <span class="ui">Other AI services</span></li>
+  <li><b>ใส่ <span class="ui">Name</span> และ <span class="ui">Base URL</span></b> ที่ผู้ให้บริการให้มา (ต้องขึ้นต้นด้วย <code>https://</code>) แล้วกด <span class="ui">Add service</span> ระบบบันทึกทันที
+    <figure class="shot"><img width="1050" height="504" src="img/integrations/ai-09-service.webp" alt="หน้าต่าง Add AI service ช่อง Name ใส่ชื่อ AI Gateway ของบริษัท ช่อง Base URL ใส่ https://ai-gateway.company.co.th/v1 ถูกกรอบหมายเลข 1 และปุ่ม Add service ถูกกรอบหมายเลข 2" loading="lazy"><figcaption><span class="n">1</span> Base URL <span class="n">2</span> ปุ่ม Add service</figcaption></figure></li>
+  <li><b>ใส่ key ของ service</b> ในกล่อง <span class="ui">Provider API keys</span> (มีแถวใหม่ชื่อ service) แล้ว<a href="#integrations.integrations-ai-add">เพิ่ม model</a> ของ service นั้น</li>
+</ol>
+<p><span class="ui">Edit</span> แก้ชื่อหรือ Base URL <span class="ui">Remove</span> ลบ service และ key ของ service ถ้ายังมี model ในรายการที่ใช้ service นั้น ให้ลบหรือเปลี่ยน model เหล่านั้นด้วย ไม่เช่นนั้น app ที่เรียก model นั้นได้ error</p>
+
+<h2 id="integrations-ocr">OCR</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> OCR</span><span class="perm">AI &amp; OCR settings</span></div>
+<p>ให้ app อ่านข้อความจากภาพถ่ายและเอกสารสแกน ทุก app ใช้ได้โดยไม่ต้องขออนุมัติ admin ควบคุมด้วย switch และจำนวนครั้งต่อ app ต่อเดือน</p>
+<figure class="shot"><img width="900" height="690" src="img/integrations/ocr-01.webp" alt="หน้า OCR กล่อง Store usage 214 ครั้ง switch OCR enabled ถูกกรอบหมายเลข 1 ช่อง Default language hints มี Thai th และ English en ถูกกรอบหมายเลข 2 ช่อง Per-app quota (calls/mo) 200 ถูกกรอบหมายเลข 3 และปุ่ม Save OCR settings ถูกกรอบหมายเลข 4" loading="lazy"></figure>
+<ol class="steps">
+  <li><b>เลือก <span class="ui">Default language hints</span></b> (หมายเลข 2) ภาษาที่ระบบเน้นเมื่อ app ไม่ได้ระบุภาษา เลือกจากรายการในช่อง <span class="ui">Add a language…</span> หรือพิมพ์รหัสภาษา เช่น <code>th</code></li>
+  <li><b>ตั้ง <span class="ui">Per-app quota (calls/mo)</span></b> (หมายเลข 3) จำนวนครั้งต่อ app ต่อเดือน ปรับราย app ได้ที่ App Settings (บท <a href="#admin-apps">Apps</a>)</li>
+  <li><b>กด <span class="ui">Save OCR settings</span></b> ระบบแสดง <span class="ui">OCR settings saved</span></li>
+</ol>
+<p>switch <span class="ui">OCR enabled</span> (หมายเลข 1) เปิด/ปิดทั้ง store บันทึกทันที</p>
+
+<h2 id="integrations-audio">Audio Transcription</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> Audio Transcription</span><span class="perm">Integrations</span></div>
+<p>ให้ app แปลงเสียงพูดเป็นข้อความด้วยบัญชี OpenAI ของบริษัท แต่ละ app ต้องขอใช้และให้ admin อนุมัติเหมือน AI การใช้นับเป็นนาทีของเสียงต่อเดือน ประมาณจากขนาด file</p>
+<ol class="steps">
+  <li><b>ใส่ key</b> ในกล่อง <span class="ui">OpenAI API key</span> แล้วกด <span class="ui">Save</span> key นี้แยกจาก key ในหน้า AI การเปลี่ยนอันหนึ่งไม่เปลี่ยนอีกอัน
+    <figure class="shot"><img width="900" height="682" src="img/integrations/audio-01-key.webp" alt="หน้า Audio Transcription กล่อง Store usage 11 hr 38 min / 100 hr switch Audio transcription enabled ถูกกรอบหมายเลข 1 และกล่อง OpenAI API key ที่ตั้ง key แล้ว Key set ••••7kR2 ถูกกรอบหมายเลข 2" loading="lazy"><figcaption><span class="n">1</span> switch เปิด/ปิด <span class="n">2</span> OpenAI API key</figcaption></figure></li>
+  <li><b>เลือก model ที่อนุญาต</b> ติ๊ก model ในกล่อง <span class="ui">Models apps may use</span> กด <span class="ui">Make default</span> ที่ model ที่ app ได้เมื่อไม่ได้ระบุ แล้วกด <span class="ui">Save models</span> (ระบบแสดง <span class="ui">Models saved</span>)
+    <figure class="shot"><img width="900" height="533" src="img/integrations/audio-02-models.webp" alt="กล่อง Models apps may use มี GPT Transcribe, GPT-4o mini Transcribe, GPT-4o Transcribe และ GPT-4o Transcribe (speakers) ปุ่ม Make default ถูกกรอบหมายเลข 1 และปุ่ม Save models ถูกกรอบหมายเลข 2" loading="lazy"><figcaption><span class="n">1</span> Make default <span class="n">2</span> Save models</figcaption></figure>
+    ทุก model นับนาทีเท่ากัน การอนุญาตหลาย model เปลี่ยนความแม่นยำและความเร็ว ไม่เปลี่ยน limit <span class="ui">GPT-4o Transcribe (speakers)</span> แยกข้อความตามผู้พูด ต้องอนุญาตอย่างน้อยหนึ่ง model</li>
+  <li><b>ตั้ง <span class="ui">Quotas</span></b> แล้วกด <span class="ui">Save quotas</span> (ระบบแสดง <span class="ui">Quotas saved</span>)
+    <figure class="shot"><img width="900" height="318" src="img/integrations/audio-03-quotas.webp" alt="กล่อง Quotas มีช่อง Per-app quota (minutes/mo), Store quota (minutes/mo) และ Rate limit (calls/min/app) ปุ่ม Save quotas ถูกกรอบหมายเลข 1" loading="lazy"><figcaption><span class="n">1</span> Save quotas</figcaption></figure>
+    <dl class="gl">
+      <dt><span class="ui">Per-app quota (minutes/mo)</span></dt><dd>นาทีต่อ app ต่อเดือน ปรับราย app ได้ที่ App Settings</dd>
+      <dt><span class="ui">Store quota (minutes/mo)</span></dt><dd>รวมทุก app 0 = ไม่จำกัด</dd>
+      <dt><span class="ui">Rate limit (calls/min/app)</span></dt><dd>จำนวนครั้งต่อนาทีต่อ app</dd>
+    </dl></li>
+  <li><b>เปิด switch <span class="ui">Audio transcription enabled</span></b></li>
+</ol>
+<p>เสียงหนึ่งครั้งยาวได้ไม่เกิน 10 นาทีและ 20 MB เสียงที่ยาวกว่านั้น app ต้องตัดแบ่งเอง file เสียงถูกส่งไปถอดความที่ OpenAI <span class="ui">Remove</span> ข้าง key ลบ key (ยืนยันในหน้าต่าง <span class="ui">Remove the OpenAI key?</span>) app ถอดความไม่ได้จนกว่าจะใส่ key ใหม่</p>
+
+<h2 id="integrations-storage">Storage</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> Storage</span><span class="perm">Integrations</span></div>
+<p>พื้นที่ file เริ่มต้นต่อ app สำหรับ file ที่ user upload และ file ที่ app สร้าง ใช้กับทุก app ที่ไม่ได้ตั้งค่าเฉพาะ</p>
+<figure class="shot"><img width="900" height="532" src="img/integrations/storage-01.webp" alt="หน้า Storage กล่อง Store usage 0.58 GB และกล่อง Default per-app quota (GB) ช่อง Live (GB) ถูกกรอบหมายเลข 1 ช่อง Staging (GB) ถูกกรอบหมายเลข 2 และปุ่ม Save defaults ถูกกรอบหมายเลข 3" loading="lazy"></figure>
+<ol class="steps">
+  <li><b>ใส่ <span class="ui">Live (GB)</span> และ <span class="ui">Staging (GB)</span></b> เว้นว่าง = ค่าเริ่มต้นของระบบ (Live 1.00 GB, Staging 0.25 GB)</li>
+  <li><b>กด <span class="ui">Save defaults</span></b> ระบบแสดง <span class="ui">Storage defaults saved</span></li>
+</ol>
+<p>ปรับราย app ได้ที่ App Settings (บท <a href="#admin-apps">Apps</a>)</p>
+
+<h2 id="integrations-db">Database</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> Database</span><span class="perm">Integrations</span></div>
+<p>พื้นที่ database เริ่มต้นต่อ app สำหรับ app ที่เก็บข้อมูล</p>
+<figure class="shot"><img width="900" height="495" src="img/integrations/db-01.webp" alt="หน้า Database กล่อง Store usage 0.16 GB และกล่อง Default per-app DB quota (GB) ช่องตัวเลขถูกกรอบหมายเลข 1 และปุ่ม Save default ถูกกรอบหมายเลข 2" loading="lazy"></figure>
+<ol class="steps">
+  <li><b>ใส่ขนาดเป็น GB</b> ในกล่อง <span class="ui">Default per-app DB quota (GB)</span> เว้นว่าง = ค่าเริ่มต้นของระบบ</li>
+  <li><b>กด <span class="ui">Save default</span></b> ระบบแสดง <span class="ui">Database defaults saved</span></li>
+</ol>
+
+<h2 id="integrations-email">Email</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> Email</span><span class="perm">Email configuration</span></div>
+<p>ให้ app ส่ง email เช่น ยืนยันการจอง รายงานประจำวัน (หน้านี้ชื่อ <span class="ui">Email service</span>) แยกจาก email แจ้งเตือนของ store ที่ตั้งใน <a href="#settings">Store Settings → Email</a> email ที่ app ส่งนับใน limit รายเดือนต่อ app และต่อ store</p>
+<figure class="shot"><img width="900" height="960" src="img/integrations/email-01.webp" alt="หน้า Email service กล่อง Store usage แยก App sends 1,180 และ Store notifications 41 switch Email service ถูกกรอบหมายเลข 1 หัวข้อ Quotas (emails / month) ถูกกรอบหมายเลข 2 ช่องติ๊ก Use my Store Settings → Email credential ถูกกรอบหมายเลข 3 ปุ่ม Send test ถูกกรอบหมายเลข 4 และปุ่ม Save email service ถูกกรอบหมายเลข 5" loading="lazy"></figure>
+<ol class="steps">
+  <li><b>เปิด switch <span class="ui">Email service</span></b> (หมายเลข 1) กล่อง Quotas และ Credential แสดงเมื่อเปิดแล้วเท่านั้น</li>
+  <li><b>ตั้ง <span class="ui">Quotas (emails / month)</span></b> (หมายเลข 2): <span class="ui">Store-wide cap (0 = unlimited)</span> รวมทุก app และ <span class="ui">Default per-app cap</span> ต่อ app (ปรับราย app ได้ที่ App Settings) นับใหม่ทุกต้นเดือน</li>
+  <li><b>เลือกบัญชีส่ง</b> ติ๊ก <span class="ui">Use my Store Settings → Email credential</span> (หมายเลข 3) เพื่อส่งจากบัญชีเดียวกับ email แจ้งเตือนของ store หรือเอาติ๊กออกแล้วกรอกบัญชีแยก (ช่องเหมือนในหน้า <a href="#settings">Store Settings → Email</a>)
+    <figure class="shot"><img width="900" height="710" src="img/integrations/email-02-own.webp" alt="กล่อง Credential เมื่อเอาติ๊กออก แสดงช่องกรอกบัญชีส่งแยก" loading="lazy"></figure></li>
+  <li><b>กด <span class="ui">Save email service</span></b> (หมายเลข 5) ระบบแสดง <span class="ui">Email service saved</span></li>
+  <li><b>ทดสอบ</b> พิมพ์ email ของคุณในกล่อง <span class="ui">Send a test email</span> แล้วกด <span class="ui">Send test</span> (หมายเลข 4) ระบบส่งด้วยค่าที่บันทึกแล้ว จึงต้องบันทึกก่อนทดสอบ</li>
+</ol>
+<p>การปิด switch ขึ้นหน้าต่าง <span class="ui">Turn off the email service?</span> พิมพ์ <span class="ui">Turn off</span> ในช่องแล้วกด <span class="ui">Confirm</span> app ที่ส่ง email จะส่งไม่ได้ทันที</p>
+<figure class="shot"><img width="472" height="280" src="img/integrations/email-03-off.webp" alt="หน้าต่าง Turn off the email service? ข้อความ Apps will no longer be able to send email immediately ช่องให้พิมพ์ Turn off และปุ่ม Cancel กับ Confirm" loading="lazy"></figure>
+<ul>
+  <li>แถบ <span class="ui">Store usage</span> แยก <span class="ui">App sends</span> กับ <span class="ui">Store notifications</span> เพดานของ store นับเฉพาะ email ของ app email แจ้งเตือนของ store ไม่มีเพดาน</li>
+  <li><span class="ui">Reset</span> (แสดงเมื่อมีบัญชีส่งแยกบันทึกไว้) ลบบัญชีส่งที่ตั้งไว้ ยืนยันในหน้าต่าง <span class="ui">Reset the email service?</span> app ส่ง email ไม่ได้จนกว่าจะตั้งค่าใหม่</li>
+</ul>
+
+<h2 id="integrations-google">Google Workspace</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> Google Workspace</span><span class="perm">Integrations</span></div>
+<p>switch เดียวที่ให้ app อ่าน/เขียน Google Sheets, Docs, Slides, file/folder ใน Drive และ Calendar ที่ builder share ให้ <b>service account ของ store</b> ไม่ต้องให้ user sign in หรือกดยินยอม service account เห็นเฉพาะสิ่งที่มีคน share ให้</p>
+<figure class="shot"><img width="900" height="785" src="img/integrations/google-01.webp" alt="หน้า Google Workspace switch ถูกกรอบหมายเลข 1 ช่อง Service account address พร้อมปุ่ม Copy ถูกกรอบหมายเลข 2 และหัวข้อ How a builder connects a Sheet, Doc, folder, or calendar ถูกกรอบหมายเลข 3 ด้านล่างมีกล่องเตือน Share carefully" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>switch <span class="ui">Google Workspace (Sheets, Docs, Slides, Drive, Calendar)</span></b> เปิด/ปิดทั้งหมดพร้อมกัน การปิดขึ้นหน้าต่าง <span class="ui">Turn off Google Workspace?</span></li>
+  <li><span class="n">2</span> <b><span class="ui">Service account address</span></b> ที่อยู่ที่ builder ต้อง share file ให้ กด <span class="ui">Copy</span> เพื่อคัดลอก</li>
+  <li><span class="n">3</span> <b>ขั้นตอนของ builder</b>: เปิด file (หรือ Calendar → Settings) → <b>Share</b> → วางที่อยู่ service account → เลือก <b>Editor</b> (ให้ app เขียนได้) หรือ <b>Viewer</b> (อ่านอย่างเดียว) → <b>Send</b> แล้วเพิ่ม link ของ file ใน tab <span class="ui">Google</span> ของหน้า app (บท <a href="#app-page">หน้า App</a>) app ใช้ได้เฉพาะรายการในหน้าของตัวเอง ทุกการเพิ่มบันทึกใน Store Activity</li>
+</ol>
+<div class="note warn"><b>Share อย่างระวัง</b><p>อะไรที่ share ให้ที่อยู่นี้ app และ<b>ทุกคนที่ใช้ app</b> อ่าน/เขียนได้ share เฉพาะ file เดียวที่ app ต้องใช้ ไม่ share ทั้ง Drive หรือ file ลับ ใช้ Viewer เมื่ออ่านอย่างเดียวพอ การถอนสิทธิ์ให้ลบที่อยู่นี้ออกจากรายการ Share ของ file</p></div>
+<p>ตั้งค่าครั้งเดียวใน Google Cloud: เปิด API ของ Sheets, Drive, Docs, Slides และ Calendar ใน project ของ store ไม่มี key ให้วางในหน้านี้ app เข้าถึง Google ในฐานะ service account ของ store เท่านั้น ไม่ได้เข้าถึงในฐานะ user ที่ sign in (เช่น อ่าน Gmail หรือ Drive ส่วนตัวของ user ไม่ได้) ถ้าต้องการให้ user เลือก file จาก Drive ของตัวเอง ใช้ <a href="#integrations.integrations-gpicker">Google Picker</a></p>
+
+<h2 id="integrations-gpicker">Google Picker</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> Google Picker</span><span class="perm">Integrations</span></div>
+<p>ให้ user เลือก file หรือ folder จาก Google Drive ของตัวเองภายใน app user ยินยอมทุกครั้งที่เลือก และ app เห็นเฉพาะสิ่งที่ user เลือก</p>
+<figure class="shot"><img width="900" height="552" src="img/integrations/gpicker-01.webp" alt="หน้า Google Picker ปุ่ม Setup guide ถูกกรอบหมายเลข 1 ช่อง OAuth client ID ถูกกรอบหมายเลข 2 ช่อง API key ถูกกรอบหมายเลข 3 switch Google Drive integration ถูกกรอบหมายเลข 4 และปุ่ม Save ถูกกรอบหมายเลข 5" loading="lazy"></figure>
+<ol class="steps">
+  <li><b>กด <span class="ui">Setup guide</span></b> (หมายเลข 1) แล้วทำตามใน Google Cloud Console (ราวห้านาที) สรุปขั้นตอนในหน้าต่าง <span class="ui">Set up Google Drive — step by step</span>:
+    
+    <ul>
+      <li>เปิด <b>Google Picker API</b> และ <b>Google Drive API</b></li>
+      <li>ตั้ง OAuth consent screen แบบ Internal และเพิ่ม scope <code>drive.file</code></li>
+      <li>สร้าง OAuth client ID แบบ Web application ใส่ที่อยู่ของ app ที่หน้าต่างแสดง (เช่น <code>https://apps.company.co.th</code>) ใน Authorized JavaScript origins</li>
+      <li>สร้าง API key จำกัด website เป็นที่อยู่เดียวกัน และจำกัด API ให้ใช้ได้ทั้ง Google Picker API และ Google Drive API (ถ้าเลือกแค่ Picker จะได้ error ว่า developer key is invalid)</li>
+      <li>ตั้งชื่อ app บน consent screen ตามชื่อ store เพราะ user เห็นชื่อนี้ตอนเลือก file</li>
+    </ul></li>
+  <li><b>วาง <span class="ui">OAuth client ID</span> และ <span class="ui">API key</span></b> (หมายเลข 2, 3) ทั้งสองค่าเป็นค่าสาธารณะ เก็บในหน้านี้ได้</li>
+  <li><b>เปิด switch <span class="ui">Google Drive integration</span></b> (หมายเลข 4) แล้ว<b>กด <span class="ui">Save</span></b> (หมายเลข 5) ระบบแสดง <span class="ui">Google Drive settings saved</span> switch มีผลเมื่อกด Save</li>
+</ol>
+
+<h2 id="integrations-ms">Microsoft 365</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> Microsoft 365</span><span class="perm">Integrations</span><span class="perm">Grant Microsoft 365 access</span></div>
+<p>ให้ app อ่านและเขียน file SharePoint/OneDrive และทำงานใน Excel แต่ละ <b>connection</b> คือ app registration หนึ่งรายการใน Microsoft Entra ของบริษัท และเข้าถึงได้เฉพาะ SharePoint site ที่ได้รับอนุญาต builder ขอใช้ connection ผ่าน AI agent admin ตัดสิน แล้ว app เข้าถึงได้เฉพาะ site, library, folder และ file ในรายการของ app เอง</p>
+<figure class="shot"><img width="900" height="501" src="img/integrations/ms-01-list.webp" alt="หน้า Microsoft 365 ปุ่ม Setup guide ถูกกรอบหมายเลข 1 ปุ่ม Add connection ถูกกรอบหมายเลข 2 ตาราง Connections แถว Microsoft 365 default switch ถูกกรอบหมายเลข 3 ปุ่ม Apps ถูกกรอบหมายเลข 4 ปุ่ม Edit ถูกกรอบหมายเลข 5 และกล่องเตือน Grant carefully" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">Setup guide</span></b> ขั้นตอนสร้าง registration ใน Microsoft Entra</li>
+  <li><span class="n">2</span> <b><span class="ui">Add connection</span></b> เพิ่ม connection แนะนำหนึ่ง connection ต่อหนึ่งฝ่าย เพื่อให้แต่ละ connection ได้รับอนุญาตเฉพาะ site ของฝ่ายนั้น</li>
+  <li><span class="n">3</span> <b>switch</b> เปิด/ปิด connection (ยืนยันในหน้าต่าง <span class="ui">Switch off “…”?</span>) เมื่อปิด app ที่ใช้ connection นี้ได้ error ทุกครั้งที่เรียก Microsoft</li>
+  <li><span class="n">4</span> <b><span class="ui">Apps</span></b> หน้า app ที่ขอใช้ connection นี้ ตัวเลขบนปุ่มคือ request ที่รออยู่ (หัวข้อ <a href="#integrations.integrations-ms-apps">อนุมัติ app</a>)</li>
+  <li><span class="n">5</span> <b><span class="ui">Edit</span></b> แก้ connection</li>
+</ol>
+
+<h3 id="integrations-ms-add">เพิ่มหรือแก้ connection</h3>
+<p>ผู้ดูแล Microsoft ของบริษัทสร้าง registration ตาม <span class="ui">Setup guide</span> (ราว 10 นาที): permission แบบ Application <code>Sites.Selected</code> พร้อม <b>Grant admin consent</b> แล้วสร้าง client secret และจดวันหมดอายุ</p>
+<figure class="shot"><img width="744" height="563" src="img/integrations/ms-02-guide.webp" alt="หน้าต่าง Set up a Microsoft 365 connection — step by step มีเก้าขั้นและกล่องเตือนว่า secret มีอายุไม่เกิน 24 เดือน" loading="lazy"></figure>
+<ol class="steps">
+  <li><b>กด <span class="ui">Add connection</span></b> (หรือ <span class="ui">Edit</span> ในแถวที่มีอยู่)</li>
+  <li><b>กรอก <span class="ui">Name</span> และ <span class="ui">Id</span></b> Id คือชื่อที่ app ใช้เรียก connection (ตัวเล็ก ตัวเลข และขีด 2–32 ตัว ขึ้นต้นด้วยตัวอักษร) เปลี่ยนภายหลังไม่ได้ connection แรกใช้ <code>default</code></li>
+  <li><b>กรอก <span class="ui">Directory (tenant) ID</span>, <span class="ui">Application (client) ID</span> และ <span class="ui">Client secret</span></b> เมื่อแก้ connection ที่มี secret แล้ว ช่อง secret เว้นว่างเพื่อคงค่าเดิม (ป้ายบอกสี่ตัวท้ายที่เก็บไว้) ใส่ <span class="ui">Secret expires</span> เพื่อให้หน้านี้เตือนล่วงหน้าหนึ่งเดือนก่อน secret หมดอายุ
+    <figure class="shot"><img width="772" height="862" src="img/integrations/ms-03-edit.webp" alt="หน้าต่าง Edit “Microsoft 365” ช่อง Name, Id default, Directory (tenant) ID ถูกกรอบหมายเลข 1, Application (client) ID, Client secret · stored (…9xQ4), Secret expires, Offered to teams และ switch Switched on ถูกกรอบหมายเลข 2" loading="lazy"><figcaption><span class="n">1</span> ค่าจาก Entra <span class="n">2</span> Switched on</figcaption></figure></li>
+  <li><b>(ถ้าต้องการ) เลือก team</b> ใน <span class="ui">Offered to teams</span> ค่าเริ่มต้น <span class="ui">Every team</span> ถ้าเลือก team ไว้ เฉพาะ app ใน team นั้นและ sub-team ขอใช้ได้ app อื่นไม่เห็น connection นี้</li>
+  <li><b>กด <span class="ui">Save connection</span></b> ระบบแสดง <span class="ui">Saved</span></li>
+</ol>
+<div class="note warn"><b>Client secret มีวันหมดอายุ</b><p>secret มีอายุไม่เกิน 24 เดือน เมื่อหมดอายุ ทุก app ที่ใช้ connection นั้นหยุดทำงานจนกว่าจะวาง secret ใหม่ ใส่ <span class="ui">Secret expires</span> ไว้เสมอ</p></div>
+
+<h3 id="integrations-ms-grant">อนุญาต site ให้ connection</h3>
+<p>Microsoft ไม่มีหน้าตั้งค่าสำหรับอนุญาตทีละ site ผู้ดูแล Microsoft ต้องส่ง request สองครั้งใน Graph Explorer ในฐานะ admin ส่วน <span class="ui">Grant one SharePoint site to this connection (your Microsoft admin runs these)</span> ในหน้าต่างแก้ connection เตรียม request ให้คัดลอก</p>
+<ol class="steps">
+  <li><b>วาง link ของ site</b> ในช่องท้ายหน้าต่าง ระบบสร้าง request สองขั้น
+    <figure class="shot"><img width="800" height="984" src="img/integrations/ms-04-grant.webp" alt="ส่วน Grant one SharePoint site ช่อง link ใส่ https://company.sharepoint.com/sites/Finance ถูกกรอบหมายเลข 1 ขั้น 1 GET พร้อมปุ่ม Copy ถูกกรอบหมายเลข 2 ขั้น 2 POST พร้อม body และปุ่ม Copy ถูกกรอบหมายเลข 3 และปุ่ม Save connection ถูกกรอบหมายเลข 4" loading="lazy"><figcaption><span class="n">1</span> link ของ site <span class="n">2</span> <span class="n">3</span> ปุ่ม Copy</figcaption></figure></li>
+  <li><b>กด <span class="ui">Copy</span></b> ที่ขั้น 1 (GET หา id ของ site) และขั้น 2 (POST พร้อม body) ส่งให้ผู้ดูแล Microsoft run ใน Graph Explorer ถ้าให้ app อ่านอย่างเดียว เปลี่ยน <code>"write"</code> เป็น <code>"read"</code> ใน body</li>
+  <li><b>ทดสอบ</b> builder เพิ่ม site ใน tab Microsoft ของ app แล้วกด <span class="ui">Test</span> เพื่อยืนยันว่าอนุญาตสำเร็จ</li>
+</ol>
+<p>ครั้งแรก Graph Explorer ขอ permission <code>Sites.FullControl.All</code> นั่นคือ permission ของตัว Graph Explorer สำหรับเขียนการอนุญาต ไม่ใช่ของ connection</p>
+
+<h3 id="integrations-ms-apps">อนุมัติ app ให้ใช้ connection</h3>
+<div class="tags"><span class="perm">Grant Microsoft 365 access</span></div>
+<p>กด <span class="ui">Apps</span> ในแถวของ connection หน้า connection แสดงชื่อ, id, สถานะ, จำนวน app ที่อนุมัติ และรายการ <span class="ui">Apps that asked for this connection</span> request ที่รออยู่แสดงก่อน</p>
+<figure class="shot"><img width="900" height="449" src="img/integrations/ms-05-apps.webp" alt="หน้า connection Microsoft 365 default · switched on · 2 apps approved ปุ่ม Edit connection ถูกกรอบหมายเลข 1 และตาราง Apps that asked for this connection ถูกกรอบหมายเลข 2 มี Expense Tracker และ Asset Log สถานะ Approved พร้อมปุ่ม Pause และ Revoke" loading="lazy"></figure>
+<ul>
+  <li>แถวสถานะ <span class="ui">Requested</span>: อ่าน Purpose แล้วกด <span class="ui">Approve</span> หรือ <span class="ui">Decline</span> (Decline ให้พิมพ์หมายเหตุถึง builder ซึ่งส่งไปใน email)</li>
+  <li>แถวสถานะ <span class="ui">Approved</span>: <span class="ui">Pause</span> หยุดชั่วคราวโดยคงการอนุมัติ (สถานะเป็น <span class="ui">Paused</span> กด <span class="ui">Resume</span> เพื่อใช้ต่อ) <span class="ui">Revoke</span> ถอนสิทธิ์</li>
+  <li>ผู้ที่มีแค่ permission <span class="perm">Integrations</span> เห็นรายการนี้แต่ตัดสินไม่ได้ (<span class="ui">Your role can view these, not change them.</span>)</li>
+  <li><span class="ui">Remove</span> ในหน้าต่างแก้ connection ลบ connection และ credential ที่เก็บไว้ ระบบไม่ยอมลบถ้ายังมี app ที่อนุมัติ รอตัดสิน หรือมี resource ภายใต้ connection นั้น</li>
+</ul>
+
+<h2 id="integrations-odpicker">OneDrive Picker</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> OneDrive Picker</span><span class="perm">Integrations</span></div>
+<p>ให้ user เลือก file จาก OneDrive ของตัวเองภายใน app user sign in ด้วยบัญชี Microsoft ของตัวเองและกดยินยอม app เห็นเฉพาะ file ที่เลือก ทำงานใน browser ของ user ไม่ผ่าน store ต่างจาก Microsoft 365 ที่เป็น connection ของ store ไปยัง site ของทีม</p>
+<figure class="shot"><img width="900" height="544" src="img/integrations/odpicker-01.webp" alt="หน้า OneDrive Picker ปุ่ม Setup guide ถูกกรอบหมายเลข 1 ช่อง Application (client) ID ถูกกรอบหมายเลข 2 ช่อง Directory (tenant) ID ถูกกรอบหมายเลข 3 switch OneDrive Picker ถูกกรอบหมายเลข 4 และปุ่ม Save ถูกกรอบหมายเลข 5" loading="lazy"></figure>
+<ol class="steps">
+  <li><b>กด <span class="ui">Setup guide</span></b> แล้วทำตามใน Microsoft Entra (ราวห้านาที): สร้าง registration ใหม่ ตั้งชื่อตาม store (user เห็นชื่อนี้ตอน sign in) เพิ่ม platform Single-page application พร้อม redirect URI ที่หน้าต่างแสดง และเพิ่ม permission แบบ Delegated <code>Files.Read</code>, <code>Files.ReadWrite</code>, <code>User.Read</code> registration นี้ไม่มี secret</li>
+  <li><b>วาง <span class="ui">Application (client) ID</span></b> และ <span class="ui">Directory (tenant) ID</span> (ไม่บังคับ เว้นว่าง = บัญชีงานใดก็ได้)</li>
+  <li><b>เปิด switch <span class="ui">OneDrive Picker</span></b> แล้ว<b>กด <span class="ui">Save</span></b> ระบบแสดง <span class="ui">OneDrive Picker settings saved</span></li>
+</ol>
+
+<h2 id="integrations-mcp">Assistant connector</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> Assistant connector</span><span class="perm">Integrations</span></div>
+<p>ให้ member ต่อ AI assistant ของตัวเองเข้ากับ store assistant ทำงาน<b>ในนามคนนั้น</b>: เห็นและ submit เฉพาะ app ของเขา ใช้ app อื่นได้เฉพาะผ่าน action ที่ app นั้นเปิดไว้ และอนุมัติหรือปฏิเสธอะไรไม่ได้ วิธีต่อฝั่ง member อยู่ในบท <a href="#assistant">Assistant</a></p>
+<figure class="shot"><img width="900" height="595" src="img/integrations/mcp-01.webp" alt="หน้า Assistant connector switch ถูกกรอบหมายเลข 1 ช่อง Connector address https://appstore.company.co.th/mcp พร้อมปุ่ม Copy ถูกกรอบหมายเลข 2 และกล่อง Connected members ถูกกรอบหมายเลข 3" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>switch <span class="ui">Assistant connector</span></b> ปิด = ต่อใหม่ไม่ได้ และที่ต่ออยู่หยุดทำงานทันที (ยืนยันในหน้าต่าง <span class="ui">Turn off the assistant connector?</span>) app ของทุกคนไม่ได้รับผลกระทบ</li>
+  <li><span class="n">2</span> <b><span class="ui">Connector address</span></b> ที่อยู่ที่ member เพิ่มเป็น custom connector ใน assistant กด <span class="ui">Copy</span> เพื่อคัดลอก แต่ละคน sign in ด้วย sign-in ของ store แล้วกด Allow การเชื่อมต่ออยู่ได้ 30 วัน แล้วต้อง sign in ใหม่</li>
+  <li><span class="n">3</span> <b><span class="ui">Connected members</span></b> จำนวนคนที่ต่ออยู่ กด <span class="ui">View</span> เพื่อดูรายชื่อ ค้นหา และกด <span class="ui">Disconnect</span> ตัดการเชื่อมต่อของคนใดคนหนึ่ง</li>
+</ol>
+<figure class="shot"><img width="776" height="634" src="img/integrations/mcp-02.webp" alt="กล่อง Actions in apps switch Add read actions automatically ถูกกรอบหมายเลข 4 กล่อง Assistant submits ช่องจำนวนต่อ app ต่อวันถูกกรอบหมายเลข 5 และปุ่ม Disconnect all ถูกกรอบหมายเลข 6" loading="lazy"></figure>
+<ol class="callouts" start="4">
+  <li><span class="n">4</span> <b><span class="ui">Add read actions automatically</span></b> เปิด = เมื่อ builder ทำ app ที่เก็บข้อมูลใน store AI agent ของเขาเขียน action แบบอ่านอย่างเดียวให้เองโดยไม่ต้องสั่ง ปิด = เขียนเมื่อ builder สั่งเท่านั้น action ที่เปลี่ยนข้อมูลไม่ถูกเพิ่มเองเลย ทุก action ปิดอยู่จนกว่า builder ของ app จะเปิด และ admin บล็อก action ใดก็ได้จาก App Settings</li>
+  <li><span class="n">5</span> <b><span class="ui">Assistant submits</span></b> จำนวนครั้งที่ assistant submit ได้ต่อ app ต่อวัน (1–200) แล้วกด <span class="ui">Save</span> ทุก submit ใช้ AI ตรวจ code จึงควรจำกัด การ submit จากเครื่องของ builder เองไม่นับ</li>
+  <li><span class="n">6</span> <b><span class="ui">Disconnect all</span></b> ตัดทุกการเชื่อมต่อที่มีก่อนเวลานี้ (ยืนยันในหน้าต่าง <span class="ui">Disconnect every assistant?</span>) ใช้เมื่อสงสัยว่ามีการใช้ผิดวัตถุประสงค์ ทุกคนต้องต่อใหม่</li>
+</ol>
+
+<h2 id="integrations-api">App APIs</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> App APIs</span><span class="perm">Integrations</span></div>
+<p>ให้ระบบนอก store เรียก app ได้โดยตรง ระบบที่เรียกต้องส่ง <b>key</b> ที่ builder ของ app สร้างให้ และทำได้เฉพาะสิ่งที่ app เปิดไว้</p>
+<figure class="shot"><img width="900" height="422" src="img/integrations/api-01.webp" alt="หน้า App APIs switch App APIs ถูกกรอบหมายเลข 1 และกล่อง Apps that can be called ถูกกรอบหมายเลข 2 ข้อความ No app offers an API yet" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>switch <span class="ui">App APIs</span></b> ปิด = ไม่รับ key ใดเลยในทุก app เปิด = builder สร้าง key ให้ระบบที่เรียก app ของตัวเองได้ การปิดเมื่อมี key อยู่ขึ้นหน้าต่าง <span class="ui">Turn app APIs off?</span> key ทุกอันหยุดทำงานทันทีแต่ยังเก็บไว้ และใช้ได้อีกเมื่อเปิดกลับ</li>
+  <li><span class="n">2</span> <b><span class="ui">Apps that can be called</span></b> ตาราง app ที่มี API: endpoint ที่เปิด (และจำนวนที่เปลี่ยนข้อมูลได้), จำนวน key, เวลาที่ถูกเรียกล่าสุด กด <span class="ui">Open</span> เพื่อไปหน้า App Settings ของ app นั้น ที่ admin บล็อกหรือลบ key ได้ app ที่ถูกบล็อกมีป้าย <span class="ui">Blocked</span></li>
+</ol>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#activity"><small>← ก่อนหน้า</small>Store Activity และ Privacy</a><a class="nx" href="#datasets"><small>ถัดไป →</small>Datasets</a></nav></article>

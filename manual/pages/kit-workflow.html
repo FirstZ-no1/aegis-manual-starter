@@ -1,0 +1,165 @@
+<article class="page" data-page="kit-workflow" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>สร้าง App</span></nav><h1 tabindex="-1">ส่ง version</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<p class="lede">ทุกครั้งที่ agent ส่ง (submit) app, store จะได้ version ใหม่ version นั้นผ่านการตรวจ code ขึ้น <b>Staging</b> ให้คุณและ tester ลองใช้ แล้วคุณขอ go-live ให้ admin อนุมัติ จากนั้น app จึงขึ้น Store หน้านี้อธิบายทุกขั้นตั้งแต่สั่งส่งจนถึง live และการ update app ที่ live แล้ว</p>
+<div class="tags"><span class="path">AI agent <i>›</i> ส่ง app <i>›</i> Console <i>›</i> (app) <i>›</i> Overview</span><span class="role b">builder</span></div>
+
+<h2 id="kit-workflow-overview">เส้นทางของ version</h2>
+<ol class="steps">
+  <li><b>Submit</b><p>agent ตรวจ app ในเครื่องแล้วส่งขึ้น store</p></li>
+  <li><b>ตรวจ code</b><p>store ตรวจความปลอดภัยของ code ถ้าพบปัญหาร้ายแรง version นี้หยุดตรงนี้</p></li>
+  <li><b>On staging</b><p>คุณ, tester และ admin เปิดลองได้ คนอื่นยังไม่เห็น</p></li>
+  <li><b>Go-live requested</b><p>คุณกดขอ go-live, admin ตรวจ</p></li>
+  <li><b>Live</b><p>admin อนุมัติ app ขึ้น Store สำหรับคนที่มีสิทธิ์</p></li>
+</ol>
+<p>ความหมายของแต่ละสถานะดูที่<a href="#about.lifecycle">วงจรชีวิตของ app</a></p>
+
+<h2 id="kit-workflow-before">ก่อนส่ง: สิ่งที่ agent เตรียม</h2>
+<p>บอก agent ว่า "ส่ง app" agent จะเตรียมสามอย่างนี้ก่อน ถ้าขาดอย่างใด store จะไม่รับ และ<b>ไม่มีอะไรถูก upload</b></p>
+<div class="tw"><table>
+<thead><tr><th>สิ่งที่ต้องมี</th><th>คืออะไร</th></tr></thead>
+<tbody>
+<tr><td>บันทึกการเปลี่ยนแปลง (change notes)</td><td>รายการสั้นๆ ครั้งแรก: app ทำอะไร ใช้ทำอะไร ครั้งต่อไป: เปลี่ยนอะไรจาก version ที่ส่งครั้งก่อน admin อ่านส่วนนี้ตอนตรวจ</td></tr>
+<tr><td>การประกาศข้อมูลส่วนบุคคล</td><td>app เก็บข้อมูลของคนแบบไหน เก็บที่ไหน นานเท่าไร เพื่ออะไร ถ้าไม่เก็บเลยก็ต้องประกาศว่าไม่เก็บ (ดู<a href="#kit-workflow-personal-data">ข้อมูลส่วนบุคคล</a>)</td></tr>
+<tr><td>ผลตรวจกฎของ store</td><td>agent ตรวจ app กับกฎของ store ทีละข้อ (ดู<a href="#kit-start">เริ่มใช้ Builder Kit</a>)</td></tr>
+</tbody></table></div>
+<p>คุณช่วยได้โดยบอก agent ว่าเปลี่ยนอะไรไปบ้าง เป็นภาษาของคุณเอง:</p>
+<div class="prompt">ส่ง app ได้เลย รอบนี้เพิ่มคำอธิบายใต้ปุ่มบันทึกการยืม</div>
+
+<h3 id="kit-workflow-stops">เมื่อ store หยุดการส่ง</h3>
+<p>agent แก้ให้เองแล้วส่งใหม่ ข้อความที่อาจเห็นในแชต:</p>
+<pre class="term">Submit stopped — this submission has no change notes.
+  ✗ Write a short bullet list …, then submit again:
+      • first submission: what this app does and what it's for
+      • any later one: what changed since the version you submitted last
+    The reviewer reads these to understand the version. Nothing was uploaded.</pre>
+<pre class="term">✗ … is missing — every app declares the personal data it keeps …
+  Keeps none? Write {"collects": false}.
+1 error(s) — fix before submitting.</pre>
+<pre class="term">Submit stopped — the house-rules check did not pass. Nothing was uploaded.</pre>
+<pre class="term">Submit failed — HTTP 422 (change_summary_repeated)
+  ✗ These change notes are the same as version v-1797519793-uc9b's, so the reviewer
+    can't tell what this version changes. …</pre>
+<p>ข้อความสุดท้ายแปลว่าบันทึกการเปลี่ยนแปลงซ้ำกับ version ก่อน ต้องเขียนใหม่ว่าเปลี่ยนอะไรตั้งแต่ version นั้น</p>
+
+<h2 id="kit-workflow-submit">ส่งขึ้น Staging</h2>
+<p>เมื่อทุกอย่างครบ agent ส่งและรายงานผลแบบนี้:</p>
+<pre class="term">✓ validation passed (17 files)
+  ✓ House rules: all 3 checked
+Submitted to STAGING (version v-1797519793-uc9b, T2). It's live on your staging preview now — try it and share with testers.
+  ▶  To publish to production: open this app in the console and click “Go Live”.
+     An admin approves it, then it's live in the Store for everyone with access.
+  ✎ Change notes sent to the reviewer.
+Staging preview: https://apps.company.co.th/equipment-loans/  (you, your testers + admins, until it's approved)</pre>
+<p>ตั้งแต่ครั้งที่สอง agent บอกด้วยว่ามีไฟล์เปลี่ยนกี่ไฟล์ เช่น <span class="ui">Changes since version …: 1 changed, 0 added, 0 removed.</span> store ตรวจเฉพาะส่วนที่เปลี่ยนจึงเร็วขึ้น</p>
+<p>ใน Console หน้า app tab <span class="ui">Overview</span> แสดงขั้นตอนดังนี้</p>
+<figure class="shot"><img width="1018" height="238" src="img/kit-workflow/after-submit.webp" alt="แถบขั้นตอน Submitted, On staging, Go-live requested, Live กรอบ 1 ขั้น On staging ที่เป็นขั้นปัจจุบัน กรอบ 2 ปุ่ม Preview staging กรอบ 3 ปุ่ม Request go-live" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span>ขั้นปัจจุบัน <span class="ui">On staging</span> ข้อความใต้แถบย้ำว่ายังไม่ live</li>
+  <li><span class="n">2</span><span class="ui">Preview staging ↗</span> เปิด version บน Staging</li>
+  <li><span class="n">3</span><span class="ui">Request go-live →</span> ขอ go-live (ดู<a href="#kit-workflow-golive">ขอ go-live</a>)</li>
+</ol>
+<div class="note tip"><b>รวมการแก้ไว้ในการส่งครั้งเดียว</b><p>ทุกการส่งเริ่มการตรวจ code ใหม่ และ store จำกัดจำนวนครั้งที่ส่งต่อวัน ให้แก้หลายเรื่องให้เสร็จแล้วส่งครั้งเดียว</p></div>
+
+<h2 id="kit-workflow-scan">การตรวจ code</h2>
+<p>ทุก version ที่ส่ง store ตรวจความปลอดภัยของ code ก่อนขึ้น Staging ใช้เวลาไม่กี่นาที หน้า app update เองเมื่อเสร็จ ระหว่างนั้น tab <span class="ui">Overview</span> แสดง:</p>
+<figure class="shot"><img width="1018" height="163" src="img/kit-workflow/scan-running.webp" alt="กล่อง Security scan running พร้อมเวลาที่ผ่านไป อธิบายว่ากำลังตรวจ version ล่าสุด ถ้าผ่านจะขึ้น Staging ถ้าไม่ผ่านจะบอกสิ่งที่ต้องแก้" loading="lazy"></figure>
+<p>ถ้ามีคิวตรวจอยู่ อาจเห็น <span class="ui">⏸ Security scan queued · starts …</span> พร้อมเวลาที่จะเริ่ม ถ้าตรวจผ่าน version ขึ้น Staging ตามปกติ</p>
+
+<h3 id="kit-workflow-scan-failed">เมื่อตรวจไม่ผ่าน</h3>
+<figure class="shot"><img width="1018" height="314" src="img/kit-workflow/scan-failed.webp" alt="กล่อง Security scan failed กรอบ 1 หัวข้อ Security scan failed กรอบ 2 รายการแรก error xss-innerhtml ที่ app.js บรรทัด 48 ด้านล่างมีรายการ error cve, warn missing-error-handling และ info llm_input_refused" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span><span class="ui">Security scan failed</span> version นี้ไม่ขึ้น Staging, version ก่อนหน้า (ถ้ามี) ยังอยู่</li>
+  <li><span class="n">2</span>รายการสิ่งที่พบ แต่ละบรรทัดบอกระดับ ชนิด ตำแหน่งใน code และคำอธิบาย</li>
+</ol>
+<dl class="gl">
+<dt><span class="ui">error</span></dt><dd>ต้องแก้ก่อนส่งใหม่ เช่น ข้อความที่ผู้ใช้พิมพ์ถูกใส่ลงหน้าเว็บโดยตรง หรือใช้ library ที่มีช่องโหว่</dd>
+<dt><span class="ui">warn</span></dt><dd>ควรแก้ เช่น บันทึกไม่สำเร็จแต่ผู้ใช้ไม่รู้</dd>
+<dt><span class="ui">info</span></dt><dd>แจ้งให้ทราบ เช่น ไฟล์ที่ระบบตรวจอ่านไม่ได้ admin จะตรวจเองตอน go-live</dd>
+</dl>
+<p>วิธีแก้: บอก agent ว่า "การตรวจ code ไม่ผ่าน ช่วยแก้แล้วส่งใหม่" agent ดูผลตรวจจาก store ได้เอง ใน <span class="ui">My Apps</span> แถวของ app ขึ้นว่า <span class="ui">Security scan failed — N issue(s). Open to see details.</span></p>
+
+<h2 id="kit-workflow-testing">ทดสอบบน Staging</h2>
+<p>version บน Staging ใช้ข้อมูลทดสอบแยกจากของจริง เปิดได้เฉพาะ builder, tester และ admin</p>
+<figure class="shot"><img width="1018" height="491" src="img/kit-workflow/testing-tab.webp" alt="tab Testing กล่อง Staging preview กรอบ 1 ปุ่ม Open staging กรอบ 2 ปุ่ม Go Live กล่อง Testers ด้านล่างมีช่อง Search a colleague, a group, or type an email และปุ่ม Save testers" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span><span class="ui">Open staging ↗</span> เปิด version ล่าสุดที่ส่ง</li>
+  <li><span class="n">2</span><span class="ui">Go Live →</span> ขอ go-live จาก tab นี้ได้เช่นกัน</li>
+</ol>
+<h3 id="kit-workflow-testers">เพิ่ม tester</h3>
+<ol class="steps">
+  <li>ใน tab <span class="ui">Testing</span> กล่อง <span class="ui">Testers</span> พิมพ์ชื่อเพื่อนร่วมงาน กลุ่ม หรือ email</li>
+  <li>กด <span class="ui">Save testers</span></li>
+  <li>ส่ง link ของ Staging ให้ tester tester เปิด Staging ได้ แต่ส่งหรือแก้ app ไม่ได้ และไม่ได้สิทธิ์ใช้ version ที่ live</li>
+</ol>
+
+<h2 id="kit-workflow-change-notes">บันทึกการเปลี่ยนแปลง</h2>
+<p>tab <span class="ui">Version history</span> เก็บทุก version พร้อมบันทึกการเปลี่ยนแปลงที่ส่งไป</p>
+<figure class="shot"><img width="1018" height="282" src="img/kit-workflow/version-history.webp" alt="tab Version history กรอบ 1 รหัส version v-1797519811-42tn ป้าย staging วันเวลาและ email ผู้ส่ง กรอบ 2 บันทึก เพิ่มคำอธิบายสั้น ๆ ใต้ปุ่มบันทึกการยืม ด้านล่างเป็น version แรกพร้อมบันทึกสี่ข้อว่า app ทำอะไร" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span>รหัส version, สถานะ, เวลา และคนที่ส่ง</li>
+  <li><span class="n">2</span>บันทึกของ version นั้น</li>
+</ol>
+<p>บันทึกที่ดีสั้นและบอกสิ่งที่ผู้ใช้เห็นต่าง ตัวอย่าง version แรก:</p>
+<pre class="term">- แอปบันทึกการยืม-คืนอุปกรณ์สำนักงาน สำหรับพนักงานทีม Finance
+- หน้าเดียว: ฟอร์มบันทึกการยืม (อุปกรณ์, วันที่คืน) และตารางของที่ยังไม่คืน กด "คืนแล้ว" เพื่อปิดรายการ
+- เก็บข้อมูลในตาราง Loans: อุปกรณ์, email ผู้ยืม, วันที่คืน
+- ไม่เรียก service ภายนอก</pre>
+
+<h2 id="kit-workflow-personal-data">ข้อมูลส่วนบุคคล</h2>
+<p>ทุกการส่ง agent ต้องประกาศว่า app เก็บข้อมูลของคนอะไรบ้าง ผลแสดงใน tab <span class="ui">Personal data</span> ของ app และ admin เห็นตอนตรวจ go-live</p>
+<figure class="shot"><img width="1018" height="245" src="img/kit-workflow/personal-data.webp" alt="tab Personal data หมวด Email &amp; messaging ช่อง work email of the borrower บรรทัด Kept in: The app's database · Kept for: until the item is returned และวัตถุประสงค์ Shows who has each item so it can be chased when it is late." loading="lazy"></figure>
+<p>แต่ละรายการมี: หมวด, ชื่อข้อมูลที่เก็บ, ที่เก็บ (<span class="ui">Kept in</span>), ระยะเวลาเก็บ (<span class="ui">Kept for</span>) และวัตถุประสงค์</p>
+<div class="tw"><table>
+<thead><tr><th>หมวด</th><th>ที่เก็บ (Kept in)</th></tr></thead>
+<tbody><tr><td>
+<span class="ui">Names &amp; identity</span>, <span class="ui">Email &amp; messaging</span>, <span class="ui">Phone numbers</span>, <span class="ui">Addresses</span>, <span class="ui">Work details</span>, <span class="ui">Financial</span>, <span class="ui">Government ID numbers</span>, <span class="ui">Location</span>, <span class="ui">Photos, audio &amp; video of people</span>, <span class="ui">Account &amp; device data</span>, <span class="ui">Other personal data</span><br><br>
+หมวดอ่อนไหว (ป้าย <span class="ui">Sensitive</span>): <span class="ui">Health</span>, <span class="ui">Biometric</span>, <span class="ui">Religion or beliefs</span>, <span class="ui">Criminal records</span>, <span class="ui">Other sensitive data</span>
+</td><td>
+<span class="ui">The app's database</span>, <span class="ui">Uploaded files</span>, <span class="ui">Google Sheets / Drive</span>, <span class="ui">Microsoft 365 (SharePoint / OneDrive)</span>, <span class="ui">Another service (sent outside the store)</span>, <span class="ui">The user's device (browser storage)</span>
+</td></tr></tbody></table></div>
+<p>บอก agent ให้ชัดว่าเก็บข้อมูลไว้นานแค่ไหนและทำไม เช่น "เก็บ email ผู้ยืมไว้จนกว่าจะคืนของ เพื่อตามของที่เลยกำหนด"</p>
+<div class="note warn"><b>ประกาศให้ตรงกับที่เก็บจริง</b><p>ถ้าฐานข้อมูลของ app มีคอลัมน์ที่ดูเหมือนข้อมูลส่วนบุคคลแต่ไม่ได้ประกาศ admin จะเห็นคำเตือนตอนตรวจ go-live และอาจส่งกลับให้แก้</p></div>
+
+<h2 id="kit-workflow-golive">ขอ go-live</h2>
+<p>เมื่อทดสอบบน Staging พอใจแล้ว ขอ go-live จากหน้า app (หรือบอก AI assistant ใน AEGIS Store ให้ขอแทน ดู<a href="#assistant">AI assistant (MCP)</a>)</p>
+<ol class="steps">
+  <li>ใน tab <span class="ui">Overview</span> กด <span class="ui">Request go-live →</span> (หรือ <span class="ui">Go Live →</span> ใน tab <span class="ui">Testing</span>)</li>
+  <li>หน้าต่าง <span class="ui">Request go-live for “…”</span> ให้ตรวจว่าใครจะเห็น app เมื่อ live: <span class="ui">Everyone</span> คือทุกคนใน team ของ app รวม team ที่อยู่เหนือและใต้ ไม่ใช่ทั้ง store, <span class="ui">Handpicked</span> คือเลือกคนเอง (ต้องอยู่ใน team นั้นด้วย) แล้วกด <span class="ui">Request go-live</span>
+    <figure class="shot"><img width="768" height="403" src="img/kit-workflow/golive-dialog.webp" alt="หน้าต่าง Request go-live for Equipment Loans กรอบ 1 ตัวเลือก Everyone หรือ Handpicked ใต้หัวข้อ Who can see it once it’s live กรอบ 2 ปุ่ม Request go-live" loading="lazy"></figure></li>
+  <li>แถบขั้นตอนเลื่อนไปที่ <span class="ui">Go-live requested</span> รอ admin อนุมัติ คุณได้ email เมื่อ app live
+    <figure class="shot"><img width="1018" height="238" src="img/kit-workflow/golive-waiting.webp" alt="แถบขั้นตอน กรอบ 1 ขั้น Go-live requested ที่เป็นขั้นปัจจุบัน ข้อความ waiting for an admin to approve กรอบ 2 ปุ่ม Cancel request" loading="lazy"></figure></li>
+</ol>
+<p>เปลี่ยนใจกด <span class="ui">Cancel request</span> คำขอออกจากคิวของ admin และ app กลับไปที่ Staging ขอใหม่ได้ทุกเมื่อ รายละเอียดเรื่องสิทธิ์การเห็น app ดู <a href="#app-page">App page</a></p>
+
+<h3 id="kit-workflow-changes-requested">เมื่อ admin ส่งกลับ</h3>
+<p>ถ้า admin ไม่อนุมัติ สถานะเป็น <span class="ui">Rejected</span> และ tab <span class="ui">Overview</span> มีกล่องเหตุผล</p>
+<figure class="shot"><img width="1018" height="144" src="img/kit-workflow/changes-requested.webp" alt="กล่อง Changes requested ข้อความสีแดง Totals don't match the sample data — fix the sum in the Summary tab, then resubmit." loading="lazy"></figure>
+<p>ส่งเหตุผลนี้ให้ agent แก้ แล้วส่ง version ใหม่ ทดสอบบน Staging แล้วขอ go-live อีกครั้ง</p>
+
+<h2 id="kit-workflow-reviewer">สิ่งที่ admin เห็นตอนตรวจ</h2>
+<p>คำขอของคุณขึ้นในคิว <span class="ui">Review queue</span> ของ admin แต่ละคำขอแสดงข้อมูลที่คุณเตรียมไว้ทั้งหมด จึงควรเขียนบันทึกและประกาศข้อมูลส่วนบุคคลให้ครบ</p>
+<figure class="shot"><img width="936" height="577" src="img/kit-workflow/reviewer-card.webp" alt="การ์ดคำขอของ Equipment Loans ในคิวของ admin ป้าย New app และ Go live, submitted by Somchai Jaidee, Visible to: Everyone in the store ปุ่ม Preview, Approve &amp; go live, Decline, Delete ด้านล่างมีบรรทัด Builder Kit Rules, หัวข้อ WHAT THIS APP IS พร้อมบันทึกของทั้งสอง version และ PERSONAL DATA IT KEEPS" loading="lazy"></figure>
+<ul>
+<li>ป้าย <span class="ui">New app</span> หรือ <span class="ui">Update</span>, ชื่อคนที่ส่ง version (<span class="ui">submitted by</span>) และ <span class="ui">Visible to</span> คือใครจะเห็นเมื่อ live</li>
+<li>บรรทัด <span class="ui">Builder Kit Rules</span> ผลที่ agent ตรวจกฎของ store</li>
+<li><span class="ui">WHAT THIS APP IS</span> (app ใหม่) หรือ <span class="ui">WHAT CHANGED SINCE LIVE</span> (update) รวมบันทึกทุก version ตั้งแต่ version ที่ live</li>
+<li><span class="ui">PERSONAL DATA IT KEEPS</span> พร้อมป้าย <span class="ui">Sensitive</span> หรือ <span class="ui">High risk</span> และคำเตือนถ้ามีคอลัมน์ที่ดูเหมือนข้อมูลส่วนบุคคลแต่ไม่ได้ประกาศ</li>
+<li>ปุ่ม <span class="ui">Preview ↗</span> ให้ admin ลอง version บน Staging ก่อนกด <span class="ui">Approve &amp; go live</span> หรือ <span class="ui">Decline</span> พร้อมเหตุผล</li>
+</ul>
+
+<h2 id="kit-workflow-update-live">Update app ที่ live แล้ว</h2>
+<p>ทำเหมือนการส่งครั้งแรก: บอก agent ว่าจะแก้อะไร ลองในเครื่อง แล้วส่ง version ใหม่ขึ้น Staging โดย<b>version ที่ live ยังทำงานตามปกติ</b>จนกว่า admin จะอนุมัติ update</p>
+<figure class="shot"><img width="1018" height="242" src="img/kit-workflow/update-on-staging.webp" alt="แถบขั้นตอนของ Asset Log กรอบ 1 ขั้น Update on staging กรอบ 2 ปุ่ม Open app กรอบ 3 ปุ่ม Request go-live for this update" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span><span class="ui">Update on staging</span> version ใหม่อยู่บน Staging</li>
+  <li><span class="n">2</span><span class="ui">Open app ↗</span> เปิด version ที่ live อยู่ (ปุ่ม <span class="ui">Preview staging ↗</span> ข้างกันเปิด version ใหม่)</li>
+  <li><span class="n">3</span><span class="ui">Request go-live for this update →</span> ขอ go-live สำหรับ update นี้</li>
+</ol>
+<ul>
+<li>บันทึกการเปลี่ยนแปลงบอกเฉพาะสิ่งที่เปลี่ยนจาก version ที่ส่งครั้งก่อน admin เห็นรวมทุก version ตั้งแต่ version ที่ live</li>
+<li>ใน <span class="ui">My Apps</span> แถวของ app ขึ้นป้าย <span class="ui">Live</span> คู่กับ <span class="ui">Update on staging</span> และมี link <span class="ui">Request go-live →</span> (ดู<a href="#build-start">เริ่มสร้าง app</a>)</li>
+<li>ทำงานบนเครื่องใหม่: download working copy จาก tab <span class="ui">Build &amp; update</span> (ดู<a href="#kit-start">เริ่มใช้ Builder Kit</a>)</li>
+</ul>
+<p>คำถามที่พบบ่อยดูที่ <a href="#reference.faq">FAQ</a> คำศัพท์ดูที่ <a href="#reference.glossary">อภิธานศัพท์</a></p>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#kit-start"><small>← ก่อนหน้า</small>เริ่มใช้ Builder Kit</a><a class="nx" href="#app-page"><small>ถัดไป →</small>App page</a></nav></article>

@@ -1,0 +1,93 @@
+<article class="page" data-page="datasets" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Admin</span></nav><h1 tabindex="-1">Datasets</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<h2 id="datasets-overview">Dataset คืออะไร</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> Data</span><span class="role a">admin</span><span class="perm">Data integrations</span></div>
+<p class="lede">dataset คือรายการข้อมูลอ้างอิงของบริษัทที่ app อ่านได้อย่างเดียว เช่น สาขา, cost center, รายการสินค้า, วันหยุดบริษัท admin ชี้ store ไปที่แหล่งข้อมูลครั้งเดียว แล้วทุก app ที่ได้รับอนุญาตใช้รายการเดียวกัน ไม่ต้องให้ builder แต่ละคนคัดลอกข้อมูลไปเก็บเอง</p>
+<ul>
+  <li>แหล่งข้อมูลมีสี่แบบ: <span class="ui">Google Sheet</span>, <span class="ui">Google Calendar</span>, <span class="ui">API (GET)</span> และ <span class="ui">Excel (SharePoint)</span></li>
+  <li>store อ่านจากแหล่งข้อมูลโดยตรงและอ่านใหม่อย่างมากทุก 5 นาที แก้ข้อมูลที่ต้นทาง (เช่น แก้ใน Sheet) แล้ว app เห็นเองภายในไม่กี่นาที</li>
+  <li>ข้อมูลไหลเข้าทางเดียว store ไม่เขียนกลับไปที่แหล่งข้อมูล และไม่มีการ upload file เข้า store โดยตรง ถ้าข้อมูลอยู่ใน file ให้วางไว้ใน Google Sheet หรือ Excel บน SharePoint ก่อน</li>
+  <li>dataset หนึ่งชุดอ่านได้ไม่เกิน 5,000 แถว</li>
+</ul>
+<p>เปิดหน้านี้จาก card <span class="ui">Data</span> ในหน้า <a href="#integrations">Integrations</a> หน้าที่เปิดขึ้นชื่อ <span class="ui">Data Integrations</span></p>
+<figure class="shot"><img width="553" height="206" src="img/datasets/01-card.webp" alt="card Data ในหน้า Integrations ถูกกรอบหมายเลข 1 ข้อความ Shared datasets every app can read" loading="lazy"></figure>
+
+<h2 id="datasets-new">สร้าง dataset จาก Google Sheet</h2>
+<p>ก่อนเริ่ม ให้แถวแรกของ Sheet เป็นหัวคอลัมน์ ชื่อหัวคอลัมน์จะเป็นชื่อ field ที่ app เห็น</p>
+<ol class="steps">
+  <li><b>กด <span class="ui">New dataset</span></b>
+    <figure class="shot"><img width="940" height="469" src="img/datasets/02-empty.webp" alt="หน้า Data Integrations ยังไม่มี dataset ข้อความ No datasets yet และปุ่ม New dataset ถูกกรอบหมายเลข 1" loading="lazy"></figure></li>
+  <li><b>กรอก <span class="ui">Key</span> และ <span class="ui">Label</span></b> Key คือชื่อที่ app ใช้เรียก dataset (ตัวเล็ก ไม่มีเว้นวรรค เช่น <code>branches</code>) เปลี่ยนภายหลังไม่ได้ Label คือชื่อที่คนอ่าน</li>
+  <li><b>เลือก <span class="ui">Google Sheet</span></b> ใน <span class="ui">Source</span></li>
+  <li><b>share Sheet ให้ store</b> กด <span class="ui">Copy</span> ที่ช่อง <span class="ui">Share it with this address</span> แล้วไปที่ Sheet กด Share วางที่อยู่นี้ และเลือกสิทธิ์ Viewer</li>
+  <li><b>วาง <span class="ui">Google Sheet URL</span></b> และใส่ <span class="ui">Range</span> เป็นชื่อ tab ตามด้วยคอลัมน์ เช่น <code>Branches!A:D</code>
+    <figure class="shot"><img width="951" height="656" src="img/datasets/03-sheet.webp" alt="ฟอร์ม New dataset ช่อง Key branches ถูกกรอบหมายเลข 1 ช่อง Label Branches ถูกกรอบหมายเลข 2 ตัวเลือก Source ที่เลือก Google Sheet ถูกกรอบหมายเลข 3 ช่อง Share it with this address ถูกกรอบหมายเลข 4 ช่อง Google Sheet URL ถูกกรอบหมายเลข 5 และช่อง Range Branches!A:D ถูกกรอบหมายเลข 6" loading="lazy"></figure></li>
+  <li><b>เลือกว่าใครใช้ได้</b> (หัวข้อ <a href="#datasets.datasets-access">ใครอ่าน dataset ได้</a>) แล้ว<b>กด <span class="ui">Check &amp; save</span></b> ระบบอ่านแหล่งข้อมูลจริงก่อนบันทึก ถ้าสำเร็จแสดง <span class="ui">Saved “Branches” — 4 columns, 6 rows</span> ถ้าอ่านไม่ได้ (เช่น ยังไม่ได้ share) ระบบแสดงสาเหตุและไม่บันทึก</li>
+</ol>
+
+<h2 id="datasets-calendar">สร้าง dataset จาก Google Calendar</h2>
+<p>ใช้กับปฏิทินกลาง เช่น วันหยุดบริษัท แต่ละ event กลายเป็นหนึ่งแถว มีคอลัมน์ <code>date</code>, <code>endDate</code>, <code>title</code>, <code>allDay</code></p>
+<ol class="steps">
+  <li><b>เลือก <span class="ui">Google Calendar</span></b> ใน <span class="ui">Source</span></li>
+  <li><b>share ปฏิทินให้ store</b> ใน Google Calendar เปิด Settings and sharing ของปฏิทิน แล้ว share ให้ที่อยู่ใน <span class="ui">Share it with this address</span> พร้อมสิทธิ์ See all event details</li>
+  <li><b>วาง <span class="ui">Calendar ID</span></b> (อยู่ในหัวข้อ Integrate calendar ของ Settings เดียวกัน) แล้วกด <span class="ui">Check &amp; save</span>
+    <figure class="shot"><img width="940" height="622" src="img/datasets/06-calendar.webp" alt="ฟอร์ม New dataset key holidays label Company holidays ตัวเลือก Google Calendar ถูกกรอบหมายเลข 1 และช่อง Calendar ID ถูกกรอบหมายเลข 2" loading="lazy"></figure></li>
+</ol>
+
+<h2 id="datasets-api">สร้าง dataset จาก API</h2>
+<p>ใช้กับระบบที่มี endpoint แบบ GET คืนข้อมูลเป็น JSON เช่น รายการสินค้าจากระบบหลังบ้าน store เรียก endpoint เอง ไม่ต้อง share อะไร</p>
+<ol class="steps">
+  <li><b>เลือก <span class="ui">API (GET)</span></b> ใน <span class="ui">Source</span></li>
+  <li><b>ใส่ endpoint</b> วางคำสั่ง curl ในช่อง <span class="ui">Paste a curl command (optional)</span> แล้วกด <span class="ui">Fill from curl</span> ระบบเติม URL และ header ให้ หรือพิมพ์ <span class="ui">Endpoint URL (GET)</span> เอง</li>
+  <li><b>(ถ้าต้องใช้) เพิ่ม header</b> เช่น <code>Authorization</code> ด้วย <span class="ui">+ Add header</span> ค่า header ถูกเก็บแบบ encrypted และไม่แสดงอีก
+    <figure class="shot"><img width="942" height="499" src="img/datasets/07-api.webp" alt="ส่วน API ของฟอร์ม ช่อง Paste a curl command พร้อมปุ่ม Fill from curl ถูกกรอบหมายเลข 1 ช่อง Endpoint URL https://api.company.co.th/v1/products ถูกกรอบหมายเลข 2 ส่วน Headers ที่มี Authorization ถูกกรอบหมายเลข 3 และปุ่ม Test request ถูกกรอบหมายเลข 4" loading="lazy"></figure></li>
+  <li><b>กด <span class="ui">Test request</span></b> ระบบเรียก endpoint ทันทีโดยยังไม่บันทึก แล้วแสดง <span class="ui">Lists found in the response</span> คือรายการทุกชุดที่พบในคำตอบ กดชุดที่เป็นข้อมูลที่ต้องการ ระบบเติม <span class="ui">Rows path</span> ให้ และแสดงตัวอย่างสูงสุด 5 แถว
+    <figure class="shot"><img width="942" height="481" src="img/datasets/08-api-test.webp" alt="ผล Test request ปุ่ม Test request ถูกกรอบหมายเลข 1 ใน Lists found in the response มี meta.tags 2 rows และ data.items 4 rows ที่เลือกแล้วถูกกรอบหมายเลข 2 และตาราง Preview 4 row(s) from data.items คอลัมน์ sku, name, price, stock ถูกกรอบหมายเลข 3" loading="lazy"></figure></li>
+  <li><b>กด <span class="ui">Check &amp; save</span></b></li>
+</ol>
+<div class="note warn"><b>ข้อจำกัดของ API</b><p>store เรียกเพียงหนึ่งครั้งต่อการอ่าน ไม่ตามหน้าถัดไป (paging) จึงเก็บเฉพาะสิ่งที่ URL นี้คืนมา คำตอบต้องเล็กกว่า 4 MB และ store เรียก endpoint ที่อยู่ในเครือข่ายภายในหรือ private address ไม่ได้ ถ้า Rows path ว่าง ระบบเลือกรายการให้เอง ควรเลือกให้ชัดเพื่อไม่ให้สลับชุดเมื่อคำตอบเปลี่ยน</p></div>
+
+<h2 id="datasets-excel">สร้าง dataset จาก Excel บน SharePoint</h2>
+<p>dataset แบบนี้ใช้ registration ของ Microsoft ของตัวเอง แยกจาก connection ในหน้า <a href="#integrations">Microsoft 365</a> ผู้ดูแล Microsoft สร้าง registration ให้หนึ่งรายการ และอนุญาตเฉพาะ site ที่มี file นี้ (ใช้ <code>Sites.Selected</code> และตัวช่วยอนุญาต site ในหน้า Microsoft 365 เตรียม request ให้)</p>
+<ol class="steps">
+  <li><b>เลือก <span class="ui">Excel (SharePoint)</span></b> ใน <span class="ui">Source</span></li>
+  <li><b>กรอก <span class="ui">Directory (tenant) ID</span>, <span class="ui">Application (client) ID</span>, <span class="ui">Client secret</span></b> และ <span class="ui">Secret expires</span> (ไม่บังคับ)</li>
+  <li><b>วาง <span class="ui">Excel file link (SharePoint)</span></b> ใส่ <span class="ui">Worksheet</span> (เช่น <code>Sheet1</code>) และ <span class="ui">Range</span> (ไม่บังคับ เว้นว่าง = ช่วงที่มีข้อมูล) แถวแรกเป็นหัวคอลัมน์ แล้วกด <span class="ui">Check &amp; save</span>
+    <figure class="shot"><img width="990" height="782" src="img/datasets/13-excel.webp" alt="ฟอร์ม New dataset ที่เลือก Excel (SharePoint) ถูกกรอบหมายเลข 1 มีช่อง Directory (tenant) ID, Application (client) ID, Client secret, Secret expires และช่อง Excel file link (SharePoint) ถูกกรอบหมายเลข 2 ตามด้วย Worksheet และ Range" loading="lazy"></figure></li>
+</ol>
+
+<h2 id="datasets-access">ใครอ่าน dataset ได้</h2>
+<p>ตั้งที่ท้ายฟอร์มของทุกแหล่งข้อมูล</p>
+<figure class="shot"><img width="942" height="346" src="img/datasets/04-scope.webp" alt="ส่วน Which apps can use this ตัวเลือก Every app และ Only the apps I choose ถูกกรอบหมายเลข 1 ช่อง Which teams can use this แสดง Every team ช่องติ๊ก Available to external users ถูกกรอบหมายเลข 2 และปุ่ม Check &amp; save ถูกกรอบหมายเลข 3" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">Which apps can use this</span></b> <span class="ui">Every app</span> = ทุก app หรือ <span class="ui">Only the apps I choose</span> แล้วเลือก app เอง ถ้าการจำกัดทำให้ app ที่อ่านอยู่ตอนนี้หมดสิทธิ์ ระบบแสดงชื่อ app เหล่านั้นเป็นคำเตือนก่อนบันทึก</li>
+  <li><span class="n">2</span> <b><span class="ui">Available to external users</span></b> ปิดเป็นค่าเริ่มต้น เปิดเฉพาะเมื่อ app ที่เปิดให้คนนอกบริษัทใช้ต้องแสดงข้อมูลนี้ให้คนนอกเห็น ข้อมูลเกี่ยวกับพนักงานหรืองานภายในควรปิดไว้</li>
+  <li><span class="n">3</span> <b><span class="ui">Check &amp; save</span></b> อ่านแหล่งข้อมูลแล้วบันทึก</li>
+</ol>
+<p>เมื่อ store มีมากกว่าหนึ่ง team จะมีช่อง <span class="ui">Which teams can use this</span> ด้วย ถ้าเลือก team ไว้ เฉพาะ app ใน team นั้น (และ sub-team) เห็น dataset นี้ team อื่นไม่เห็นเลย</p>
+
+<h2 id="datasets-list">ดูและจัดการ dataset</h2>
+<figure class="shot"><img width="990" height="586" src="img/datasets/09-list.webp" alt="หน้า Data Integrations มีสาม dataset: Branches (Google Sheet), Company holidays (Google Calendar) และ Products (API (GET)) แถว Branches ส่วนชื่อและจำนวนคอลัมน์/แถวถูกกรอบหมายเลข 1 ปุ่ม Open sheet ถูกกรอบหมายเลข 2 ปุ่ม Preview rows ถูกกรอบหมายเลข 3 ปุ่ม Edit ถูกกรอบหมายเลข 4 และปุ่ม Delete ถูกกรอบหมายเลข 5" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>ข้อมูลของ dataset</b> Label, Key, ประเภทแหล่งข้อมูล, จำนวนคอลัมน์และแถว และชื่อคอลัมน์ กดที่ส่วนนี้เพื่อดู app ที่ใช้ dataset</li>
+  <li><span class="n">2</span> <b>เปิดแหล่งข้อมูล</b> <span class="ui">Open sheet ↗</span>, <span class="ui">Open calendar ↗</span>, <span class="ui">Open endpoint ↗</span> หรือ <span class="ui">Open workbook ↗</span> ตามประเภท</li>
+  <li><span class="n">3</span> <b><span class="ui">Preview rows</span></b> ดูข้อมูลที่ app จะได้ (สูงสุด 200 แถว)
+    <figure class="shot"><img width="984" height="356" src="img/datasets/10-preview.webp" alt="หน้าต่าง branches · 6 rows ตารางคอลัมน์ code, name, province, phone มีสาขาสีลม, อารีย์, นิมมาน, ขอนแก่น, ภูเก็ต และหาดใหญ่ พร้อมปุ่ม Close" loading="lazy"></figure></li>
+  <li><span class="n">4</span> <b><span class="ui">Edit</span></b> แก้แหล่งข้อมูล ชื่อ หรือสิทธิ์ (Key เปลี่ยนไม่ได้) แล้วกด <span class="ui">Check &amp; save</span></li>
+  <li><span class="n">5</span> <b><span class="ui">Delete</span></b> ลบ dataset (หัวข้อถัดไป)</li>
+</ol>
+
+<h3 id="datasets-usage">ดูว่า app ใดใช้ dataset</h3>
+<p>กดที่ชื่อ dataset ในรายการ หน้าที่เปิดแสดง app ที่อ่าน dataset นี้ จำนวนครั้งที่อ่าน และเวลาที่ใช้ล่าสุด ระบบนับเมื่อ app อ่านจริงเท่านั้น dataset ที่ยังไม่มี app อ่านแสดง <span class="ui">No app has used this dataset yet.</span> กด <span class="ui">← Data Integrations</span> เพื่อกลับ</p>
+<figure class="shot"><img width="940" height="420" src="img/datasets/11-usage.webp" alt="หน้า Branches branches ข้อความ Apps using this dataset. Tracked when an app reads it. และ No app has used this dataset yet." loading="lazy"></figure>
+
+<h3 id="datasets-delete">ลบ dataset</h3>
+<p>กด <span class="ui">Delete</span> แล้วกด <span class="ui">Delete</span> ในหน้าต่างยืนยัน app ที่ใช้ dataset นี้จะไม่ได้ข้อมูลอีก แหล่งข้อมูลต้นทาง (Sheet, ปฏิทิน, endpoint) ไม่ถูกแตะ ก่อนลบให้ดูหน้า app ที่ใช้ dataset ก่อน</p>
+<figure class="shot"><img width="464" height="214" src="img/datasets/12-delete.webp" alt="หน้าต่าง Delete “Branches”? ข้อความ Apps using this dataset will stop getting data. The source is not touched. และปุ่ม Cancel กับ Delete" loading="lazy"></figure>
+
+<h2 id="datasets-apps">app ใช้ dataset อย่างไร</h2>
+<p>builder ไม่ต้องรู้ว่าข้อมูลมาจากไหน AI agent ของ builder ดูรายการ dataset ที่ app นั้นอ่านได้ (Key, Label, ชื่อคอลัมน์) แล้วเขียน app ให้อ่านด้วย Key ได้ข้อมูลเป็นแถวตามหัวคอลัมน์ เช่น dataset <code>branches</code> ให้แถวที่มี code, name, province, phone</p>
+<ul>
+  <li>app เห็นเฉพาะ dataset ที่ได้รับอนุญาต ถ้า builder ต้องการ dataset ที่ app ยังอ่านไม่ได้ หรือข้อมูลที่ยังไม่มี dataset ให้ builder ขอ admin เพิ่ม app ใน <span class="ui">Which apps can use this</span> หรือสร้าง dataset ใหม่</li>
+  <li>ถ้ามี dataset อยู่แล้ว builder ไม่ควรพิมพ์ข้อมูลชุดเดียวกันลงใน app ซ้ำ</li>
+</ul>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#integrations"><small>← ก่อนหน้า</small>Integrations</a><a class="nx" href="#extensions"><small>ถัดไป →</small>Extensions</a></nav></article>

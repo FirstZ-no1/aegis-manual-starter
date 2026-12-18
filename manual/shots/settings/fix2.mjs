@@ -1,0 +1,12 @@
+import { start, settle, highlight, clear, go, shot, rect, around } from "./h.mjs";
+const s = await start({ base: 5100, persona: "picha@company.co.th", height: 1000 });
+const p = s.page;
+await go(s, "/console/settings/email", 1200);
+await p.evaluate(() => scrollTo(0, 0));
+await highlight(p, [{ sel: "[aria-label='Provider']", n: 1, pos: "r" }, { sel: ".field:has(label:text-is('From email')) input", n: 2, pos: "r" }, { sel: ".field:has(label:text-is('SMTP host')) input", n: 3, pos: "l" }, { sel: "button:has-text('+ Add header')", n: 4, pos: "r" }, { sel: "button:has-text('Save email settings')", n: 5, pos: "r" }]);
+const a = await p.locator("label:text-is('Provider')").boundingBox();
+await p.evaluate((y) => scrollTo(0, y), a.y - 80); await p.waitForTimeout(200);
+const top = await p.locator("label:text-is('Provider')").boundingBox();
+const bot = await p.locator("button:has-text('Save email settings')").boundingBox();
+await shot(p, "settings/email-01-form", { x: 300, y: Math.round(top.y - 16), w: 932, h: Math.round(bot.y + bot.height + 20 - top.y + 16) });
+await s.close();

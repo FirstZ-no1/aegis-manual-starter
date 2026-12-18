@@ -1,0 +1,186 @@
+<article class="page" data-page="build-start" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>สร้าง App</span></nav><h1 tabindex="-1">เริ่มสร้าง app</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<p class="lede">การสร้าง app ใน AEGIS Store มีสองช่วง ช่วงแรกคือ<b>ลงทะเบียน app ใน Console</b> โดยตั้งชื่อ ที่อยู่ URL และ team ที่ app สังกัด ช่วงที่สองคือ<b>ให้ AI coding agent เขียน app ให้</b> (เช่น Claude Code หรือ Google Antigravity) ผ่าน Builder Kit หน้านี้อธิบายช่วงแรกตั้งแต่หน้า <span class="ui">My Apps</span> จนได้ app เปล่าที่พร้อม download kit</p>
+<div class="tags"><span class="path">Console <i>›</i> My Apps <i>›</i> Create App</span><span class="role b">builder</span></div>
+
+<div class="note tip"><b>ไม่ต้องเขียน code เอง</b><p>คุณบอก agent ด้วยภาษาธรรมดาว่าอยากได้ app แบบไหน agent เป็นคนเขียน ทดลอง และส่งขึ้น store ให้ ส่วนที่คุณทำเองมีแค่ลงทะเบียน app (หน้านี้), download kit, เปิดใน agent (<a href="#kit-start">เริ่มใช้ Builder Kit</a>) และกดขอ go-live เมื่อพอใจ (<a href="#kit-workflow">ส่ง version</a>)</p></div>
+
+<h2 id="build-start-flow">ภาพรวมขั้นตอน</h2>
+<ol class="steps">
+  <li><b>สร้าง app ใน Console</b><p>กด <span class="ui">Create App</span> กรอกชื่อ short name, team และกด <span class="ui">Create app</span> จะได้ app สถานะ <span class="ui">Draft</span></p></li>
+  <li><b>Download kit แล้วเปิดใน AI agent</b><p>tab <span class="ui">Get started</span> ของ app มีปุ่ม <span class="ui">Download the kit</span> ดูรายละเอียดที่ <a href="#kit-start">เริ่มใช้ Builder Kit</a></p></li>
+  <li><b>สั่ง agent ให้สร้างและส่ง (submit)</b><p>agent ส่ง version ขึ้น Staging ให้คุณกับ tester ลองใช้ ยังไม่มีใครอื่นเห็น</p></li>
+  <li><b>ขอ go-live</b><p>admin ตรวจและอนุมัติ app จึงขึ้น Store ให้คนใน team ใช้ ดู <a href="#kit-workflow">ส่ง version</a></p></li>
+</ol>
+
+<h2 id="build-start-myapps">หน้า My Apps</h2>
+<p>เมนู <span class="ui">My Apps</span> ทางซ้ายของ Console รวม app ทุกตัวที่คุณเป็น owner หรือ builder หัวหน้าเขียนว่า <span class="ui">Apps you build and maintain.</span></p>
+<figure class="shot"><img width="1018" height="581" src="img/build-start/myapps-tour.webp" alt="หน้า My Apps ของ builder กรอบ 1 ปุ่ม Create App กรอบ 2 ช่อง Search apps, owners… กรอบ 3 ตัวเลือก All teams (7) กรอบ 4 แถบตัวกรอง All, T1, T2, Storage, Microsoft กรอบ 5 แถวของ app Asset Log" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span><span class="ui">Create App</span> เปิดฟอร์มสร้าง app ใหม่ (มีในเมนูซ้ายด้วย)</li>
+  <li><span class="n">2</span>ช่องค้นหา <span class="ui">Search apps, owners…</span> ค้นจากชื่อ app, short name หรือ owner แสดงเมื่อคุณมี app ตั้งแต่ 5 ตัว</li>
+  <li><span class="n">3</span>ตัวเลือก team เช่น <span class="ui">All teams (7)</span> กรองเฉพาะ app ของ team ที่เลือก team ย่อยแสดงเยื้องใต้ team แม่</li>
+  <li><span class="n">4</span>ตัวกรองตามสิ่งที่ app ใช้ เช่น <span class="ui">T1</span>, <span class="ui">T2</span>, <span class="ui">Storage</span>, <span class="ui">AI</span>, <span class="ui">Microsoft</span> ตัวเลขคือจำนวน app แสดงเฉพาะตัวกรองที่มี app ตรงอย่างน้อย 1 ตัว</li>
+  <li><span class="n">5</span>แถวของ app แต่ละตัว คลิกที่แถวเพื่อเปิดหน้า app</li>
+</ol>
+<p>รายการแสดงหน้าละ 20 app ถ้ายังไม่มี app เลย หน้าจะขึ้นว่า <span class="ui">No apps yet. Create your first one.</span></p>
+<figure class="shot"><img width="1280" height="284" src="img/build-start/myapps-empty.webp" alt="หน้า My Apps ที่ยังไม่มี app ส่วนอื่นถูกหรี่ กรอบ 1 Create App ในเมนูซ้าย กรอบ 2 ปุ่ม Create App มุมขวาบน" loading="lazy"></figure>
+
+<h3 id="build-start-row">อ่านแถวของ app</h3>
+<figure class="shot"><img width="1018" height="196" src="img/build-start/myapps-row.webp" alt="แถวของ Asset Log กรอบ 1 ชื่อ app กับป้าย T2 Storage Microsoft กรอบ 2 บรรทัด version short name และ team กรอบ 3 ป้าย Live และ Update on staging กรอบ 4 link Preview (staging) กรอบ 5 link Request go-live" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span>ชื่อ app และป้ายบอกสิ่งที่ app ใช้ (เช่น <span class="ui">T2</span>, <span class="ui">Storage</span>)</li>
+  <li><span class="n">2</span>version ที่ live (หรือ <span class="ui">no version</span> ถ้ายังไม่เคยส่ง) · short name · team</li>
+  <li><span class="n">3</span>ป้ายสถานะ ถ้า app live อยู่แล้วและมี version ใหม่รออยู่ จะมีป้ายที่สองบอกสถานะของ version ใหม่</li>
+  <li><span class="n">4</span><span class="ui">Preview (staging) ↗</span> เปิด version บน Staging</li>
+  <li><span class="n">5</span><span class="ui">Request go-live →</span> ขอ go-live จากหน้านี้ได้ทันที (ดู<a href="#build-start-quick-golive">ขอ go-live จาก My Apps</a>)</li>
+</ol>
+<p>บรรทัดสีใต้ชื่อบอกว่าต้องทำอะไรต่อ เช่น <span class="ui">● On staging — not live yet. Request go-live to publish.</span> หรือ <span class="ui">● Needs a look — …</span> เมื่อมีเรื่องรอคุณตัดสินใจ</p>
+
+<h3 id="build-start-states">สถานะที่เห็นในรายการ</h3>
+<div class="tw"><table>
+<thead><tr><th>ป้าย</th><th>ความหมาย</th><th>ทำอะไรต่อ</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Draft</span></td><td>สร้างแล้วแต่ยังไม่เคยส่ง version</td><td>download kit แล้วให้ agent สร้างและส่ง</td></tr>
+<tr><td><span class="ui">Scanning</span></td><td>store กำลังตรวจ code ของ version ที่เพิ่งส่ง</td><td>รอ หน้า update เองเมื่อตรวจเสร็จ</td></tr>
+<tr><td><span class="ui">Scan failed</span></td><td>การตรวจ code พบปัญหาที่ต้องแก้ version นี้ไม่ขึ้น Staging</td><td>เปิด app ดูรายการปัญหา ให้ agent แก้แล้วส่งใหม่</td></tr>
+<tr><td><span class="ui">Staging</span></td><td>version ล่าสุดอยู่บน Staging ยังไม่ live</td><td>ลองใช้ แล้วขอ go-live</td></tr>
+<tr><td><span class="ui">Go-live pending</span></td><td>ขอ go-live แล้ว รอ admin อนุมัติ</td><td>รอ หรือกด <span class="ui">Cancel request</span></td></tr>
+<tr><td><span class="ui">Rejected</span></td><td>admin ส่งกลับให้แก้ เหตุผลขึ้นในบรรทัด <span class="ui">Reviewer: …</span></td><td>แก้ตามที่เขียน แล้วส่ง version ใหม่</td></tr>
+<tr><td><span class="ui">Live</span></td><td>app อยู่ใน Store คนใน team เปิดใช้ได้</td><td>แก้ต่อได้ตลอด version ใหม่ไปที่ Staging ก่อน</td></tr>
+<tr><td><span class="ui">Disabled</span></td><td>app ถูกปิดไว้ คนใช้เปิดไม่ได้</td><td>ติดต่อ admin</td></tr>
+</tbody></table></div>
+<p>ถ้า app live อยู่แล้ว ป้ายที่สองจะบอกสถานะของ update เช่น <span class="ui">Update on staging</span>, <span class="ui">Go-live pending</span>, <span class="ui">Update rejected</span>, <span class="ui">Scanning</span> หรือ <span class="ui">Scan failed</span> ระหว่างนั้น version เดิมยังให้บริการตามปกติ</p>
+<p>ตัวอย่างแถวในแต่ละสถานะ:</p>
+<figure class="shot"><img width="1018" height="119" src="img/build-start/myapps-row-scanning.webp" alt="แถวของ Visitor Pass ป้าย Scanning และบรรทัด Security scan running พร้อมเวลาที่ผ่านไป" loading="lazy"><figcaption>กำลังตรวจ code: <span class="ui">🔍 Security scan running… (3m 13s)</span></figcaption></figure>
+<figure class="shot"><img width="1018" height="119" src="img/build-start/myapps-row-scanfail.webp" alt="แถวของ Shift Swap ป้าย Scan failed และบรรทัดสีแดง Security scan failed — 2 issue(s). Open to see details." loading="lazy"><figcaption>ตรวจไม่ผ่าน: <span class="ui">Security scan failed — 2 issue(s). Open to see details.</span></figcaption></figure>
+<figure class="shot"><img width="1018" height="117" src="img/build-start/myapps-row-staging.webp" alt="แถวของ Equipment Loans ป้าย Staging และ link Preview (staging)" loading="lazy"><figcaption>อยู่บน Staging</figcaption></figure>
+<figure class="shot"><img width="1018" height="138" src="img/build-start/myapps-row-pending.webp" alt="แถวของ Payroll Peek ป้าย Disabled และ Go-live pending บรรทัด Go-live requested — awaiting admin approval. Cancel request" loading="lazy"><figcaption>รอ admin อนุมัติ: <span class="ui">Go-live requested — awaiting admin approval.</span></figcaption></figure>
+<figure class="shot"><img width="1018" height="139" src="img/build-start/myapps-row-rejected.webp" alt="แถวของ Time Tracker ป้าย Rejected และบรรทัด Reviewer: Totals don't match the sample data — fix the sum in the Summary tab, then resubmit." loading="lazy"><figcaption>ถูกส่งกลับ: เหตุผลจาก admin ขึ้นหลัง <span class="ui">Reviewer:</span></figcaption></figure>
+<figure class="shot"><img width="1018" height="119" src="img/build-start/myapps-row-expiring.webp" alt="แถวของ Receipt Scanner ป้าย Draft และบรรทัดสีแดง Unsubmitted — auto-deletes in 5 days. Submit to keep it." loading="lazy"><figcaption>app ที่ยังไม่เคยส่งใกล้ถูกลบ: <span class="ui">⚠ Unsubmitted — auto-deletes in 5 days. Submit to keep it.</span></figcaption></figure>
+<div class="note warn"><b>app ที่ไม่เคยส่งจะถูกลบเอง</b><p>app ที่สร้างแล้วไม่เคยส่ง version เลยภายใน 60 วัน store จะลบให้อัตโนมัติ คำเตือนขึ้นในรายการเมื่อเหลือไม่เกิน 30 วัน ส่ง version แรกเมื่อไรก็หยุดการนับ</p></div>
+
+<h3 id="build-start-team-filter">กรองตาม team</h3>
+<p>คลิกตัวเลือก team เพื่อดูเฉพาะ app ของ team หนึ่ง ตัวเลขในวงเล็บคือจำนวน app</p>
+<figure class="shot"><img width="700" height="300" src="img/build-start/myapps-teamfilter.webp" alt="ตัวเลือก team ที่เปิดอยู่ แสดง All teams และรายชื่อ team พร้อมจำนวน app" loading="lazy"></figure>
+
+<h3 id="build-start-quick-golive">ขอ go-live จาก My Apps</h3>
+<p>app ที่ live อยู่แล้วและมี update รอบน Staging มี link <span class="ui">Request go-live →</span> ในแถว ใช้ขอ go-live ได้โดยไม่ต้องเปิดหน้า app</p>
+<ol class="steps">
+  <li>คลิก <span class="ui">Request go-live →</span> ในแถวของ app
+    <figure class="shot"><img width="1018" height="164" src="img/build-start/myapps-quick-golive-1.webp" alt="แถวของ Asset Log ส่วนอื่นถูกหรี่ กรอบ 1 ล้อม link Request go-live" loading="lazy"></figure></li>
+  <li>หน้าต่าง <span class="ui">Request go-live for “Asset Log”?</span> อธิบายว่า version บน Staging จะถูกส่งให้ admin อนุมัติ และ version ที่ live อยู่ยังทำงานจนกว่าจะอนุมัติ กด <span class="ui">Request Go-Live</span>
+    <figure class="shot"><img width="488" height="258" src="img/build-start/myapps-quick-golive-2.webp" alt="หน้าต่าง Request go-live for Asset Log กรอบ 1 ล้อมปุ่ม Request Go-Live ข้างปุ่ม Cancel" loading="lazy"></figure></li>
+  <li>มีข้อความ <span class="ui">Go-live requested — an admin will review it.</span> แถวเปลี่ยนเป็น <span class="ui">Go-live pending</span></li>
+</ol>
+<div class="note"><b>app ที่ยังไม่เคย live</b><p>app ใหม่ที่ขึ้น Staging ครั้งแรกไม่มี link นี้ในแถว ให้เปิดหน้า app แล้วกด <span class="ui">Request go-live →</span> ใน tab <span class="ui">Overview</span> (ดู<a href="#kit-workflow">ส่ง version</a>)</p></div>
+
+<h3 id="build-start-cancel-request">ยกเลิกคำขอ go-live</h3>
+<ol class="steps">
+  <li>ในแถวที่ขึ้น <span class="ui">Go-live requested — awaiting admin approval.</span> คลิก <span class="ui">Cancel request</span>
+    <figure class="shot"><img width="1018" height="142" src="img/build-start/myapps-cancel-1.webp" alt="แถวของ Payroll Peek ส่วนอื่นถูกหรี่ กรอบ 1 ล้อม Cancel request" loading="lazy"></figure></li>
+  <li>หน้าต่างยืนยันบอกว่าคำขอจะออกจากคิวของ admin และ app กลับไปที่ Staging กด <span class="ui">Cancel request</span>
+    <figure class="shot"><img width="488" height="266" src="img/build-start/myapps-cancel-2.webp" alt="หน้าต่าง Cancel the go-live request for Payroll Peek มีปุ่ม Cancel และ Cancel request" loading="lazy"></figure></li>
+  <li>มีข้อความ <span class="ui">Go-live request canceled — back on staging.</span> ขอใหม่ได้ทุกเมื่อ</li>
+</ol>
+
+<h2 id="build-start-create">สร้าง app ใหม่</h2>
+<p>กด <span class="ui">Create App</span> จะเปิดหน้า <span class="ui">Create a new app</span> ฝั่งซ้ายเป็นฟอร์ม ฝั่งขวาเป็นตัวอย่างการ์ดที่จะเห็นใน Store</p>
+<figure class="shot"><img width="1030" height="913" src="img/build-start/create-tour.webp" alt="หน้า Create a new app กรอบ 1 App name กรอบ 2 Short name (URL) กรอบ 3 Description กรอบ 4 Teams กรอบ 5 Categories กรอบ 6 การ์ด STORE PREVIEW" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span><span class="ui">App name *</span> ชื่อที่คนเห็นใน Store (ต้องกรอก แก้ทีหลังได้)</li>
+  <li><span class="n">2</span><span class="ui">Short name (URL) *</span> ที่อยู่ถาวรของ app (ต้องกรอก แก้ทีหลังไม่ได้)</li>
+  <li><span class="n">3</span><span class="ui">Description</span> คำอธิบายสั้น ไม่บังคับ</li>
+  <li><span class="n">4</span><span class="ui">Teams</span> team ที่ app สังกัด</li>
+  <li><span class="n">5</span><span class="ui">Categories</span> หมวดใน Store ไม่บังคับ</li>
+  <li><span class="n">6</span><span class="ui">STORE PREVIEW</span> การ์ดตัวอย่าง เปลี่ยนตามที่พิมพ์</li>
+</ol>
+
+<h3 id="build-start-name">ตั้งชื่อและ short name</h3>
+<ol class="steps">
+  <li>พิมพ์ชื่อใน <span class="ui">App name</span> เช่น Equipment Loans</li>
+  <li>ช่อง <span class="ui">Short name (URL)</span> สร้างให้เองจากชื่อ (เช่น equipment-loans) แก้ได้ store ตรวจทันทีว่าว่างไหม ถ้าว่างจะขึ้น <span class="ui">✓ … is available</span>
+    <figure class="shot"><img width="651" height="257" src="img/build-start/create-name.webp" alt="ฟอร์มที่กรอก App name แล้ว กรอบ 1 ช่อง App name กรอบ 2 ช่อง Short name ที่ขึ้นต้นด้วย apps.company.co.th กรอบ 3 ข้อความสีเขียวว่า short name ว่าง" loading="lazy"></figure></li>
+</ol>
+<div class="note warn"><b>short name เปลี่ยนไม่ได้</b><p>short name คือ URL ถาวรของ app (apps.company.co.th/<i>short-name</i>/) ตั้งแล้วเปลี่ยนไม่ได้ ส่วนชื่อที่แสดงแก้ได้ตลอด ใช้ตัวพิมพ์เล็ก a–z, ตัวเลข 0–9 และขีด (-) ยาว 3–40 ตัว</p></div>
+<p>ถ้า short name ใช้ไม่ได้ ข้อความสีแดงบอกเหตุผล:</p>
+<div class="tw"><table>
+<thead><tr><th>ข้อความ</th><th>สาเหตุ</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">✗ … is already taken</span></td><td>มี app อื่นใช้ชื่อนี้แล้ว</td></tr>
+<tr><td><span class="ui">✗ … is a reserved word — pick another</span></td><td>เป็นคำที่ระบบสงวนไว้ เช่น admin, api, console</td></tr>
+<tr><td><span class="ui">✗ … belongs to an app that was deleted recently …</span></td><td>เป็นของ app ที่เพิ่งถูกลบ จะว่างเมื่อ app นั้นถูกลบถาวร หรือขอ admin กู้ app คืน</td></tr>
+<tr><td><span class="ui">3–40 lowercase url-safe chars (a–z, 0–9, dashes)</span></td><td>สั้นหรือยาวเกิน หรือมีตัวอักษรที่ใช้ไม่ได้</td></tr>
+</tbody></table></div>
+<div class="shots2">
+<figure class="shot"><img width="640" height="158" src="img/build-start/slug-taken.webp" alt="ช่อง Short name ที่พิมพ์ expense-tracker ข้อความสีแดง expense-tracker is already taken" loading="lazy"></figure>
+<figure class="shot"><img width="640" height="158" src="img/build-start/slug-reserved.webp" alt="ช่อง Short name ที่พิมพ์ admin ข้อความสีแดง admin is a reserved word — pick another" loading="lazy"></figure>
+<figure class="shot"><img width="640" height="178" src="img/build-start/slug-deleted.webp" alt="ช่อง Short name ที่พิมพ์ old-test ข้อความสีแดงว่าเป็นของ app ที่เพิ่งถูกลบ admin กู้คืนได้จาก Overview → Deleted apps" loading="lazy"></figure>
+<figure class="shot"><img width="640" height="158" src="img/build-start/slug-invalid.webp" alt="ช่อง Short name ที่พิมพ์ ab ข้อความสีแดง 3–40 lowercase url-safe chars" loading="lazy"></figure>
+</div>
+
+<h3 id="build-start-description">คำอธิบาย</h3>
+<p><span class="ui">Description</span> ไม่บังคับ ยาวได้ถึง 500 ตัวอักษร การ์ดใน Store แสดงเฉพาะสองสามบรรทัดแรก จึงควรเขียนประโยคแรกให้บอกว่า app ทำอะไร</p>
+<figure class="shot"><img width="1010" height="494" src="img/build-start/create-desc.webp" alt="กรอบ 1 ช่อง Description ที่กรอกว่า Track who borrowed office equipment and when it comes back. กรอบ 2 ตัวนับตัวอักษร กรอบ 3 การ์ดตัวอย่างใน STORE PREVIEW ที่แสดงชื่อและคำอธิบาย" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span>ช่องคำอธิบาย</li>
+  <li><span class="n">2</span>ตัวนับ เช่น <span class="ui">59 / 500 characters</span></li>
+  <li><span class="n">3</span>การ์ดตัวอย่าง icon จริงมาจาก app ที่ agent สร้าง</li>
+</ol>
+
+<h3 id="build-start-teams">เลือก team</h3>
+<p>ช่อง <span class="ui">Teams</span> แสดงเมื่อคุณสร้าง app ได้มากกว่าหนึ่ง team app จะแสดงใน Store ของทุก team ที่เลือก และคนใน team ย่อยของ team ที่เลือกก็เปิดได้ ต้องเลือกอย่างน้อยหนึ่ง team</p>
+<ol class="steps">
+  <li>คลิกช่อง <span class="ui">Teams</span> จะเปิดหน้าต่างรายชื่อ team แบบต้นไม้</li>
+  <li>ติ๊ก team ที่ต้องการ team ย่อยใต้ team นั้นจะขึ้น <span class="ui">— included via …</span> คือรวมอยู่แล้ว ไม่ต้องติ๊กเพิ่ม
+    <figure class="shot"><img width="500" height="300" src="img/build-start/create-teams.webp" alt="หน้าต่างเลือก team กรอบ 1 team Finance ที่ติ๊กแล้ว กรอบ 2 team ย่อยที่ขึ้นว่า included via Finance กรอบ 3 ปุ่ม Done" loading="lazy"></figure></li>
+  <li>กด <span class="ui">Done</span></li>
+</ol>
+
+<h3 id="build-start-categories">เลือกหมวดและกดสร้าง</h3>
+<ol class="steps">
+  <li>ติ๊กหมวดใน <span class="ui">Categories</span> ถ้าต้องการ หมวดที่มีให้เลือกขึ้นกับ team ที่เลือก</li>
+  <li>กด <span class="ui">Create app</span> ปุ่มกดได้เมื่อมีชื่อและ short name ใช้ได้แล้ว
+    <figure class="shot"><img width="700" height="332" src="img/build-start/create-submit.webp" alt="ส่วนล่างของฟอร์ม กรอบ 1 แถวหมวดที่เลือก Budgeting กรอบ 2 ปุ่ม Create app" loading="lazy"></figure></li>
+  <li>มีข้อความ <span class="ui">Created “Equipment Loans”</span> และเปิดหน้า app ให้ทันที ถ้าสร้างไม่ได้จะขึ้น <span class="ui">Couldn't create: …</span> พร้อมเหตุผล</li>
+</ol>
+<div class="note"><b>ไม่เห็นปุ่ม Create App</b><p>ถ้า admin ปิดการสร้าง app ใหม่ หน้าจะขึ้น <span class="ui">New app creation is turned off — you can still update existing apps.</span> ถ้าปิดการส่ง version ชั่วคราวจะขึ้น <span class="ui">Publishing is paused — new apps and new versions can’t be submitted. Live apps keep working.</span> ทั้งสองกรณีไม่มีปุ่ม <span class="ui">Create App</span> ให้ติดต่อ admin ของ store</p></div>
+
+<h2 id="build-start-after-create">หลังสร้าง: หน้า app</h2>
+<p>app ใหม่มีสถานะ <span class="ui">Draft</span> ยังไม่มี code และยังไม่มีใครเห็นใน Store หัวหน้า app แสดง <span class="ui">← My Apps</span>, ชื่อ, short name และ team</p>
+<p>tab ที่เห็นตอนนี้ เช่น <span class="ui">Overview</span>, <span class="ui">Get started</span>, <span class="ui">Usage &amp; quota</span>, <span class="ui">Google</span>, <span class="ui">Microsoft 365</span> หลังส่ง version แรกจะมี <span class="ui">Testing</span>, <span class="ui">Personal data</span> และ <span class="ui">Version history</span> เพิ่ม และ <span class="ui">Get started</span> เปลี่ยนชื่อเป็น <span class="ui">Build &amp; update</span> รายละเอียดแต่ละ tab ดูที่ <a href="#app-page">App page</a></p>
+
+<h3 id="build-start-get-started">tab Get started</h3>
+<figure class="shot"><img width="1030" height="1044" src="img/build-start/app-get-started-tour.webp" alt="หน้า app Equipment Loans tab Get started กรอบ 1 ชื่อ app กรอบ 2 ป้าย Draft กรอบ 3 แถบ tab กรอบ 4 ปุ่มสลับภาษา ไทย/EN กรอบ 5 ปุ่ม Download the kit" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span>ชื่อ app, short name และ team</li>
+  <li><span class="n">2</span>ป้ายสถานะ <span class="ui">Draft</span></li>
+  <li><span class="n">3</span>แถบ tab</li>
+  <li><span class="n">4</span>สลับคำแนะนำเป็น <span class="ui">ไทย</span> หรือ <span class="ui">EN</span> (จำค่าไว้ในเครื่องนี้)</li>
+  <li><span class="n">5</span><span class="ui">Download the kit</span> ได้ไฟล์ zip ชื่อตาม short name เช่น equipment-loans.zip</li>
+</ol>
+<p>ขั้นตอนในกล่อง: แตกไฟล์ zip, เปิดโฟลเดอร์ใน Claude Code หรือ Google Antigravity แล้วคุยกับ agent ว่าอยากได้อะไร ระวังเปิดให้ถูกชั้น: โฟลเดอร์ที่ถูกต้องมีไฟล์ของ app อยู่ข้างในทันที ถ้าเปิดแล้วเห็นแค่โฟลเดอร์ย่อยอีกชั้นเดียว แปลว่าเปิดสูงไปหนึ่งชั้น ให้เปิดโฟลเดอร์ข้างในแทน</p>
+<figure class="shot"><img width="1030" height="882" src="img/build-start/app-get-started-th.webp" alt="กล่อง เริ่มต้นใช้งาน เป็นภาษาไทย กรอบ 1 ปุ่ม ไทย ที่เลือกอยู่ กรอบ 2 ปุ่ม ดาวน์โหลดเทมเพลต" loading="lazy"><figcaption>เมื่อเลือก <span class="ui">ไทย</span> ปุ่มเปลี่ยนเป็น <span class="ui">ดาวน์โหลดเทมเพลต</span></figcaption></figure>
+<p>กล่องมีตัวอย่างการคุยกับ agent: บอกว่าอยากได้อะไร agent สร้างและถามว่าจะลองในเบราว์เซอร์ก่อนไหม แล้วสั่งให้ส่ง</p>
+<figure class="shot"><img width="1030" height="373" src="img/build-start/app-get-started-chat.webp" alt="ตัวอย่างการคุย ผู้ใช้ขอเครื่องมือติดตามอุปกรณ์สำนักงาน Claude ตอบว่าทำเสร็จแล้วและถามว่าจะดูในเบราว์เซอร์ก่อนไหม ผู้ใช้บอกให้ส่ง Claude ตอบว่าส่งให้ตรวจแล้ว" loading="lazy"></figure>
+<p>ท้ายกล่องมีข้อควรรู้ (★): ครั้งแรก agent จะเปิดเบราว์เซอร์ให้คุณ sign in AEGIS Store หนึ่งครั้ง ถ้ายังไม่มี Claude Code หรือ Antigravity ให้ขอ link ติดตั้งจาก admin และใช้ Codex หรือ Cursor ได้เช่นกัน</p>
+
+<h3 id="build-start-already-built">มี app เดิมอยู่แล้ว</h3>
+<p>กล่อง <span class="ui">Already built an app?</span> ใช้เมื่อคุณมี web app ที่เขียนไว้แล้วในเครื่อง บอก agent ว่า app เดิมอยู่ที่ไหน agent จะย้ายเข้ามาและปรับให้เข้ากับกฎของ store</p>
+<figure class="shot"><img width="1030" height="420" src="img/build-start/app-already-built.webp" alt="กล่อง Already built an app? ตัวอย่างการคุยที่ผู้ใช้บอกว่ามี app อยู่ในโฟลเดอร์ old-app และ Claude ตอบว่านำเข้าและปรับแล้ว ด้านล่างอธิบายว่ารองรับ web app ธรรมดา" loading="lazy"></figure>
+<p>ใช้ได้กับ web app ธรรมดา (HTML, CSS, JavaScript ที่ทำงานในเบราว์เซอร์) app ที่ต้องมี server, ฐานข้อมูล หรือ login ของตัวเอง หรือต้อง build ก่อนใช้ จะย้ายตรงๆ ไม่ได้ ให้ย้ายหน้าจอมาก่อนแล้วให้ agent เชื่อมข้อมูลกับ store แทน</p>
+
+<h2 id="build-start-delete">ลบ app ที่ยังไม่เคยส่ง</h2>
+<p>app ที่ยังไม่เคยส่ง version มีปุ่ม <span class="ui">Delete</span> ที่หัวหน้า app</p>
+<ol class="steps">
+  <li>คลิก <span class="ui">Delete</span>
+    <figure class="shot"><img width="1030" height="174" src="img/build-start/app-delete-btn.webp" alt="หัวหน้า app Receipt Scanner ส่วนอื่นถูกหรี่ กรอบ 1 ล้อมปุ่ม Delete ข้างป้าย Draft" loading="lazy"></figure></li>
+  <li>หน้าต่างยืนยันบอกว่า store เก็บ app ไว้ 7 วันและ admin กู้คืนได้ พิมพ์ short name ของ app เพื่อยืนยัน แล้วกดลบ
+    <figure class="shot"><img width="488" height="506" src="img/build-start/app-delete-dialog.webp" alt="หน้าต่าง Delete Equipment Loans? มีช่องให้พิมพ์ short name เพื่อยืนยัน" loading="lazy"></figure></li>
+</ol>
+<p>ระหว่าง 7 วันนั้น short name ยังถูกจองไว้ (ดูข้อความ <span class="ui">belongs to an app that was deleted recently</span> ด้านบน)</p>
+
+<h2 id="build-start-next">ต่อไป</h2>
+<p>download kit แล้วไปที่ <a href="#kit-start">เริ่มใช้ Builder Kit</a> เพื่อเปิดใน agent และเริ่มสร้าง</p>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#assistant"><small>← ก่อนหน้า</small>AI assistant (MCP)</a><a class="nx" href="#kit-start"><small>ถัดไป →</small>เริ่มใช้ Builder Kit</a></nav></article>

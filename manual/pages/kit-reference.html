@@ -1,0 +1,138 @@
+<article class="page" data-page="kit-reference" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Builder Kit</span></nav><h1 tabindex="-1">Kit reference</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="kit-reference-use">ใช้คำสั่งของ Builder Kit</h2>
+<div class="tags"><span class="role b">builder</span></div>
+<p class="lede">หน้านี้รวมทุกอย่างที่ Builder Kit 25.5.0 ให้คุณ: คำสั่งที่ AI agent ใช้, สิ่งที่ agent ทำเองทุกครั้ง, กติกาของ store, หน้าตามาตรฐาน, การทดสอบบนเครื่อง, การส่ง version และวิธีแก้เมื่อส่งไม่ผ่าน คุณไม่ต้องพิมพ์คำสั่งเอง บอก agent เป็นภาษาปกติแล้ว agent เลือกคำสั่งให้</p>
+<ol class="steps">
+  <li><b>บอกเป็นภาษาปกติ</b> เช่น
+    <div class="prompt">เช็คหน่อยว่า version ล่าสุดขึ้น Staging หรือยัง</div></li>
+  <li><b>หรือเรียกด้วยชื่อคำสั่ง</b> ใน Claude Code, Antigravity, Cursor และ Copilot พิมพ์ <code>/appstore-</code> ในช่อง chat แล้วเลือกคำสั่งจากรายการ ใน Codex บอกเป็นภาษาปกติ
+    <div class="prompt">/appstore-status</div></li>
+  <li><b>Agent สรุปผลให้</b> จากข้อความที่คำสั่งตอบกลับ เช่น สถานะของ app, ผลการตรวจ code และ link ของ Live กับ Staging</li>
+</ol>
+<div class="note tip"><b>Sign in อัตโนมัติ</b><p>ทุกคำสั่งที่ต้องคุยกับ store จะ sign in ให้เองเมื่อจำเป็น ครั้งแรกบนเครื่องใหม่ agent จะให้ link หน้า sign in มาเปิดใน browser ปกติ (Chrome, Edge, Safari) แล้ว sign in ด้วย Google ของ @company.co.th อย่าเปิดใน browser ที่ฝังอยู่ในหน้าต่าง chat เพราะ Google ไม่ยอมให้ sign in ในนั้น</p></div>
+
+<h2 id="kit-reference-commands">คำสั่งทั้งหมด</h2>
+<h3 id="kit-reference-daily">งานประจำ</h3>
+<div class="tw"><table class="wide">
+  <thead><tr><th>คำสั่ง</th><th>ใช้ทำอะไร</th></tr></thead>
+  <tbody>
+    <tr><td><code>/appstore-login</code></td><td>Sign in บนเครื่องนี้ ปกติไม่ต้องใช้ ใช้เมื่ออยากเปลี่ยนบัญชี</td></tr>
+    <tr><td><code>/appstore-update</code></td><td>Update Builder Kit และกติกาของ store เป็นรุ่นล่าสุด ไม่แตะ code ของ app แสดงว่าเปลี่ยนอะไรบ้าง agent ทำเองทุกครั้งที่เริ่ม chat และก่อนส่งทุกครั้ง</td></tr>
+    <tr><td><code>/appstore-preview</code></td><td>เปิด app บนเครื่องของคุณใน browser เพื่อทดสอบ (<a href="#kit-reference.kit-reference-preview">ดูด้านล่าง</a>)</td></tr>
+    <tr><td><code>/appstore-submit</code></td><td>ตรวจและส่ง version ขึ้น store ผ่านแล้วขึ้น Staging (<a href="#kit-reference.kit-reference-submit">ดูด้านล่าง</a>)</td></tr>
+    <tr><td><code>/appstore-status</code></td><td>ดูสถานะ app (draft, scanning, staging, pending, approved, rejected), ผลการตรวจ code, หมายเหตุจากผู้ตรวจ, link ของ Live/Staging และบอกว่า folder บนเครื่องเก่ากว่าที่อยู่บน store หรือไม่</td></tr>
+    <tr><td><code>/appstore-pull-app</code></td><td>ดึง code ล่าสุดที่ส่งไว้ (version บน Staging) มาทับ file ของ app บนเครื่อง ใช้ตอนย้ายเครื่อง ทำงานต่อจาก builder อีกคน หรือทิ้งการแก้ที่ยังไม่ส่ง ระบุ version เก่าได้</td></tr>
+    <tr><td><code>/appstore-pull-data</code></td><td>เอาตัวอย่างข้อมูลจาก Staging มาใช้ทดสอบบนเครื่อง ไม่ดึงข้อมูลจาก Live และข้อมูลบนเครื่องไม่ย้อนกลับขึ้น store</td></tr>
+    <tr><td><code>/appstore-icon</code></td><td>ทำ icon ของ app (สี่เหลี่ยมจัตุรัส 512×512 px, PNG ไม่เกิน 512 KB) และ favicon สำหรับ tab ของ browser</td></tr>
+    <tr><td><code>/appstore-migrate</code></td><td>ย้าย web app ที่มีอยู่แล้วเข้ามา แล้วปรับให้ตรงกับกติกาของ store</td></tr>
+    <tr><td><code>/appstore-crud-kit</code></td><td>ติดตั้งหน้าจอมาตรฐาน: ตาราง, ค้นหา, filter และ form เพิ่ม/แก้/ลบรายการ รันซ้ำเพื่อรับรุ่นล่าสุด</td></tr>
+    <tr><td><code>/appstore-measures</code></td><td>กำหนดตัววัดผลของ app (เช่น จำนวนคำขอที่ส่งและอนุมัติ) ให้ admin เห็นใน <a href="#insights">Insights</a> นับเฉพาะการใช้บน Live</td></tr>
+    <tr><td><code>/appstore-report-bug</code></td><td>รายงานปัญหาของ store เอง (เครื่องมือ, กติกา, ตัวตรวจ, คำสั่ง, เอกสาร) หรือของ arsenal / extension ที่ app ใช้ ถึง admin ไม่ใช่สำหรับ bug ใน code ของ app คุณ</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="kit-reference-requests">ขอใช้บริการ</h3>
+<p>คำขอทุกอย่างไปถึง admin (หรือ builder ของ app เจ้าของข้อมูล) ผลแจ้งทาง email และดูได้ใน console ดูภาพรวมที่ <a href="#capabilities">App capabilities</a></p>
+<div class="tw"><table class="wide">
+  <thead><tr><th>คำสั่ง</th><th>ใช้ทำอะไร</th></tr></thead>
+  <tbody>
+    <tr><td><code>/appstore-request-llm</code>, <code>/appstore-llm-access</code></td><td>ขอใช้ AI ครั้งละหนึ่ง model พร้อมบอกว่าใช้ทำอะไร / ดูสถานะคำขอและ model ที่ได้</td></tr>
+    <tr><td><code>/appstore-request-audio</code>, <code>/appstore-audio-access</code></td><td>ขอใช้การถอดเสียงเป็นข้อความ / ดูสถานะ</td></tr>
+    <tr><td><code>/appstore-request-server</code>, <code>/appstore-server-access</code></td><td>ขอใช้ server code (backend) พร้อมเหตุผล / ดูสถานะ, ช่อง secret และจำนวนครั้งที่ใช้เดือนนี้</td></tr>
+    <tr><td><code>/appstore-secrets</code></td><td>ดู เพิ่ม หรือลบช่อง secret ค่าจริงใส่ใน console เท่านั้น agent มองไม่เห็นค่า</td></tr>
+    <tr><td><code>/appstore-data</code></td><td>ดูข้อมูลอ้างอิงของบริษัทที่ app อ่านได้ (Data Integrations)</td></tr>
+    <tr><td><code>/appstore-apps</code>, <code>/appstore-request-data</code>, <code>/appstore-data-access</code></td><td>ดู app อื่นที่เปิดให้ขออ่านข้อมูล / ขออ่านข้อมูล (builder ของ app เจ้าของข้อมูลอนุมัติ) / ดูสถานะ</td></tr>
+    <tr><td><code>/appstore-pull-shared</code></td><td>ดึงตัวอย่างข้อมูลของ app อื่นที่ได้รับอนุญาต (ลบข้อมูลระบุตัวตนแล้ว) มาทดสอบบนเครื่อง</td></tr>
+    <tr><td><code>/appstore-extensions</code>, <code>/appstore-request-extension</code></td><td>ดู Extension ของ store และวิธีเรียก / ขอใช้</td></tr>
+    <tr><td><code>/appstore-arsenals</code>, <code>/appstore-request-arsenal</code></td><td>ดู arsenal ของ store และว่า app นี้เรียกได้หรือไม่ / ขอใช้</td></tr>
+    <tr><td><code>/appstore-microsoft</code>, <code>/appstore-request-microsoft</code></td><td>ดูการเชื่อมต่อ Microsoft 365 ที่ app ใช้ได้ / ขอใช้</td></tr>
+  </tbody>
+</table></div>
+<p>ตัวอย่าง: ก่อนเขียนการเชื่อมต่อระบบภายนอก ให้ agent ตรวจว่า store มี extension หรือ arsenal ที่ทำไว้แล้วหรือไม่</p>
+<div class="prompt">ดูหน่อยว่า store มี extension หรือ arsenal ที่ต่อกับระบบ CRM ไหม ถ้ามีให้ขอใช้</div>
+
+<h2 id="kit-reference-auto">สิ่งที่ agent ทำเองทุกครั้ง</h2>
+<p>เมื่อเริ่ม chat ใหม่ใน folder ของ app agent ทำสิ่งเหล่านี้โดยไม่ต้องสั่ง:</p>
+<ol>
+  <li><b>Update Builder Kit</b> ถ้ามีคำสั่งใหม่ agent จะบอกให้เปิด chat ใหม่แล้วพิมพ์ "ทำต่อ"</li>
+  <li><b>แก้ผลการตรวจความปลอดภัยที่ค้างอยู่</b> ถ้า version ล่าสุดตรวจไม่ผ่าน agent แก้ก่อนทำอย่างอื่น</li>
+  <li><b>อ่านกติกาของ store</b> (Builder Kit Rules ที่ admin ตั้งไว้ใน <a href="#settings">Store Settings</a>) และใช้ร่วมกับกติกามาตรฐาน</li>
+  <li><b>อ่านว่า store เปิดบริการอะไรให้ app นี้</b> (AI, dataset, arsenal, extension, ข้อมูลที่ได้รับอนุญาต ฯลฯ) แล้วใช้ของที่มีก่อนสร้างเอง ถ้าบริการไหนไม่มี agent จะบอกให้คุณขอ admin</li>
+</ol>
+
+<h2 id="kit-reference-preview">ทดสอบบนเครื่อง (preview)</h2>
+<p><code>/appstore-preview</code> เปิด app บนเครื่องของคุณใน browser ระบบจำลองการทำงานของ store ให้ app ทำงานเหมือนตอนขึ้นจริง:</p>
+<ul>
+  <li>คุณเป็นผู้ใช้ทดสอบบนเครื่อง ไม่ต้อง sign in</li>
+  <li>ข้อมูลของ app เก็บบนเครื่องคุณเท่านั้น ไม่แตะข้อมูลของ Staging หรือ Live ใช้ <code>/appstore-pull-data</code> เพื่อเอาตัวอย่างข้อมูลจาก Staging มาทดสอบ</li>
+  <li>ถ้าต้องการทดสอบกับข้อมูลจริงบน Staging ต้องบอก agent ชัดเจน agent จะเตือนก่อนว่าการแก้จะเกิดจริงและทุกคนที่ทดสอบบน Staging เห็น</li>
+  <li>Preview ทำงานจนกว่าคุณจะสั่งหยุด</li>
+</ul>
+
+<h2 id="kit-reference-submit">ส่ง version (submit)</h2>
+<p>บอก agent ว่า "ส่งได้เลย" หรือ <code>/appstore-submit</code> ก่อนส่งทุกครั้ง agent ทำสี่อย่างให้เอง:</p>
+<ol>
+  <li><b>เขียนสรุปการเปลี่ยนแปลง</b> เป็น bullet สั้น ๆ ครั้งแรกบอกว่า app ทำอะไร ครั้งต่อไปบอกว่าเปลี่ยนอะไร และระบุทุกระบบภายนอกที่ app เรียกพร้อมเหตุผล admin อ่านตอนอนุมัติ go-live และแสดงใน Version history</li>
+  <li><b>ประกาศข้อมูลส่วนบุคคลที่ app เก็บ</b> (หรือบอกว่าไม่เก็บ) แสดงให้ admin เห็นที่ Privacy</li>
+  <li><b>ตรวจ app กับกติกาของ store ทีละข้อ</b> (เมื่อ store มี Builder Kit Rules) ข้อที่ตัดสินจาก code ไม่ได้จะถูกส่งให้ admin ที่อนุมัติ go-live ตัดสิน</li>
+  <li><b>ตรวจความปลอดภัยของ code ด้วยตัวเอง</b> แล้วแก้สิ่งที่เจอ</li>
+</ol>
+<p>จากนั้นคำสั่ง submit จะ update kit, ตรวจ app บนเครื่อง, จัดรูปแบบ code ตามมาตรฐาน แล้ว upload ผลลัพธ์:</p>
+<div class="flow"><div class="fs">ตรวจบนเครื่อง</div><span class="ar">→</span><div class="fs">Upload</div><span class="ar">→</span><div class="fs">ตรวจ code อัตโนมัติ</div><span class="ar">→</span><div class="fs">ขึ้น Staging</div></div>
+<ul>
+  <li><b>Submit ส่งขึ้น Staging เท่านั้น</b> ไม่ต้องรอ admin การขึ้น Live ต้องกด <span class="ui">Go Live →</span> (หรือ <span class="ui">Publish this update →</span> สำหรับ app ที่ live แล้ว) ในหน้า app ยืนยันด้วย <span class="ui">Request go-live</span> แล้วรอ admin อนุมัติ (ดู <a href="#kit-workflow">ขั้นตอนการทำงาน</a>) version ที่ live อยู่ทำงานต่อจนกว่าจะอนุมัติ</li>
+  <li><b>ถ้าส่งหลายครั้งในเวลาสั้น ๆ</b> การตรวจความปลอดภัยจะรอสักครู่ก่อนเริ่ม และตรวจเฉพาะ version ล่าสุด agent จะบอกว่าต้องรอกี่นาที ระหว่างรอไม่ต้องส่งซ้ำ เพราะการส่งใหม่ทำให้เริ่มรอใหม่ ทางที่ดีคือแก้ให้ครบแล้วส่งครั้งเดียว</li>
+  <li><b>หลังส่ง</b> ใช้ <code>/appstore-status</code> ดูผล</li>
+</ul>
+
+<h2 id="kit-reference-rules">กติกาของ store</h2>
+<p>Agent ทำตามกติกาเหล่านี้เสมอ ถ้าคุณขอสิ่งที่ขัดกติกา agent จะบอกว่าทำไม่ได้และเสนอทางที่ทำได้</p>
+<div class="tw"><table class="wide">
+  <thead><tr><th>กติกา</th><th>ความหมายสำหรับคุณ</th></tr></thead>
+  <tbody>
+    <tr><td>สร้างเฉพาะเครื่องมือภายในที่ถูกกฎหมาย</td><td>Agent ปฏิเสธงานผิดกฎหมาย, การแอบติดตามเพื่อนร่วมงาน, การนำข้อมูลบริษัทออกไป หรือการหลบการตรวจของ store ผู้ตรวจก็ตรวจเรื่องนี้</td></tr>
+    <tr><td>ไม่มีขั้นตอน build</td><td>App เป็น HTML, CSS, JavaScript ธรรมดา ห้าม copy ผลจาก React, Vue, Next.js ฯลฯ มาใส่ ต้องเขียนเป็นหน้าธรรมดาใน folder นี้</td></tr>
+    <tr><td>ขนาด</td><td>ทั้ง app ไม่เกิน 40 MB ไฟล์ละไม่เกิน 10 MB แต่ละไฟล์ code ไม่เกิน 1,500 บรรทัด agent ย่อรูปและแยกไฟล์ให้เอง</td></tr>
+    <tr><td>ไม่มีรหัสลับใน code</td><td>Key หรือ password ใส่เป็น secret ใน console เท่านั้น</td></tr>
+    <tr><td>ไม่ทำระบบ login เอง</td><td>Store sign in ให้และเป็นผู้ตัดสินว่าใครเปิด app ได้ สิทธิ์ภายใน app (เช่น "admin ของ app") ใช้ builder ของ app เป็นค่าเริ่มต้น</td></tr>
+    <tr><td>ใช้ของที่ store มี</td><td>AI, OCR (อ่านข้อความจากภาพ ไม่มีค่าใช้จ่าย), การสร้างภาพ, การถอดเสียง, email มีใน store แล้ว ไม่ต้องสมัคร API ภายนอก AI คิดเป็น credits</td></tr>
+    <tr><td>ระบบภายนอก</td><td>การเรียกระบบภายนอกอาจทำให้ไม่ผ่านการอนุมัติ ห้ามส่งข้อมูลบริษัทออกไป app เรียก site ภายนอกได้ไม่เกิน 20 แห่ง และแต่ละแห่ง admin ต้องอนุญาต ถ้ามี arsenal หรือ extension ที่ต่อระบบนั้นไว้แล้ว agent ใช้อันนั้นและไม่ขอ key จากคุณ</td></tr>
+    <tr><td>"ทำ MCP ให้ app"</td><td>หมายถึง assistant action: agent สร้างให้และขอ server code ให้เอง ไม่สร้าง MCP server เอง</td></tr>
+    <tr><td>ไม่แก้ file ของ Builder Kit</td><td>ถ้าเครื่องมือของ store ทำงานผิด ให้ agent รายงานด้วย <code>/appstore-report-bug</code> แทนการแก้เอง</td></tr>
+    <tr><td>ใช้กับมือถือได้</td><td>ทุกหน้าใช้ได้บนจอกว้างประมาณ 360 px</td></tr>
+  </tbody>
+</table></div>
+<p>นอกจากนี้ store อาจมีกติกาเพิ่มของบริษัท (Builder Kit Rules) เช่น ภาษา, รูปแบบวันที่, นโยบายข้อมูลส่วนบุคคล admin เป็นผู้ตั้งใน <a href="#settings">Store Settings</a></p>
+
+<h2 id="kit-reference-design">หน้าตามาตรฐาน (design system)</h2>
+<p>ถ้าคุณไม่ได้ขอหน้าตาแบบอื่น agent ใช้หน้าตามาตรฐานของ store ทำให้ app ดูเข้ากับ AEGIS Store:</p>
+<ul>
+  <li><b>สีและตัวอักษร</b>: ชุดสีเดียวกับ store ใช้ได้ทั้งธีมสว่างและมืดอัตโนมัติ ตัวอักษรของระบบ ไม่มี font เพิ่ม</li>
+  <li><b>แถบบนของ app</b> แบบเดียวกับทุก app ใน store และ icon กับ favicon ของ app</li>
+  <li><b>ชิ้นส่วนพร้อมใช้</b>: การ์ด, รายการ, tab, ปุ่ม, สวิตช์, form, ตาราง (เลื่อนได้บนมือถือ), ตัวเลข KPI, ป้ายสถานะ, เมนูด้านข้างที่กลายเป็นแถบเลื่อนบนมือถือ, dialog, drawer, toast, กราฟที่ใช้สีตามธีม</li>
+  <li><b>พิมพ์ได้</b>: ทุกหน้าพิมพ์ด้วยธีมสว่าง ปุ่มและแถบเครื่องมือไม่ถูกพิมพ์</li>
+  <li><b>หน้าจอมาตรฐาน (CRUD kit)</b>: <code>/appstore-crud-kit</code> ให้ตาราง ค้นหา filter form และการเชื่อมรายการระหว่างตาราง</li>
+</ul>
+<p>หน้าตามาตรฐานถูกส่งจาก store ให้ app ที่ live อยู่ การปรับปรุงจาก store จึงถึง app ภายในประมาณหนึ่งนาทีโดยไม่ต้องส่ง version ใหม่</p>
+
+<h2 id="kit-reference-fails">เมื่อส่งไม่ผ่าน</h2>
+<p>ถ้าการส่งหยุด ระบบจะไม่ upload อะไรเลย agent อ่านเหตุผลและแก้ให้เกือบทุกกรณี ตารางนี้บอกว่าแต่ละข้อความหมายถึงอะไร และคุณต้องบอก agent อย่างไร</p>
+<div class="tw"><table class="wide">
+  <thead><tr><th>Agent บอกว่า</th><th>หมายความว่า</th><th>สิ่งที่ทำ</th></tr></thead>
+  <tbody>
+    <tr><td>ไม่มีสรุปการเปลี่ยนแปลง หรือสรุปซ้ำกับครั้งก่อน</td><td>Store ต้องมีสรุปใหม่ทุก version</td><td>ให้ agent เขียนสรุปแล้วส่งใหม่</td></tr>
+    <tr><td>ไม่มีการประกาศข้อมูลส่วนบุคคล</td><td>ทุก app ต้องประกาศ แม้ไม่เก็บอะไร</td><td>ให้ agent ประกาศแล้วส่งใหม่</td></tr>
+    <tr><td>ยังไม่ได้ตรวจกติกาของ store หรือผิดกติกา</td><td>Store มี Builder Kit Rules ที่ต้องตรวจทุกครั้ง หรือ app ผิดข้อใดข้อหนึ่ง</td><td>ให้ agent ตรวจใหม่และแก้ข้อที่ผิด</td></tr>
+    <tr><td>Store มี version ที่ใหม่กว่า folder นี้</td><td>มีคนอื่น (หรือคุณจากเครื่องอื่น) ส่ง version ใหม่ไปแล้ว ถ้าส่งจากที่นี่จะทับงานนั้น</td><td>ปกติเลือก "ดึง version ใหม่มาก่อน" (<code>/appstore-pull-app</code>) แล้วแก้ต่อ ให้ส่งทับเฉพาะเมื่อแน่ใจ agent จะไม่ส่งทับโดยไม่ถามคุณ</td></tr>
+    <tr><td>File ของ Builder Kit ถูกแก้หรือเก่า</td><td>File ของ store ใน folder ไม่ตรงกับรุ่นปัจจุบัน</td><td>ให้ agent update kit (<code>/appstore-update</code>) แล้วส่งใหม่</td></tr>
+    <tr><td>ใหญ่เกินไป</td><td>App เกิน 40 MB หรือไฟล์เกิน 10 MB</td><td>ให้ agent ย่อรูปหรือเอาไฟล์ที่ไม่ใช้ออก</td></tr>
+    <tr><td>File เกิน 1,500 บรรทัด</td><td>File ใหม่ยาวเกิน (file เดิมที่ยาวเกินได้แค่คำเตือน)</td><td>ให้ agent แยกเป็นหลายไฟล์</td></tr>
+    <tr><td>Site ภายนอกเกิน 20 แห่ง</td><td>App อ้างถึงที่อยู่ภายนอกมากเกิน</td><td>เอาที่อยู่ที่ไม่ใช้ออก ใช้ CDN ที่อนุญาต หรือรวมการเรียกไว้ใน backend</td></tr>
+    <tr><td>เป็น code ที่ build มา</td><td>มีไฟล์ที่ได้จากเครื่องมือ build (ย่อ code, ชื่อไฟล์มีรหัสสุ่ม)</td><td>ให้ agent เขียนหน้าจอใหม่เป็นไฟล์ธรรมดาใน folder นี้</td></tr>
+    <tr><td>การตรวจความปลอดภัยไม่ผ่าน (หลัง upload)</td><td>การตรวจ code อัตโนมัติเจอปัญหา version ไม่ขึ้น Staging</td><td>Chat ถัดไป agent จะแก้ตามรายงานก่อนเรื่องอื่น แล้วส่งครั้งเดียว ดูรายงานได้ใน tab <span class="ui">Scan History</span> ของหน้า app</td></tr>
+  </tbody>
+</table></div>
+<div class="note"><b>Admin เห็นภาพรวม</b><p>Admin ดูได้ว่า builder ของแต่ละ app ส่งผ่าน/ไม่ผ่านกี่ครั้ง และเหตุผลที่ไม่ผ่านบ่อยที่สุด ใน App Settings → tab <span class="ui">Activity</span> (ดู <a href="#admin-apps">จัดการ app</a>)</p></div>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#capabilities"><small>← ก่อนหน้า</small>App capabilities</a><a class="nx" href="#admin-overview"><small>ถัดไป →</small>Admin overview</a></nav></article>

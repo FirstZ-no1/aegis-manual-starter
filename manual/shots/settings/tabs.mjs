@@ -1,0 +1,53 @@
+import { start, settle, highlight, clear, go, shot, rect, around, toTop, hideChips } from "./h.mjs";
+const s = await start({ base: 5100, persona: "picha@company.co.th" });
+const p = s.page;
+const B = (h) => `.box:has(h3:text-is('${h}'))`;
+const pad = { l: 12, t: 12, r: 12, b: 12 };
+// ---- Categories
+await go(s, "/console/settings/categories", 1200);
+await highlight(p, [{ sel: `${B("Category list")} .as-select, ${B("Category list")} [aria-label='Team']`, n: 1, pos: "r" }, { sel: `${B("Category list")} .chipsin, ${B("Category list")} .echips, ${B("Category list")} input:not([type=hidden]) >> xpath=..`, n: 2, pos: "r" }]).catch(async () => { await highlight(p, [{ text: "Global", n: 1, pos: "r" }]); });
+await shot(p, "settings/cat-01-box", around([await rect(p, B("Category list"))], pad));
+await clear(p);
+const inp = p.locator(`${B("Category list")} input`).last();
+await inp.click(); await p.keyboard.type("Sales"); await p.keyboard.press("Enter"); await p.waitForTimeout(300);
+await highlight(p, [{ text: "Sales", n: 2, pos: "r" }, { sel: "button:has-text('Save categories')", n: 3, pos: "r" }]);
+await shot(p, "settings/cat-02-add", around([await rect(p, B("Category list"))], pad));
+await clear(p);
+await p.click("button:has-text('Save categories')"); await p.waitForTimeout(500);
+// ---- Featured
+await go(s, "/console/settings/featured", 1200);
+await highlight(p, [{ sel: `${B("Featured apps")} .optpick, ${B("Featured apps")} .as-select, ${B("Featured apps")} input >> nth=0`, n: 1, pos: "r" }, { sel: ".feat >> nth=0", n: 2, pos: "tl" }, { sel: ".featx >> nth=1", n: 3, pos: "r" }]);
+await shot(p, "settings/feat-01-box", around([await rect(p, B("Featured apps"))], pad));
+await clear(p);
+await p.click(".feat >> nth=0"); await p.waitForTimeout(300);
+await p.fill(".feat-edit input", "บันทึกค่าใช้จ่ายของทีม แนบใบเสร็จได้ในที่เดียว");
+await p.click(".swatch >> nth=2"); await p.waitForTimeout(200);
+await toTop(p, ".feat-manage", 80);
+await highlight(p, [{ sel: ".feat-edit input", n: 1, pos: "r" }, { sel: ".swatches", n: 2, pos: "r" }, { sel: ".feat-edit button:has-text('Save')", n: 3, pos: "r" }]);
+await shot(p, "settings/feat-02-edit", around([await rect(p, ".feat-manage"), await rect(p, ".feat-edit")], pad));
+await clear(p);
+await p.click(".feat-edit button:has-text('Save')"); await p.waitForTimeout(600);
+// ---- Builder Kit Rules
+await go(s, "/console/settings/builderrules", 1200); await hideChips(p);
+const rb = B("Rules · 3/50").replace(":text-is('Rules · 3/50')", ":has-text('Rules')");
+await highlight(p, [{ sel: "button:has-text('Add rule')", n: 1, pos: "r" }, { sel: ".rcard >> nth=0 >> button:has-text('Edit')", n: 2, pos: "l" }, { sel: ".rcard >> nth=0 >> button:has-text('Remove')", n: 3, pos: "r" }]);
+await shot(p, "settings/rules-01-list", around([await rect(p, ".ph"), await rect(p, rb)], pad));
+await clear(p);
+await p.click("button:has-text('Add rule')"); await p.waitForSelector(".modal textarea");
+await p.fill(".modal textarea", "ทุก app ต้องมีปุ่ม \"ติดต่อผู้ดูแล app\" ที่มุมขวาบน ส่ง email ถึงเจ้าของ app");
+await highlight(p, [{ sel: ".modal textarea", n: 1, pos: "l" }, { sel: ".modal button:has-text('Save')", n: 2, pos: "r" }]);
+await shot(p, "settings/rules-02-add", around([await rect(p, ".modal")], { l: 40, t: 20, r: 40, b: 20 }));
+await clear(p);
+await p.click(".modal button:has-text('Cancel')"); await p.waitForTimeout(300);
+await p.click(".rcard >> nth=0 >> button:has-text('Remove')"); await p.waitForSelector(".modal");
+await shot(p, "settings/rules-03-remove", around([await rect(p, ".modal")], { l: 40, t: 20, r: 40, b: 20 }));
+await p.click(".modal button:has-text('Cancel')"); await p.waitForTimeout(300);
+// ---- Scan Prompts (hide the local-only "no code scanner" line)
+await go(s, "/console/settings/scanprompts", 1200); await hideChips(p);
+await p.evaluate(() => document.querySelectorAll("p.hint").forEach((e) => { if (/No code scanner is set up/.test(e.textContent)) e.remove(); }));
+await p.fill("textarea", "แจ้งเตือนทุก code ที่ส่งข้อมูลพนักงาน (ชื่อ เลขบัตรประชาชน เงินเดือน) ออกไปยัง website ภายนอก\nแจ้งเตือน code ที่เก็บ password หรือ API key ไว้ในหน้าเว็บ");
+await highlight(p, [{ sel: "button.sw[aria-label='AI code review']", n: 1, pos: "l" }, { sel: "textarea", n: 2, pos: "r" }, { sel: ".box button:has-text('Save')", n: 3, pos: "r" }]);
+await shot(p, "settings/scan-01", around([await rect(p, ".ph"), await rect(p, ".box >> nth=1")], pad));
+await clear(p);
+await p.click(".box button:has-text('Save')"); await p.waitForTimeout(500);
+await s.close();

@@ -1,0 +1,285 @@
+<article class="page" data-page="app-page" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>สร้าง App</span></nav><h1 tabindex="-1">App page</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="app-page-overview">หน้าของ app</h2>
+<div class="tags"><span class="path">Console <i>›</i> My Apps <i>›</i> กดชื่อ app</span><span class="role b">builder</span></div>
+<p class="lede">ทุก app มีหน้าของตัวเองใน Console เปิดได้เฉพาะ builder ของ app และ admin ที่นี่คุณดูสถานะ ขอ go-live เลือกคนที่เห็น app แก้หน้าตาใน Store เพิ่ม builder ดูการใช้งาน และจัดการ service ที่ app ขอใช้</p>
+<p>ภาพในบทนี้ถ่ายด้วยบัญชี builder ที่ไม่ใช่ admin (admin จะเห็นปุ่ม <span class="ui">App Settings →</span> เพิ่มที่มุมขวาบน ดูบท <a href="#admin-apps">Admin: Apps</a>)</p>
+<figure class="shot"><img src="img/app-page/tour.webp" width="1280" height="1077" alt="หน้า Asset Log กรอบ 1 ล้อม header กรอบ 2 ล้อมกล่อง Waiting for a decision กรอบ 3 ล้อมแถว tab กรอบ 4 ล้อมแถบขั้นตอน publish กรอบ 5 ล้อมกล่อง Who can see it" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>Header</b> ลิงก์ <span class="ui">← My Apps</span> ชื่อ app, short name (ส่วนท้ายของที่อยู่ app), ประเภท <span class="ui">Frontend app</span> หรือ <span class="ui">Data app</span> (หลังส่ง version แรก), <span class="ui">Teams:</span> และป้าย status มุมขวาบน</li>
+  <li><span class="n">2</span> <b>กล่องเตือน</b> เรื่องที่ต้องดู แต่ละบรรทัดมีลิงก์ไป tab ที่เกี่ยวข้อง (ดู<a href="#app-page.app-page-banners">กล่องเตือน</a>)</li>
+  <li><span class="n">3</span> <b>แถว tab</b> tab ที่ไม่พอในแถวอยู่ในเมนู <span class="ui">More</span></li>
+  <li><span class="n">4</span> <b>แถบขั้นตอน publish</b> app อยู่ขั้นไหน พร้อมปุ่มของขั้นนั้น</li>
+  <li><span class="n">5</span> <b><span class="ui">Who can see it</span></b> ใครเปิด app ได้ และ app อยู่ใน Store หรือไม่</li>
+</ol>
+
+<h3 id="app-page-header">Header และป้าย status</h3>
+<ul>
+  <li>บรรทัด <span class="ui">Go-live approved by …</span> หรือ <span class="ui">Go-live declined by …</span> บอกว่า admin คนไหนตัดสินครั้งล่าสุด และเมื่อไร</li>
+  <li>ป้าย status เช่น <span class="st ok">Live</span> <span class="st warn">Update on staging</span> <span class="st warn">Go-live pending</span> <span class="st bad">Rejected</span> <span class="st info">Draft</span> (ความหมายทั้งหมดดูบท <a href="#build-start">เริ่มสร้าง app</a>) app ที่มีป้าย <span class="ui">Public</span> ข้างชื่อ เปิดได้โดยไม่ต้อง sign in (ดู<a href="#app-page.app-page-visitors">Visitors</a>)</li>
+  <li>ปุ่ม <span class="ui">Delete</span> แสดงเฉพาะ app ที่ยังไม่เคย live (ดู<a href="#app-page.app-page-delete">ลบ app</a>)</li>
+</ul>
+
+<h3 id="app-page-tabs">Tab ของหน้า app</h3>
+<p>แต่ละ tab แสดงเมื่อ app มีเรื่องนั้น จุดสีส้ม <span class="ui">!</span> บน tab แปลว่ามีสิ่งที่ต้องดู ตัวเลขบน tab คือจำนวนคำขอที่รอคุณ</p>
+<ol class="steps">
+  <li><b>กด <span class="ui">More</span></b> เพื่อดู tab ที่เหลือ เลือก tab ใดแล้ว tab นั้นย้ายขึ้นมาในแถว
+    <figure class="shot"><img src="img/app-page/tabs-more.webp" width="948" height="256" alt="แถว tab ของ Asset Log กรอบ 1 ล้อมปุ่ม More กรอบ 2 ล้อมเมนูที่มี Microsoft 365, Version history, Insights, Documentation" loading="lazy"><figcaption><span class="n">1</span> ปุ่ม More <span class="n">2</span> tab ที่เหลือ</figcaption></figure></li>
+</ol>
+<div class="tw"><table>
+<thead><tr><th>Tab</th><th>แสดงเมื่อ</th><th>ใช้ทำอะไร</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Overview</span></td><td>เสมอ</td><td>แถบขั้นตอน publish, ผลตรวจ code, คนที่เห็น app, Storefront, Builders</td></tr>
+<tr><td><span class="ui">Get started</span> / <span class="ui">Build &amp; update</span></td><td>เสมอ (ชื่อเปลี่ยนหลังส่ง version แรก)</td><td>ดาวน์โหลด kit หรือ working copy</td></tr>
+<tr><td><span class="ui">Testing</span></td><td>มี version บน Staging</td><td>เปิด Staging, ขอ go-live, ลองงานตามรอบ, tester</td></tr>
+<tr><td><span class="ui">Data sharing</span></td><td>มีคำขออ่านข้อมูลข้าม app</td><td>อนุมัติหรือถอนคำขอ</td></tr>
+<tr><td><span class="ui">Server code</span></td><td>version ที่ส่งมี server code</td><td>ขอใช้ server code, secret, งานตามรอบ, webhook (ดูบท <a href="#advanced">Advanced capabilities</a>)</td></tr>
+<tr><td><span class="ui">Connections</span></td><td>app ใช้หรือถูกใช้โดย app, arsenal หรือ extension อื่น</td><td>ภาพความเชื่อมโยง</td></tr>
+<tr><td><span class="ui">Usage &amp; quota</span></td><td>เสมอ</td><td>พื้นที่ file, database, AI, email, OCR, ถอดเสียง, server code</td></tr>
+<tr><td><span class="ui">Personal data</span></td><td>ส่ง version แล้ว</td><td>ข้อมูลส่วนบุคคลที่ app ประกาศ</td></tr>
+<tr><td><span class="ui">Visitors</span></td><td>app เปิดให้คนนอกไม่ต้อง sign in</td><td>สิ่งที่ผู้เยี่ยมชมทำได้ และ link</td></tr>
+<tr><td><span class="ui">Assistant actions</span></td><td>version ที่ส่งประกาศ action</td><td>เปิด/ปิด action ให้ AI assistant</td></tr>
+<tr><td><span class="ui">API</span></td><td>version ที่ส่งประกาศ endpoint</td><td>สร้าง key ให้ระบบภายนอก</td></tr>
+<tr><td><span class="ui">Google</span></td><td>store เปิด Google Workspace</td><td>Sheet, file, folder, calendar ที่ app ใช้ได้ (ดู <a href="#advanced">Advanced capabilities</a>)</td></tr>
+<tr><td><span class="ui">Microsoft 365</span></td><td>store เปิด Microsoft 365</td><td>ขอ connection และผูก file SharePoint/OneDrive</td></tr>
+<tr><td><span class="ui">Arsenals</span></td><td>app ได้รับหรือขอ arsenal</td><td>arsenal ที่ app ใช้ได้</td></tr>
+<tr><td><span class="ui">Version history</span></td><td>มีอย่างน้อยหนึ่ง version</td><td>ทุก version และสรุปการเปลี่ยนแปลง</td></tr>
+<tr><td><span class="ui">Scan History</span></td><td>store เชื่อมการตรวจ code</td><td>ผลตรวจ code ทุกครั้งที่ส่ง</td></tr>
+<tr><td><span class="ui">Analytics</span></td><td>app live</td><td>จำนวนคนและการเปิด</td></tr>
+<tr><td><span class="ui">Insights</span></td><td>app live</td><td>ตัวเลขเดียวกับที่ admin เห็น</td></tr>
+<tr><td><span class="ui">Documentation</span></td><td>app live</td><td>เอกสารอธิบาย app ที่ระบบเขียนให้</td></tr>
+</tbody></table></div>
+
+<h3 id="app-page-banners">กล่องเตือนเหนือ tab</h3>
+<figure class="shot"><img src="img/app-page/banner-failing.webp" width="940" height="127" alt="กล่อง Something is failing ของ OKR Board บอกว่า webhook route หนึ่งหยุดและงานตามรอบหนึ่งหยุด พร้อมลิงก์ Webhooks และ Scheduled jobs" loading="lazy"></figure>
+<p>หัวกล่องบอกระดับ: <span class="ui">Something is failing</span> (สีแดง มีบางอย่างไม่ทำงานแล้ว), <span class="ui">Approaching a limit</span> (ใกล้เต็ม quota), <span class="ui">Waiting for a decision</span> (รอ builder ของ app นี้ตัดสิน เช่นคำขออ่านข้อมูล), <span class="ui">Waiting on a decision</span> (รอ admin) และ <span class="ui">Needs a look</span> (มีหลายเรื่องปนกัน) กดลิงก์ท้ายบรรทัดเพื่อไป tab นั้น ถ้าเป็นเรื่อง quota ให้ดู tab <span class="ui">Usage &amp; quota</span> และขอ admin เพิ่มถ้าไม่พอ</p>
+<p>กล่องเตือนอื่นที่อาจเห็นด้านบนสุด:</p>
+<ul>
+  <li><span class="ui">Update needed</span> (สีส้ม) app มีปัญหาความปลอดภัย ต้องส่ง version ใหม่ภายในวันที่ระบุ ไม่อย่างนั้น store จะนำ app ออกเอง</li>
+  <li><span class="ui">Unpublished for a security issue.</span> (สีแดง) app ถูกนำออกเพราะปัญหาความปลอดภัย แก้แล้วส่ง version ใหม่ จากนั้นขอ admin เผยแพร่อีกครั้ง</li>
+  <li><span class="ui">Unsubmitted — will be auto-deleted</span> app ที่ยังไม่เคยส่ง ดู<a href="#app-page.app-page-delete">ลบ app</a></li>
+</ul>
+
+<h2 id="app-page-publish">Tab Overview: แถบขั้นตอน publish</h2>
+<div class="tags"><span class="path">App page <i>›</i> Overview</span><span class="role b">builder</span></div>
+<p>แถบสี่ขั้น <span class="ui">Submitted</span> → <span class="ui">On staging</span> (หรือ <span class="ui">Update on staging</span>) → <span class="ui">Go-live requested</span> → <span class="ui">Live</span> แสดงหลังส่ง version แรก ใต้แถบมีประโยคบอกสถานะและปุ่มของขั้นนั้น: <span class="ui">Preview staging ↗</span> เปิด version บน Staging, <span class="ui">Open app ↗</span> เปิด version ที่ live</p>
+<figure class="shot"><img src="img/app-page/stepper-live.webp" width="940" height="210" alt="แถบขั้นตอนของ OKR Board ทั้งสี่ขั้นติ๊กถูก ข้อความ Live in the Store และปุ่ม Open app" loading="lazy"></figure>
+
+<h3 id="app-page-golive">ขอ go-live</h3>
+<p>เมื่อ version ใหม่อยู่บน Staging และคุณลองแล้ว ให้ส่งให้ admin อนุมัติ เฉพาะ builder ของ app ขอได้ ขอจาก tab <span class="ui">Testing</span> ก็ได้ (ปุ่ม <span class="ui">Go Live →</span> หรือ <span class="ui">Publish this update →</span>)</p>
+<ol class="steps">
+  <li><b>กด <span class="ui">Request go-live →</span></b> (app ที่ live แล้วปุ่มเป็น <span class="ui">Request go-live for this update →</span>)
+    <figure class="shot"><img src="img/app-page/golive-01-button.webp" width="940" height="210" alt="แถบขั้นตอนของ Asset Log อยู่ขั้น Update on staging กรอบ 1 ล้อมปุ่ม Request go-live for this update" loading="lazy"></figure></li>
+  <li><b>ตรวจ <span class="ui">Who can see it once it’s live</span> แล้วกด <span class="ui">Request go-live</span></b> app ที่ live แล้วเลือกไว้ตามคนที่เห็นตอนนี้ ถ้าเปลี่ยน การเปลี่ยนจะมีผลเมื่อ admin อนุมัติ app ที่ขอครั้งแรกต้องเลือก <span class="ui">Everyone</span> หรือ <span class="ui">Handpicked</span> ก่อน (วิธีเลือกคนดู<a href="#app-page.app-page-access">Who can see it</a>)
+    <figure class="shot"><img src="img/app-page/golive-02-dialog.webp" width="760" height="437" alt="หน้าต่าง Request go-live for Asset Log กรอบ 1 ล้อมตัวเลือก Everyone และ Handpicked กรอบ 2 ล้อมปุ่ม Request go-live" loading="lazy"><figcaption><span class="n">1</span> คนที่เห็น app <span class="n">2</span> ส่งคำขอ</figcaption></figure></li>
+  <li><b>ดูผล</b> แถบไปที่ <span class="ui">Go-live requested</span> ระหว่างนี้ version ที่ live เดิมทำงานตามปกติ ระบบส่ง email แจ้งเมื่อ admin ตัดสิน
+    <figure class="shot"><img src="img/app-page/golive-03-requested.webp" width="940" height="210" alt="แถบขั้นตอนอยู่ขั้น Go-live requested พร้อมข้อความรอ admin อนุมัติ กรอบ 1 ล้อมปุ่ม Cancel request" loading="lazy"></figure></li>
+</ol>
+<p>ถ้าปุ่มขอ go-live ไม่แสดง และมีข้อความ <span class="ui">Can't go live yet.</span> แปลว่า app อ่านข้อมูลจาก app อื่นที่ยังไม่ live ขอ go-live ได้เมื่อ builder ของ app นั้นเผยแพร่แล้ว</p>
+
+<h3 id="app-page-cancel">ถอนคำขอ go-live</h3>
+<ol class="steps">
+  <li><b>กด <span class="ui">Cancel request</span></b> ใต้แถบขั้นตอน (ภาพบน)</li>
+  <li><b>กด <span class="ui">Cancel request</span> ในหน้าต่างยืนยัน</b> คำขอออกจากคิวของ admin app กลับไปอยู่บน Staging ขอใหม่ได้ทุกเมื่อ version ที่ live อยู่ไม่ได้รับผล
+    <figure class="shot"><img src="img/app-page/golive-04-cancel.webp" width="480" height="250" alt="หน้าต่าง Cancel the go-live request for Asset Log กรอบ 1 ล้อมปุ่ม Cancel request" loading="lazy"></figure></li>
+</ol>
+<div class="note tip"><b>ส่ง version ใหม่ระหว่างรออนุมัติ</b> การส่งใหม่แทนที่ version บน Staging และคำขอเดิมไม่ใช้กับ version ใหม่ ลองบน Staging แล้วขอ go-live อีกครั้ง</div>
+
+<h3 id="app-page-changes">เมื่อ admin ขอให้แก้ (Changes requested)</h3>
+<p>admin ส่ง app กลับพร้อมเหตุผล ป้าย status เป็น <span class="ui">Rejected</span> และกล่อง <span class="ui">Changes requested</span> แสดงข้อความของ admin บน tab <span class="ui">Overview</span> และ <span class="ui">Testing</span> ให้ agent แก้ตามนั้น ส่ง version ใหม่ แล้วขอ go-live อีกครั้ง</p>
+<figure class="shot"><img src="img/app-page/state-changes-requested.webp" width="954" height="417" alt="หน้า Time Tracker กรอบ 1 ล้อมกล่อง Changes requested ที่มีเหตุผลของ admin กรอบ 2 ล้อมปุ่ม Delete ข้างป้าย Rejected" loading="lazy"></figure>
+
+<h3 id="app-page-scan">ผลตรวจ code ของ version ที่ส่ง</h3>
+<p>ทุกครั้งที่ส่ง store ตรวจ code ก่อนขึ้น Staging ระหว่างตรวจ กล่อง <span class="ui">🔍 Security scan running</span> นับเวลาให้ หน้าอัปเดตเองเมื่อเสร็จ ถ้าส่งหลายครั้งในหนึ่งชั่วโมง กล่องเป็น <span class="ui">⏸ Security scan queued · starts …</span> ไม่ต้องทำอะไร และไม่ต้องส่งซ้ำ (การส่งซ้ำทำให้ต้องรอใหม่)</p>
+<figure class="shot"><img src="img/app-page/state-scan-failed.webp" width="940" height="239" alt="กล่อง Security scan failed ของ WFH Planner แสดงรายการที่ต้องแก้ error หนึ่งข้อและ warn หนึ่งข้อ" loading="lazy"></figure>
+<ul>
+  <li><span class="ui">Security scan failed</span>: version นี้ไม่ขึ้น Staging ส่งรายการให้ agent แก้แล้วส่งใหม่ <span class="ui">error</span> ต้องแก้ <span class="ui">warn</span> ควรแก้ version ที่ live อยู่ทำงานต่อตามปกติ</li>
+  <li><span class="ui">Last scan passed</span> ผ่าน แต่มีหมายเหตุ อ่านแล้วตัดสินใจว่าจะแก้หรือไม่</li>
+  <li>ประวัติการตรวจทุกครั้งอยู่ใน tab <span class="ui">Scan History</span> (แสดงเมื่อ store เชื่อมการตรวจ code) เก็บตามจำนวนวันที่ระบุใน tab</li>
+</ul>
+
+<h2 id="app-page-access">Who can see it</h2>
+<div class="tags"><span class="path">App page <i>›</i> Overview <i>›</i> Who can see it</span><span class="role b">builder</span></div>
+<p>กำหนดว่าใครเปิด app ได้ <span class="ui">Everyone</span> คือทุกคนใน team ของ app รวม team ที่อยู่เหนือและใต้ (ไม่ใช่ทั้ง store ถ้า app อยู่ใน team เฉพาะ) <span class="ui">Handpicked</span> คือเฉพาะคนหรือ group ที่เลือก ซึ่งต้องอยู่ใน team ของ app ด้วย</p>
+<ul>
+  <li>app ที่ยังไม่ live: บันทึกแล้วมีผลภายในประมาณหนึ่งนาที</li>
+  <li>app ที่ live แล้ว: การเปลี่ยนส่งให้ admin อนุมัติ ไม่มีใครได้หรือเสียสิทธิ์จนกว่า admin อนุมัติ</li>
+  <li>ระหว่างรอ go-live: เปลี่ยนไม่ได้ ถอนคำขอแล้วส่งใหม่ หรือขอ admin
+    <figure class="shot"><img src="img/app-page/access-locked.webp" width="940" height="300" alt="กล่อง Who can see it ของ Payroll Peek ขณะรอ go-live มีข้อความว่าเปลี่ยนไม่ได้ระหว่างรอ และรายการ Finance team กับ HR Team" loading="lazy"></figure></li>
+</ul>
+<ol class="steps">
+  <li><b>กด <span class="ui">Handpicked</span></b>
+    <figure class="shot"><img src="img/app-page/access-01-handpicked.webp" width="940" height="260" alt="กล่อง Who can see it ของ OKR Board กรอบ 1 ล้อมปุ่ม Handpicked" loading="lazy"></figure></li>
+  <li><b>พิมพ์ชื่อ email หรือชื่อ group แล้วกดเลือกจากรายการ</b> group แสดงจำนวนสมาชิก สมาชิกของ group เปลี่ยนตามที่ admin ดูแลใน Members
+    <figure class="shot"><img src="img/app-page/access-02-search.webp" width="940" height="330" alt="ช่องค้นหาคนพิมพ์ an และรายการ Finance team, Kamon Rattanaporn, Niran Petchara, Anong T. กรอบ 1 ล้อมช่องค้นหา" loading="lazy"></figure></li>
+  <li><b>ตรวจจำนวนคนแล้วกด <span class="ui">Save changes</span></b> (app ที่ live ปุ่มเป็น <span class="ui">Send for approval</span>) ใต้ช่องบอกจำนวนคนที่เลือกตรง ๆ และจำนวนที่ได้ผ่าน group ถ้าเลือกคนที่อยู่นอก team ของ app ข้อความเตือนว่าคนนั้นจะเปิดไม่ได้
+    <figure class="shot"><img src="img/app-page/access-03-save.webp" width="940" height="568" alt="เลือก Anong T. แล้ว ข้อความ 1 person picked directly และกรอบ 1 ล้อมปุ่ม Send for approval" loading="lazy"></figure></li>
+  <li><b>ดูผล</b> app ที่ยังไม่ live: ข้อความ <span class="ui">Saved</span> app ที่ live: กล่อง <span class="ui">Waiting for a store admin</span> บอกสิ่งที่ขอเทียบกับตอนนี้ กด <span class="ui">Withdraw request</span> เพื่อถอน หรือแก้แล้วส่งใหม่เพื่อแทนคำขอเดิม
+    <figure class="shot"><img src="img/app-page/access-04-waiting.webp" width="940" height="300" alt="กล่อง Waiting for a store admin บอกว่าขอ 1 person ตอนนี้ Everyone in the store กรอบ 1 ล้อมปุ่ม Withdraw request" loading="lazy"></figure></li>
+</ol>
+<div class="note"><b>คนนอกบริษัท</b> ถ้า store เปิดผู้ใช้ภายนอก ใต้กล่องจะมีข้อความว่าให้ขอ admin เปิด external access ให้ app นี้ก่อน จากนั้นจึงเลือกคนภายนอกได้</div>
+
+<h3 id="app-page-publishflag">Published in store และ Unlisted</h3>
+<ul>
+  <li><span class="ui">Published in store</span> เปิด = เห็นและเปิดได้ใน Store ปิด = นำ app ออก (unpublish) โดยไม่ลบอะไร app ที่ยังไม่ live สวิตช์นี้ไม่มี เพราะ app ขึ้น Store เมื่อ admin อนุมัติ go-live</li>
+  <li><span class="ui">Unlisted</span> ซ่อนจากหน้า Store แต่ยังเปิดได้ด้วย link (สิทธิ์ยังมีผล) ตั้งไว้ก่อน go-live ได้ app จะ live แบบซ่อน</li>
+  <li>ถ้า store นำ app ออกเพราะปัญหาความปลอดภัย สวิตช์ถูกล็อก ต้องให้ admin เผยแพร่ หรือส่ง version ใหม่ให้ผ่าน go-live</li>
+</ul>
+<ol class="steps">
+  <li><b>ปิด <span class="ui">Published in store</span> แล้วกด <span class="ui">Save changes</span></b></li>
+  <li><b>กด <span class="ui">Unpublish</span> ในหน้าต่างยืนยัน</b> ไม่มีใครเปิด app ได้แม้มี link จนกว่าจะเปิดสวิตช์อีกครั้ง version ข้อมูล และการตั้งค่ายังอยู่ครบ
+    <figure class="shot"><img src="img/app-page/access-05-unpublish.webp" width="480" height="250" alt="หน้าต่าง Unpublish OKR Board พร้อมปุ่ม Cancel และ Unpublish" loading="lazy"></figure></li>
+</ol>
+
+<h2 id="app-page-storefront">Storefront</h2>
+<div class="tags"><span class="path">App page <i>›</i> Overview <i>›</i> Storefront</span><span class="role b">builder</span></div>
+<p>หน้าตาของ app ใน Store แก้ได้ทุกเมื่อโดยไม่ต้องส่ง version ใหม่</p>
+<ol class="steps">
+  <li><b>แก้ค่าแล้วกด <span class="ui">Save storefront</span></b> ระบบแสดง <span class="ui">Storefront saved</span>
+    <figure class="shot"><img src="img/app-page/storefront-edit.webp" width="949" height="549" alt="กล่อง Storefront ของ OKR Board กรอบ 1 Store name กรอบ 2 Description กรอบ 3 category Payroll ที่เลือก กรอบ 4 ปุ่ม Save storefront" loading="lazy"><figcaption><span class="n">1</span> ชื่อใน Store <span class="n">2</span> คำอธิบาย <span class="n">3</span> หมวด <span class="n">4</span> บันทึก</figcaption></figure></li>
+</ol>
+<ul>
+  <li><span class="ui">Store name</span> ชื่อที่แสดงใน Store ปล่อยว่างเพื่อใช้ชื่อเดิม ที่อยู่ app ไม่เปลี่ยน</li>
+  <li><span class="ui">Description</span> หนึ่งถึงสองบรรทัดบนการ์ดของ app</li>
+  <li><span class="ui">Categories</span> กดเลือกได้หลายหมวด app แสดงในทุกหมวดที่เลือก หมวดที่เลือกได้มาจาก team ของ app ถ้าไม่มีหมวดเลย ให้ขอ admin เพิ่มใน Store Settings</li>
+</ul>
+
+<h2 id="app-page-builders">Builders</h2>
+<div class="tags"><span class="path">App page <i>›</i> Overview <i>›</i> Builders</span><span class="role b">builder</span></div>
+<p>คนที่สร้างและส่ง version ของ app นี้ได้ ทุก builder ทำได้เท่ากันในหน้านี้ และได้ email เรื่อง app เดียวกัน คนที่เพิ่มต้องอยู่ใน team ของ app ต้องเหลืออย่างน้อยหนึ่งคน</p>
+<ol class="steps">
+  <li><b>พิมพ์ชื่อหรือ email ในช่อง เลือกคน แล้วกด <span class="ui">Save builders</span></b> ลบคนด้วยปุ่ม × บนชื่อ ระบบแสดง <span class="ui">Builders saved</span>
+    <figure class="shot"><img src="img/app-page/builders-add.webp" width="940" height="248" alt="กล่อง Builders มี Picha M., Somchai Jaidee และ Kamon Rattanaporn ที่เพิ่งเพิ่ม กรอบ 1 ล้อมช่องค้นหา กรอบ 2 ล้อมปุ่ม Save builders" loading="lazy"></figure></li>
+</ol>
+
+<h2 id="app-page-delete">ลบ app</h2>
+<div class="tags"><span class="path">App page <i>›</i> Delete</span><span class="role b">builder</span></div>
+<p>builder ลบได้เฉพาะ app ที่ยังไม่เคย live app ที่เคย live แล้ว ให้ปิด <span class="ui">Published in store</span> แทน หรือขอ admin ลบ (ดูบท <a href="#admin-apps">Admin: Apps</a>)</p>
+<p>app ที่สร้างแล้วไม่เคยส่งเลย มีกล่อง <span class="ui">Unsubmitted — will be auto-deleted</span> บอกจำนวนวันก่อนระบบลบเอง ส่ง version แรกเพื่อหยุดการนับ</p>
+<ol class="steps">
+  <li><b>กด <span class="ui">Delete</span></b> มุมขวาบน
+    <figure class="shot"><img src="img/app-page/state-draft.webp" width="954" height="339" alt="หน้า Receipt Scanner สถานะ Draft กรอบ 1 ล้อมกล่อง Unsubmitted will be auto-deleted in 5 days กรอบ 2 ล้อมปุ่ม Delete" loading="lazy"></figure></li>
+  <li><b>พิมพ์ short name ของ app แล้วกด <span class="ui">Delete</span></b> app ถูกปิดและเก็บไว้ 7 วัน admin กู้คืนได้ภายในนั้น หลังจากนั้นลบถาวร และ working copy ที่ค้างบนเครื่อง builder ส่งขึ้นไม่ได้อีก
+    <figure class="shot"><img src="img/app-page/delete-dialog.webp" width="480" height="498" alt="หน้าต่าง Delete Receipt Scanner กรอบ 1 ล้อมช่องพิมพ์ receipt-scanner กรอบ 2 ล้อมปุ่ม Delete" loading="lazy"></figure></li>
+</ol>
+
+<h2 id="app-page-build">Get started / Build &amp; update</h2>
+<div class="tags"><span class="path">App page <i>›</i> Build &amp; update</span><span class="role b">builder</span></div>
+<p>ปุ่ม <span class="ui">ไทย</span> | <span class="ui">EN</span> มุมขวาของกล่องเปลี่ยนภาษาของคำแนะนำ (จำไว้ครั้งต่อไป) ขั้นตอนทำงานกับ agent ดูบท <a href="#kit-start">เริ่มใช้ Builder Kit</a></p>
+<p><b>app ที่ยังไม่เคยส่ง</b> tab ชื่อ <span class="ui">Get started</span>: กด <span class="ui">Download the kit</span> แตก zip เปิด folder ใน Claude Code หรือ Google Antigravity แล้วคุยกับ agent กล่อง <span class="ui">Already built an app?</span> บอกวิธีให้ agent ย้าย app เว็บที่มีอยู่แล้วเข้ามา</p>
+<figure class="shot"><img src="img/app-page/tab-build-getstarted.webp" width="940" height="640" alt="กล่อง Get started ของ Receipt Scanner กรอบ 1 ล้อมปุ่ม Download the kit ตามด้วยขั้นตอนแตก zip และตัวอย่างการคุยกับ Claude" loading="lazy"></figure>
+<p><b>app ที่ส่งแล้ว</b> tab ชื่อ <span class="ui">Build &amp; update</span>:</p>
+<figure class="shot"><img src="img/app-page/tab-build-continue.webp" width="940" height="640" alt="กล่อง Continue building this app กรอบ 1 ล้อมปุ่ม Download working copy กรอบ 2 ล้อมปุ่มภาษา ไทย EN กรอบ 3 ล้อมปุ่ม Download blank kit" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <span class="ui">Download working copy</span> code ล่าสุดที่ส่ง พร้อม kit ล่าสุด ใช้เมื่อย้ายเครื่องหรือ folder บนเครื่องหาย ถ้ายังมี folder อยู่ ทำงานใน folder เดิมต่อได้เลย</li>
+  <li><span class="n">2</span> เปลี่ยนภาษาคำแนะนำ</li>
+  <li><span class="n">3</span> <span class="ui">Download blank kit</span> kit เปล่า ไม่มี code เดิม ใช้เมื่อตั้งใจสร้างใหม่ทั้งหมด เมื่อส่ง code ใหม่จะแทนที่ของเดิมทั้งหมด</li>
+</ol>
+
+<h2 id="app-page-testing">Testing</h2>
+<div class="tags"><span class="path">App page <i>›</i> Testing</span><span class="role b">builder</span></div>
+<figure class="shot"><img src="img/app-page/tab-testing.webp" width="940" height="514" alt="tab Testing ของ Asset Log กรอบ 1 ล้อมปุ่ม Open staging กรอบ 2 ล้อมปุ่ม Publish this update กรอบ 3 ล้อมช่องเพิ่ม tester" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <span class="ui">Open staging ↗</span> เปิด version ล่าสุดที่ส่ง เปิดได้เฉพาะ builder, tester และ admin ข้อมูลบน Staging แยกจาก Live</li>
+  <li><span class="n">2</span> <span class="ui">Go Live →</span> หรือ <span class="ui">Publish this update →</span> ขอ go-live (ขั้นตอนเดียวกับ<a href="#app-page.app-page-golive">ขอ go-live</a>) ระหว่างรอ ป้ายเป็น <span class="ui">Go-live requested — awaiting admin</span></li>
+  <li><span class="n">3</span> <span class="ui">Testers</span> คนหรือ group ที่เปิด Staging ได้ tester ส่งหรือแก้ app ไม่ได้ และไม่ได้สิทธิ์เปิด version ที่ live พิมพ์ชื่อ เลือก แล้วกด <span class="ui">Save testers</span></li>
+</ol>
+<p>app ที่มีงานตามรอบมีกล่อง <span class="ui">Scheduled jobs</span> สำหรับลองงานบน Staging ดู <a href="#advanced">Advanced capabilities</a></p>
+
+<h2 id="app-page-usage">Usage &amp; quota</h2>
+<div class="tags"><span class="path">App page <i>›</i> Usage &amp; quota</span><span class="role b">builder</span></div>
+<p>การใช้งานเทียบกับ quota ของ app แต่ละกล่องมีแถบและตัวเลข <span class="ui">used / quota · %</span> quota รายเดือนเริ่มใหม่วันที่ 1 ถ้าไม่พอให้ขอ admin เพิ่ม</p>
+<div class="shots2">
+<figure class="shot"><img src="img/app-page/tab-usage-storage.webp" width="940" height="493" alt="กล่อง File storage แยก Production และ Staging และกล่อง Database ของ Expense Tracker" loading="lazy"></figure>
+<figure class="shot"><img src="img/app-page/tab-usage-meters.webp" width="954" height="797" alt="กล่อง AI แสดง 210.00 / 500.00 credits กล่อง Email, OCR และ Audio transcription" loading="lazy"></figure>
+</div>
+<div class="tw"><table>
+<thead><tr><th>กล่อง</th><th>แสดงอะไร</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">File storage</span></td><td>พื้นที่ file ของ Production และ Staging (file ของ app เอง + file ที่ upload ตอนใช้งาน) และขนาดสูงสุดต่อ file</td></tr>
+<tr><td><span class="ui">Database</span></td><td>ขนาด database ของ Production และ Staging (เฉพาะ Data app)</td></tr>
+<tr><td><span class="ui">AI</span></td><td>ค่าใช้ AI เดือนนี้เป็น credits เทียบกับงบของ app งบเดียวใช้ร่วมกันทั้ง Production, Staging และการลองบนเครื่อง ถ้ายังไม่ได้ขอหรือรออนุมัติ กล่องบอกสถานะแทน</td></tr>
+<tr><td><span class="ui">Server code invocations</span></td><td>จำนวนครั้งที่เรียก server code เดือนนี้ (เฉพาะ app ที่มี server code)</td></tr>
+<tr><td><span class="ui">Email</span></td><td>จำนวน email ที่ส่งเดือนนี้</td></tr>
+<tr><td><span class="ui">OCR</span></td><td>จำนวนภาพที่อ่านข้อความเดือนนี้</td></tr>
+<tr><td><span class="ui">Audio transcription</span></td><td>เวลาเสียงที่ถอดเดือนนี้ (ชั่วโมง/นาที)</td></tr>
+</tbody></table></div>
+
+<h2 id="app-page-personal">Personal data</h2>
+<div class="tags"><span class="path">App page <i>›</i> Personal data</span><span class="role b">builder</span></div>
+<p>ข้อมูลส่วนบุคคลที่ app เก็บ ตามที่ builder ประกาศมากับทุก version (agent เขียนให้ตอนส่ง) แต่ละหมวดบอกข้อมูล ที่เก็บ และเหตุผล tab มีจุด <span class="ui">!</span> เมื่อยังไม่ประกาศ หรือตารางมี column ที่การประกาศไม่ครอบคลุม ให้ agent แก้แล้วส่ง version ใหม่</p>
+<figure class="shot"><img src="img/app-page/tab-personal-data.webp" width="940" height="249" alt="tab Personal data ของ Meeting Rooms หมวด Email &amp; messaging ข้อมูล booker's work email เก็บใน The app's database พร้อมเหตุผล" loading="lazy"></figure>
+
+<h2 id="app-page-visitors">Visitors</h2>
+<div class="tags"><span class="path">App page <i>›</i> Visitors</span><span class="role b">builder</span></div>
+<p>แสดงเมื่อ app เปิดให้คนที่ไม่มีบัญชีใช้ (app ที่มีป้าย <span class="ui">Public</span>) บอกหน้าและข้อมูลที่ผู้เยี่ยมชมใช้ได้ตามที่ app ประกาศ ส่วนอื่นยังต้อง sign in เพื่อนร่วมงานที่ sign in ได้ app เต็มเฉพาะ builder, admin และคนที่ถูกเลือกใน <span class="ui">Who can see it</span> คนอื่นได้เท่าผู้เยี่ยมชม กล่อง <span class="ui">Link for visitors</span> คือ link ที่ส่งให้คนนอก</p>
+<figure class="shot"><img src="img/app-page/tab-visitors.webp" width="940" height="410" alt="tab Visitors ของ Lunch Vote บอกว่าผู้เยี่ยมชมเปิดหน้า / และอ่าน/เพิ่มแถวในตาราง Votes ได้ พร้อมกล่อง Link for visitors" loading="lazy"></figure>
+
+<h2 id="app-page-data">Data sharing</h2>
+<div class="tags"><span class="path">App page <i>›</i> Data sharing</span><span class="role b">builder</span></div>
+<p>app อื่นขออ่านข้อมูลของ app คุณได้ และ app คุณขออ่านของ app อื่นได้ (agent ยื่นคำขอให้ ดู <a href="#advanced">Advanced capabilities</a>) builder ของ app เจ้าของข้อมูลเป็นผู้ตัดสิน ไม่ใช่ admin</p>
+<p><b>มีคนขอข้อมูลของคุณ</b> กล่อง <span class="ui">Requests to use this app's data</span> แต่ละคำขอบอก app ที่ขอ ผู้ขอ ตารางและสิทธิ์ที่ขอ และจุดประสงค์</p>
+<ol class="steps">
+  <li><b>อ่านคำขอแล้วกด <span class="ui">Approve</span> หรือ <span class="ui">Decline</span></b> อนุมัติแล้ว app นั้นได้เฉพาะตารางและสิทธิ์ที่ระบุ แก้โครงสร้างตารางของคุณไม่ได้ และยกเลิกได้ทุกเมื่อ (<span class="ui">Revoke</span>)
+    <figure class="shot"><img src="img/app-page/tab-data-in.webp" width="940" height="393" alt="คำขอจาก OKR Board ขออ่านตาราง Assets ของ Asset Log พร้อมจุดประสงค์ กรอบ 1 ล้อมปุ่ม Approve กรอบ 2 ล้อมปุ่ม Decline" loading="lazy"></figure></li>
+  <li><b>ถ้า Decline ใส่เหตุผลแล้วกด <span class="ui">Decline</span></b> ผู้ขอเห็นเหตุผลนี้
+    <figure class="shot"><img src="img/advanced/data-decline.webp" width="480" height="353" alt="หน้าต่าง Decline OKR Board พร้อมช่อง Reason (shown to the requester)" loading="lazy"></figure></li>
+</ol>
+<p><b>คำขอของ app คุณ</b> กล่อง <span class="ui">This app's requests for other apps' data</span> บอกสถานะแต่ละคำขอ กด <span class="ui">Withdraw</span> เพื่อถอน ก่อนอนุมัติ app ของคุณอ่านข้อมูลนั้นไม่ได้</p>
+<figure class="shot"><img src="img/app-page/tab-data-out.webp" width="940" height="520" alt="คำขอของ OKR Board ไปยัง Asset Log และ Meeting Rooms สถานะ pending กรอบ 1 ล้อมปุ่ม Withdraw" loading="lazy"></figure>
+
+<h2 id="app-page-assistant">Assistant actions</h2>
+<div class="tags"><span class="path">App page <i>›</i> Assistant actions</span><span class="role b">builder</span></div>
+<p>สิ่งที่ AI assistant ของพนักงานทำใน app แทนเขาได้ ผ่าน assistant connector ของ store (ดูบท <a href="#assistant">AI assistant</a>) assistant ทำในนามคนนั้น และ app ใช้กติกาเดียวกับหน้าจอของ app เอง ทุก action ปิดอยู่จนกว่าคุณเปิด</p>
+<figure class="shot"><img src="img/app-page/tab-assistant.webp" width="940" height="900" alt="tab Assistant actions ของ OKR Board สี่ action มีสวิตช์ทีละอัน กรอบ 1 ล้อมปุ่ม Turn all on" loading="lazy"></figure>
+<ul>
+  <li>เปิด/ปิดทีละ action ด้วยสวิตช์ หรือ <span class="ui">Turn all on</span> / <span class="ui">Turn all off</span></li>
+  <li><span class="ui">Read only</span> อ่านอย่างเดียว <span class="ui">Changes data</span> เขียนข้อมูล</li>
+  <li><span class="ui">Blocked by admin</span> admin ปิดไว้ ต้องติดต่อ admin</li>
+  <li>action ที่ version ใหม่เปลี่ยนการทำงาน ถูกปิดเอง (<span class="ui">Off: a newer version changed what this action does…</span>) ตรวจแล้วเปิดใหม่</li>
+  <li>บรรทัดท้ายบอกว่า version บน Staging จะเพิ่มหรือเปลี่ยน action ใด มีผลเมื่อ version นั้น live</li>
+</ul>
+
+<h2 id="app-page-api">API</h2>
+<div class="tags"><span class="path">App page <i>›</i> API</span><span class="role b">builder</span></div>
+<p>ให้ระบบนอก store (ERP, เครื่องมือ report, ระบบ automation) เรียก app ได้ตรง ๆ ระบบนั้นส่ง key มากับทุกครั้ง และทำได้เฉพาะ endpoint ที่ app ประกาศ ไม่มีใคร sign in ในการเรียกแบบนี้</p>
+<figure class="shot"><img src="img/app-page/tab-api.webp" width="940" height="840" alt="tab API ของ OKR Board รายการ 2 endpoints พร้อมที่อยู่และปุ่ม Copy ปุ่ม Live/Testing และ Download description กรอบ 1 ล้อมปุ่ม Create a key" loading="lazy"></figure>
+<ul>
+  <li><span class="ui">Live</span> / <span class="ui">Testing</span> ดู endpoint ของ version ที่ live หรือที่อยู่บน Staging</li>
+  <li><span class="ui">Download description</span> file อธิบาย API ส่งให้ทีมที่ดูแลระบบนั้น</li>
+  <li>ไม่มี key = ไม่มีระบบใดเรียก app ได้ หนึ่ง key ต่อหนึ่งระบบ ไม่เกิน 20 key ต่อ app แต่ละ key เรียกได้ 120 ครั้งต่อนาที</li>
+</ul>
+<ol class="steps">
+  <li><b>กด <span class="ui">Create a key</span> ตั้งชื่อเป็นชื่อระบบที่จะใช้ แล้วกด <span class="ui">Create</span></b> เลือก <span class="ui">For</span> (Live หรือ Testing), <span class="ui">Expires</span> (ไม่เกิน 2 ปี), <span class="ui">What it may call</span> (ทุก endpoint หรือบางอัน) และ <span class="ui">Only from these addresses</span> (IP ที่อนุญาต) ได้
+    <figure class="shot"><img src="img/app-page/api-01-create.webp" width="480" height="558" alt="หน้าต่าง Create a key กรอบ 1 ล้อมช่อง Which system will use it? ที่พิมพ์ Finance ERP กรอบ 2 ล้อมปุ่ม Create" loading="lazy"></figure></li>
+  <li><b>กด <span class="ui">Copy key</span> แล้วกด <span class="ui">I have saved it</span></b> key แสดงครั้งเดียว store ไม่เก็บสำเนา ส่งให้เฉพาะคนที่ดูแลระบบนั้น ห้ามใส่ในหน้าเว็บหรือ app ตัวอย่างวิธีเรียกแสดงใต้ key
+    <figure class="shot"><img src="img/app-page/api-02-copy.webp" width="760" height="458" alt="หน้าต่าง Copy the key now แสดง key และตัวอย่างคำสั่งเรียก กรอบ 1 ล้อมปุ่ม Copy key กรอบ 2 ล้อมปุ่ม I have saved it" loading="lazy"></figure></li>
+  <li><b>ดู key ในรายการ</b> แสดงสี่ตัวท้าย ผู้สร้าง วันหมดอายุ สิ่งที่เรียกได้ และการใช้ล่าสุด key หายหรือรั่ว: กด <span class="ui">Remove</span> แล้วสร้างใหม่ ระบบที่ใช้ key นั้นเรียกไม่ได้ทันที
+    <figure class="shot"><img src="img/app-page/api-03-key.webp" width="940" height="298" alt="key Finance ERP สถานะ Live Ends in ZJx8 created by Somchai Jaidee กรอบ 1 ล้อมปุ่ม Remove" loading="lazy"></figure></li>
+</ol>
+
+<h2 id="app-page-connections">Connections และ Arsenals</h2>
+<div class="tags"><span class="path">App page <i>›</i> Connections</span><span class="role b">builder</span></div>
+<p><span class="ui">Connections</span> แสดงภาพว่า app ใช้อะไร (arsenal, extension, ข้อมูลของ app อื่น) และอะไรใช้ app นี้ ลูกศรชี้จากสิ่งที่ถูกใช้ไปยังผู้ใช้ กดสิ่งใดในภาพเพื่อดูรายละเอียด <span class="ui">Direct only</span> / <span class="ui">Whole chain</span> เลือกว่าจะดูเฉพาะที่เชื่อมตรงหรือทั้งสาย <span class="ui">Full screen</span> ขยายเต็มจอ</p>
+<figure class="shot"><img src="img/app-page/tab-connections.webp" width="940" height="620" alt="tab Connections ของ Expense Tracker ภาพแสดงว่า app ใช้ arsenal LINE Notify และ extension Contoso CRM" loading="lazy"></figure>
+<p><span class="ui">Arsenals</span> รายการ arsenal (service เชื่อมระบบภายนอกที่ admin สร้าง) ที่ app ได้รับหรือรออนุมัติ admin ตัดสินว่า app ใดใช้ได้</p>
+<figure class="shot"><img src="img/app-page/tab-arsenals.webp" width="940" height="251" alt="tab Arsenals ของ Expense Tracker LINE Notify สถานะ Granted" loading="lazy"></figure>
+
+<h2 id="app-page-history">Version history</h2>
+<div class="tags"><span class="path">App page <i>›</i> Version history</span><span class="role b">builder</span></div>
+<p>ทุก version ที่ส่ง ล่าสุดอยู่บน ป้าย <span class="ui">live</span> / <span class="ui">staging</span> บอกว่า version ใดอยู่ที่ไหน แต่ละ version มีเวลา ผู้ส่ง และสรุปการเปลี่ยนแปลงที่ agent เขียนตอนส่ง version ที่ส่งก่อนมีระบบสรุปเขียนว่า <span class="ui">Submitted before change summaries were recorded.</span> ถ้า admin สลับ version ที่ live กลับไปเป็น version เก่า ป้าย live จะย้ายไปที่ version นั้น</p>
+<figure class="shot"><img src="img/app-page/tab-history.webp" width="940" height="520" alt="tab Version history ของ Asset Log version staging พร้อมสรุปการเปลี่ยนแปลงสามข้อ และ version live ที่เขียนว่า Initial version" loading="lazy"></figure>
+
+<h2 id="app-page-analytics">Analytics และ Insights</h2>
+<div class="tags"><span class="path">App page <i>›</i> Analytics / Insights</span><span class="role b">builder</span></div>
+<p><span class="ui">Analytics</span> จำนวนคนที่เคยเปิด, จำนวนครั้งที่เปิด (ทั้งหมดและ 30 วัน), คนที่ใช้ใน 30 และ 7 วัน, คนที่กลับมา (เปิด 2 วันขึ้นไปใน 30 วัน) และกราฟการเปิดรายวัน 90 วัน นับหนึ่งครั้งต่อคนต่อวัน</p>
+<figure class="shot"><img src="img/app-page/tab-analytics.webp" width="940" height="397" alt="tab Analytics ของ OKR Board ตัวเลข 7 people, 844 opens, 65 opens 30 days และกราฟ Opens per day" loading="lazy"></figure>
+<p><span class="ui">Insights</span> ตัวเลขชุดเดียวกับที่ admin เห็นของ app นี้ แก้ไขไม่ได้: reach (สัดส่วนคนที่มีสิทธิ์และใช้จริง), คนที่กลับมา, รูปแบบการใช้, เวลาและวันที่ใช้ ปุ่ม <span class="ui">Export</span> ดาวน์โหลดรายงาน ถ้าอยากเห็นว่า app ทำอะไรสำเร็จบ้าง (ไม่ใช่แค่การเปิด) ให้ agent ตั้ง usage measures รายละเอียดดูบท <a href="#insights">Insights</a></p>
+<figure class="shot"><img src="img/app-page/tab-insights.webp" width="940" height="760" alt="tab Insights ของ OKR Board ตัวเลข 44% reached, 7 people, 3 came back และกล่อง How this app is used" loading="lazy"></figure>
+
+<h2 id="app-page-docs">Documentation</h2>
+<div class="tags"><span class="path">App page <i>›</i> Documentation</span><span class="role b">builder</span></div>
+<p>เอกสารอธิบาย app ที่ระบบเขียนจาก version ที่ live สำหรับการตรวจสอบ admin เป็นผู้สั่งเขียน (<span class="ui">Generate documentation</span>) builder เปิดอ่านและกด <span class="ui">Download</span> เอกสารแต่ละฉบับบอก version ที่อธิบาย ถ้ายังไม่มีเอกสาร tab เขียนว่า <span class="ui">No documentation has been generated for this app yet.</span></p>
+<figure class="shot"><img src="img/app-page/tab-docs.webp" width="940" height="148" alt="tab Documentation กล่อง Documents ข้อความ No documentation has been generated for this app yet." loading="lazy"></figure>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#kit-workflow"><small>← ก่อนหน้า</small>ส่ง version</a><a class="nx" href="#advanced"><small>ถัดไป →</small>Advanced capabilities</a></nav></article>

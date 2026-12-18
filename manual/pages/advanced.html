@@ -1,0 +1,192 @@
+<article class="page" data-page="advanced" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>สร้าง App</span></nav><h1 tabindex="-1">Advanced capabilities</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="advanced-ask">สิ่งที่ app ต้องขอก่อนใช้</h2>
+<div class="tags"><span class="path">App page</span><span class="role b">builder</span></div>
+<p class="lede">บาง service ของ store ใช้ได้เมื่อมีคนอนุมัติให้ app นั้นแล้วเท่านั้น บทนี้บอกว่าแต่ละอย่างขออย่างไร คำขอหน้าตาเป็นอย่างไรใน Console และทำอะไรต่อหลังได้รับอนุมัติ code ทั้งหมด agent เขียนให้ คุณทำเฉพาะขั้นตอนข้างล่าง</p>
+<p>ขอได้สามทาง:</p>
+<ul>
+  <li><b>บอก agent ใน working copy</b> เช่น "ขอใช้ AI ให้ app นี้" agent ยื่นคำขอพร้อมจุดประสงค์ให้ (คำสั่งของ kit ดูบท <a href="#kit-reference">Kit reference</a>)</li>
+  <li><b>บอก AI assistant ที่เชื่อมกับ store</b> (ดูบท <a href="#assistant">AI assistant</a>) assistant ดูได้ว่าแต่ละอย่างอยู่สถานะไหน และยื่นคำขอแทนคุณ</li>
+  <li><b>กดใน Console</b> ได้เฉพาะ server code (tab <span class="ui">Server code</span>) และ connection Microsoft 365 (tab <span class="ui">Microsoft 365</span>)</li>
+</ul>
+<p>ขอหลังจากส่ง version ที่มี code ที่ใช้สิ่งนั้นแล้ว ขอเฉพาะที่ code ใช้จริง เขียนจุดประสงค์ให้ผู้อนุมัติอ่านเข้าใจ ระบบส่ง email แจ้งผล ก่อนอนุมัติ ส่วนของ app ที่ใช้สิ่งนั้นจะ error</p>
+<div class="tw"><table>
+<thead><tr><th>สิ่งที่ขอ</th><th>ใครอนุมัติ</th><th>ดูสถานะที่</th></tr></thead>
+<tbody>
+<tr><td><a href="#advanced.advanced-server">Server code</a> (รวมงานตามรอบ, webhook, API, assistant actions)</td><td>admin (บาง store อนุมัติเอง)</td><td>tab <span class="ui">Server code</span></td></tr>
+<tr><td><a href="#advanced.advanced-ai">AI (ข้อความ, อ่านภาพ, สร้างภาพ)</a></td><td>admin ทีละ model</td><td><span class="ui">Usage &amp; quota</span> › <span class="ui">AI</span></td></tr>
+<tr><td><a href="#advanced.advanced-audio">ถอดเสียงเป็นข้อความ</a></td><td>admin</td><td><span class="ui">Usage &amp; quota</span> › <span class="ui">Audio transcription</span></td></tr>
+<tr><td><a href="#advanced.advanced-ext">Extension</a></td><td>admin</td><td>tab <span class="ui">Connections</span> (เมื่ออนุมัติแล้ว)</td></tr>
+<tr><td><a href="#advanced.advanced-arsenal">Arsenal</a></td><td>admin</td><td>tab <span class="ui">Arsenals</span></td></tr>
+<tr><td><a href="#advanced.advanced-ms">Microsoft 365</a></td><td>admin ทีละ connection</td><td>tab <span class="ui">Microsoft 365</span></td></tr>
+<tr><td><a href="#advanced.advanced-google">Google Workspace</a></td><td>ไม่ต้องขอ builder เพิ่มรายการเอง</td><td>tab <span class="ui">Google</span></td></tr>
+<tr><td><a href="#advanced.advanced-data">ข้อมูลของ app อื่น</a></td><td>builder ของ app เจ้าของข้อมูล</td><td>tab <span class="ui">Data sharing</span></td></tr>
+</tbody></table></div>
+<p>คำขอที่รอ admin ทำให้กล่องเตือน <span class="ui">Waiting on a decision</span> แสดงบนหน้า app ถ้าคำขอถูกปฏิเสธ เหตุผลแสดงในกล่องของสิ่งนั้น แก้ตามเหตุผลแล้วขอใหม่</p>
+
+<h2 id="advanced-server">Server code</h2>
+<div class="tags"><span class="path">App page <i>›</i> Server code <i>›</i> Access &amp; secrets</span><span class="role b">builder</span></div>
+<p>code ส่วนที่ทำงานบน server ของ store ไม่ใช่ใน browser ใช้เมื่อ app ต้องเก็บ secret (เช่น token ของระบบภายนอก) เรียกระบบภายนอกจากฝั่ง server หรือทำงานที่ผู้ใช้แก้ไม่ได้ แต่ละครั้งทำงานได้ไม่เกิน 10 วินาที tab <span class="ui">Server code</span> แสดงเมื่อ version ที่ส่งมี server code มี tab ย่อย <span class="ui">Access &amp; secrets</span>, <span class="ui">Scheduled jobs</span> และ <span class="ui">Webhooks</span> (สองอันหลังแสดงเมื่อ app มีงานเหล่านั้น) จุด <span class="ui">!</span> บน tab แปลว่ามีบางอย่างหยุดทำงาน</p>
+
+<h3 id="advanced-server-request">ขอใช้ server code</h3>
+<ol class="steps">
+  <li><b>เปิด tab <span class="ui">Server code</span> แล้วกด <span class="ui">Request server-code access</span></b> กล่องบอกว่า server code ใช้ service ใดของ store (<span class="ui">APIs:</span>) และเรียก host ภายนอกใด (<span class="ui">Egress:</span>)
+    <figure class="shot"><img src="img/advanced/srv-01-request.webp" width="940" height="543" alt="tab Server code ของ LINE Notify สถานะ Not requested yet กรอบ 1 ล้อม tab Server code กรอบ 2 ล้อมปุ่ม Request server-code access" loading="lazy"></figure></li>
+  <li><b>เขียนว่าทำไม app ต้องมี server code แล้วกด <span class="ui">Request</span></b>
+    <figure class="shot"><img src="img/advanced/srv-02-reason.webp" width="480" height="353" alt="หน้าต่าง Request server-code access กรอบ 1 ล้อมช่องเหตุผล กรอบ 2 ล้อมปุ่ม Request" loading="lazy"></figure></li>
+  <li><b>ดูผล</b> ปกติสถานะเป็น <span class="ui">pending</span> พร้อมข้อความ <span class="ui">⏳ Waiting for an admin to review the code + egress + secrets.</span> admin ตรวจ code, host ภายนอก และชื่อ secret แล้วแจ้งผลทาง email
+    <figure class="shot"><img src="img/advanced/srv-03-pending.webp" width="940" height="452" alt="กล่อง Server code ของ Kudos Wall สถานะ pending กรอบ 1 ล้อมข้อความ Waiting for an admin to review the code + egress + secrets" loading="lazy"></figure></li>
+</ol>
+<ul>
+  <li>ถ้า store ตั้งให้อนุมัติเอง สถานะเป็น <span class="ui">approved</span> ทันที พร้อมข้อความ <span class="ui">Approved automatically — no admin reviewed this</span> แปลว่าไม่มีใครตรวจ code ของคุณ ทดสอบบน Staging ให้ดี
+    <figure class="shot"><img src="img/advanced/srv-03-auto.webp" width="940" height="452" alt="กล่อง Server code ของ LINE Notify สถานะ approved กรอบ 1 ล้อมข้อความ Approved automatically — no admin reviewed this" loading="lazy"></figure></li>
+  <li>ถูกปฏิเสธ: กล่องแสดง <span class="ui">Declined:</span> พร้อมเหตุผล แก้ตามนั้น ส่ง version ใหม่ แล้วกด <span class="ui">Request server-code access</span> อีกครั้ง</li>
+  <li>version ใหม่ที่เปลี่ยน code ฝั่ง server, host ภายนอก, ชื่อ secret, service ที่ใช้, งานตามรอบ หรือ webhook ต้องได้รับอนุมัติใหม่ ระหว่างนั้น version ที่ live ทำงานต่อตามที่อนุมัติไว้</li>
+</ul>
+
+<h3 id="advanced-server-panel">อ่านกล่อง Access &amp; secrets</h3>
+<figure class="shot"><img src="img/advanced/srv-panel.webp" width="954" height="661" alt="tab Server code ของ OKR Board กรอบ 1 tab ย่อย กรอบ 2 สถานะและจำนวนครั้ง กรอบ 3 APIs กรอบ 4 Egress กรอบ 5 สถิติ Live กรอบ 6 secret ที่ตั้งแล้ว กรอบ 7 secret ที่ยังไม่ตั้ง" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> tab ย่อย <span class="ui">Access &amp; secrets</span>, <span class="ui">Scheduled jobs</span>, <span class="ui">Webhooks</span> (⚠ = มีปัญหา)</li>
+  <li><span class="n">2</span> สถานะ (<span class="ui">approved</span>, <span class="ui">pending</span>, <span class="ui">rejected</span>, <span class="ui">revoked</span>) และจำนวนครั้งที่เรียกเดือนนี้เทียบกับ quota (ค่าเริ่มต้น 50,000 ครั้งต่อเดือน รวมงานตามรอบและ webhook)</li>
+  <li><span class="n">3</span> <span class="ui">APIs:</span> service ของ store ที่ server code ใช้</li>
+  <li><span class="n">4</span> <span class="ui">Egress:</span> host ภายนอกที่ server code เรียกได้</li>
+  <li><span class="n">5</span> สถิติ Live และ Staging: จำนวนครั้ง เวลาเฉลี่ย เวลาสูงสุด และจำนวนครั้งที่เกินเวลา</li>
+  <li><span class="n">6</span> secret ที่ตั้งค่าแล้ว: สี่ตัวท้ายและคนตั้ง ปุ่ม <span class="ui">Replace</span> / <span class="ui">Clear</span></li>
+  <li><span class="n">7</span> secret ที่ยังไม่ตั้ง: <span class="ui">NOT set</span> กด <span class="ui">Set value</span></li>
+</ol>
+
+<h3 id="advanced-secrets">ใส่ค่า secret</h3>
+<p>ชื่อช่อง secret มาจาก code ของ app (agent สร้างให้) ค่าจริงต้องให้คนใส่ใน Console agent มองไม่เห็นค่า ใส่ได้ทั้งก่อนและหลังอนุมัติ แต่ละช่องมีสองค่า: <span class="ui">Live</span> และ <span class="ui">Testing</span> (Staging ใช้ค่า Live จนกว่าจะตั้งค่า Testing แยก)</p>
+<ol class="steps">
+  <li><b>กด <span class="ui">Set value</span> (หรือ <span class="ui">Set testing value</span>) วางค่าแล้วกด <span class="ui">Save</span></b> บันทึกแล้วไม่มีใครเห็นค่านี้อีก
+    <figure class="shot"><img src="img/advanced/srv-04-secret.webp" width="480" height="271" alt="หน้าต่าง Live value for LINE_TOKEN กรอบ 1 ล้อมช่องค่า กรอบ 2 ล้อมปุ่ม Save" loading="lazy"></figure></li>
+  <li><b>ตรวจผล</b> บรรทัด Live แสดง <span class="ui">set ••••…</span> และชื่อคนตั้ง บรรทัด Testing แสดง <span class="ui">uses the live value</span> เปลี่ยนค่าด้วย <span class="ui">Replace</span> ลบด้วย <span class="ui">Clear</span>
+    <figure class="shot"><img src="img/advanced/srv-05-secret-set.webp" width="910" height="152" alt="ช่อง LINE_TOKEN กรอบ 1 บรรทัด Live set ••••7c1e by Somchai Jaidee กรอบ 2 บรรทัด Testing uses the live value" loading="lazy"></figure></li>
+</ol>
+<p>secret ที่ version ล่าสุดไม่ใช้แล้วเขียนว่า <span class="ui">Not used by the latest version.</span> ระบบเก็บไว้ให้ version ที่ live ใช้ต่อ และลบเองเมื่อ version ที่ไม่มีช่องนั้น live</p>
+
+<h3 id="advanced-blocked">เมื่อ server code ถูก block</h3>
+<figure class="shot"><img src="img/advanced/srv-blocked.webp" width="940" height="260" alt="กล่อง Server code ของ Standup Notes ข้อความสีแดง Auto-blocked — server code off, app unpublished: The backend hit the 10s time limit 6 times in the last 20 calls." loading="lazy"></figure>
+<p><span class="ui">⛔ Auto-blocked — server code off, app unpublished</span> หรือ <span class="ui">⛔ Blocked — …</span> แปลว่า server code ถูกปิดและ app ถูกนำออกจาก Store ระบบ block เองเมื่อ server code เกินเวลา 10 วินาที 5 ครั้งใน 20 ครั้งล่าสุด</p>
+<ul>
+  <li>block อัตโนมัติ: ให้ agent แก้ตามเหตุผลที่แสดง แล้วส่ง version ใหม่ เมื่อ version ใหม่ขึ้น Staging การ block ถูกยกเลิก แต่ app กลับขึ้น Store เมื่อขอ go-live และได้รับอนุมัติ</li>
+  <li>admin block: ต้องให้ admin ยกเลิก หรือส่ง version ใหม่</li>
+  <li><span class="ui">Paused on testing — the live app is not affected</span> หยุดเฉพาะบน Staging version ที่ live ทำงานตามปกติ</li>
+</ul>
+
+<h2 id="advanced-schedules">Scheduled jobs</h2>
+<div class="tags"><span class="path">App page <i>›</i> Server code <i>›</i> Scheduled jobs</span><span class="role b">builder</span></div>
+<p>งานที่ทำเองตามรอบเวลาโดยไม่ต้องมีใครเปิด app รอบและงานกำหนดใน code ของ app (บอก agent เช่น "ส่งสรุปทุกเช้า 8 โมง") เปลี่ยนต้องส่ง version ใหม่ ใช้สิทธิ์เดียวกับ server code ไม่ต้องขอแยก</p>
+<figure class="shot"><img src="img/advanced/sched-panel.webp" width="940" height="322" alt="กล่อง Scheduled jobs ของ OKR Board งาน sync-prs ทุก 1 ชั่วโมงผล ok และงาน weekly-digest stopped กรอบ 1 ล้อมปุ่ม Start again กรอบ 2 ล้อมปุ่ม Turn scheduled jobs off" loading="lazy"></figure>
+<ul>
+  <li>แต่ละบรรทัด: ชื่องาน รอบ (<span class="ui">every 1h</span>) เวลาครั้งถัดไป ครั้งล่าสุด ผล และเวลาที่ใช้</li>
+  <li>ล้มเหลวติดกัน 5 ครั้ง งานนั้นหยุด (<span class="ui">stopped</span>) และส่ง email แจ้ง builder app ยังเปิดใช้ได้ตามปกติ แก้แล้วกด <span class="ui">Start again</span> <span class="n">1</span></li>
+  <li><span class="ui">Turn scheduled jobs off</span> <span class="n">2</span> ปิดงานตามรอบทั้งหมดของ app ชั่วคราว ส่วนอื่นทำงานต่อ เปิดคืนด้วย <span class="ui">Turn scheduled jobs on</span></li>
+  <li>รอบตั้งได้ตั้งแต่ 15 นาทีถึง 24 ชั่วโมง ไม่เกิน 5 งานต่อ app (admin เพิ่มให้ได้) แต่ละครั้งทำงานได้ประมาณ 15 วินาที งานใหญ่ต้องแบ่งทำทีละส่วนต่อรอบ</li>
+  <li>งานทำบน version ที่ live เท่านั้น ถ้าเห็นข้อความว่างานถูกปิด ข้อความบอกสาเหตุ เช่น admin ปิด, server code รออนุมัติ หรือ app ยังไม่เผยแพร่</li>
+</ul>
+<h3 id="advanced-sched-test">ลองงานตามรอบบน Staging</h3>
+<ol class="steps">
+  <li><b>เปิด tab <span class="ui">Testing</span> เลือกงานในกล่อง <span class="ui">Scheduled jobs</span> แล้วกด <span class="ui">Test on staging</span></b> งานทำกับ version บน Staging แบบเดียวกับการทำจริง (ไม่มีใคร sign in และไม่มีข้อมูลส่งเข้า)
+    <figure class="shot"><img src="img/advanced/sched-test-01.webp" width="940" height="237" alt="กล่อง Scheduled jobs บน tab Testing เลือกงาน sync-prs กรอบ 1 ล้อมปุ่ม Test on staging" loading="lazy"></figure></li>
+  <li><b>อ่านผล</b> <span class="ui">Ran on staging</span> พร้อมเวลาที่ใช้และผลที่งานตอบ หรือ <span class="ui">Failed on staging</span> พร้อมสาเหตุ การลองไม่เปลี่ยนเวลาครั้งถัดไปและประวัติใน tab <span class="ui">Scheduled jobs</span>
+    <figure class="shot"><img src="img/advanced/sched-test-02.webp" width="940" height="458" alt="ผล Ran on staging 2ms พร้อมผลลัพธ์ของงาน sync-prs" loading="lazy"></figure></li>
+</ol>
+
+<h2 id="advanced-webhooks">Webhooks</h2>
+<div class="tags"><span class="path">App page <i>›</i> Server code <i>›</i> Webhooks</span><span class="role b">builder</span></div>
+<p>ที่อยู่ที่ระบบภายนอก (ระบบชำระเงิน, form ภายนอก, อุปกรณ์) ส่งเหตุการณ์เข้ามาที่ app ได้ตรง ๆ route ของ webhook กำหนดใน code ของ app ใช้สิทธิ์เดียวกับ server code store สร้างที่อยู่ให้ตอนส่ง version: หนึ่งอันสำหรับ Live หนึ่งอันสำหรับ Staging ที่อยู่คือกุญแจ ใครมีที่อยู่ก็ส่งเข้ามาได้ ให้เฉพาะระบบที่ควรส่ง</p>
+<figure class="shot"><img src="img/advanced/webhooks.webp" width="940" height="580" alt="กล่อง Webhooks ของ OKR Board route gh-events และ alerts แต่ละ route มีที่อยู่ Live และ Staging กรอบ 1 Copy กรอบ 2 Rotate กรอบ 3 Turn off กรอบ 4 Turn on" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <span class="ui">Copy</span> คัดลอกที่อยู่ไปใส่ในระบบต้นทาง บรรทัดใต้บอกจำนวนที่รับและครั้งล่าสุด การส่ง version ใหม่ไม่เปลี่ยนที่อยู่</li>
+  <li><span class="n">2</span> <span class="ui">Rotate</span> สร้างที่อยู่ใหม่ ที่อยู่เดิมใช้ไม่ได้ทันที กด <span class="ui">Rotate</span> ในหน้าต่างยืนยัน แล้ว copy ที่อยู่ใหม่ไปแก้ที่ระบบต้นทาง
+    <figure class="shot"><img src="img/advanced/webhooks-rotate.webp" width="480" height="229" alt="หน้าต่าง Rotate the live address for gh-events พร้อมปุ่ม Cancel และ Rotate" loading="lazy"></figure></li>
+  <li><span class="n">3</span> <span class="ui">Turn off</span> ปิด route นี้ ระบบภายนอกส่งเข้ามาไม่ได้จนกว่าจะเปิดคืน</li>
+  <li><span class="n">4</span> route ที่ล้มเหลวติดกัน 5 ครั้งหยุดเอง (<span class="ui">stopped after 5 failed deliveries in a row</span>) และส่ง email แจ้ง <span class="ui">Last error:</span> คือสาเหตุ ส่งให้ agent แก้ แล้วกด <span class="ui">Turn on</span></li>
+</ol>
+<p>ไม่เกิน 10 route ต่อ app ข้อมูลที่รับได้ไม่เกิน 256 KB ต่อครั้ง ปุ่ม <span class="ui">Turn off all webhooks for this app</span> ปิดทุก route พร้อมกัน เปิดคืนด้วย <span class="ui">Turn this app's webhooks back on</span> ถ้า admin ปิด webhook ของ app ไว้ ต้องติดต่อ admin</p>
+
+<h2 id="advanced-ai">AI models</h2>
+<div class="tags"><span class="path">App page <i>›</i> Usage &amp; quota <i>›</i> AI</span><span class="role b">builder</span></div>
+<p>AI สำหรับสรุป จัดหมวด ดึงข้อมูล ร่างข้อความ อ่านรูป และสร้างหรือแก้ภาพ ขอทีละ model จากรายการที่ store เปิดให้ ค่าใช้นับเป็น credits จากงบรายเดือนของ app</p>
+<div class="prompt">ขอใช้ AI ให้ app นี้ ใช้สรุปบันทึกการประชุมเป็นข้อ ๆ เลือก model ที่เหมาะ และขอ model สำรองด้วย</div>
+<ul>
+  <li>agent แสดงรายการ model ให้เลือก และยื่นคำขอพร้อมจุดประสงค์ ควรขอ model สำรองชนิดเดียวกันด้วย ถ้า model หลักถูกถอนออกจาก store app จะใช้ model สำรองที่อนุมัติแล้วได้ต่อ</li>
+  <li>model สร้างภาพขอแยกจาก model ข้อความ</li>
+  <li>สถานะอยู่ที่ tab <span class="ui">Usage &amp; quota</span> กล่อง <span class="ui">AI</span>:</li>
+</ul>
+<figure class="shot"><img src="img/advanced/ai-pending.webp" width="940" height="148" alt="กล่อง AI ของ Kudos Wall ข้อความ AI access is pending" loading="lazy"></figure>
+<figure class="shot"><img src="img/advanced/ai-revoked.webp" width="940" height="148" alt="กล่อง AI ของ OKR Board ข้อความ AI access is revoked พร้อมเหตุผลของ admin" loading="lazy"></figure>
+<ul>
+  <li><span class="ui">AI access is pending.</span> รอ admin อนุมัติ</li>
+  <li><span class="ui">AI access is revoked</span> หรือ <span class="ui">rejected</span> พร้อมเหตุผลในเครื่องหมายคำพูด แก้ตามเหตุผลแล้วให้ agent ขอใหม่</li>
+  <li>อนุมัติแล้ว: กล่องแสดงแถบ credits ที่ใช้เดือนนี้เทียบกับงบ (ดูภาพใน<a href="#app-page.app-page-usage">Usage &amp; quota</a>) งบเดียวใช้ร่วมกันทั้ง Production, Staging และการลองบนเครื่อง งบหมดแล้ว AI ของ app ใช้ไม่ได้จนถึงวันที่ 1 หรือ admin เพิ่มงบ</li>
+</ul>
+
+<h2 id="advanced-audio">Audio transcription</h2>
+<div class="tags"><span class="path">App page <i>›</i> Usage &amp; quota <i>›</i> Audio transcription</span><span class="role b">builder</span></div>
+<p>แปลงไฟล์เสียง เช่น voice note สายโทรศัพท์ หรือประชุมสั้น เป็นข้อความ ครั้งละไม่เกิน 10 นาที ไม่มีเวลากำกับแต่ละคำ จึงใช้ทำคำบรรยายใต้ภาพไม่ได้ admin ต้องเปิดบริการนี้ให้ store ก่อน แล้วจึงขอราย app ได้</p>
+<div class="prompt">ขอใช้ถอดเสียงให้ app นี้ ใช้ถอด voice note ของพนักงานขายเป็นข้อความ</div>
+<figure class="shot"><img src="img/advanced/audio-none.webp" width="940" height="148" alt="กล่อง Audio transcription ของ OKR Board ข้อความ This app hasn't been approved for it yet." loading="lazy"></figure>
+<p>ก่อนอนุมัติ กล่องเขียนว่า <span class="ui">This app hasn't been approved for it yet.</span> อนุมัติแล้วกล่องแสดงเวลาเสียงที่ถอดเดือนนี้เทียบกับ quota (ค่าเริ่มต้น 20 ชั่วโมงต่อเดือน) และ model ที่ใช้ล่าสุด</p>
+
+<h2 id="advanced-ext">Extensions</h2>
+<div class="tags"><span class="path">App page <i>›</i> Connections</span><span class="role b">builder</span></div>
+<p>extension คือการเชื่อมระบบภายนอก (เช่น ระบบส่งข้อความ, ERP, SMS) ที่ admin ติดตั้งให้ทั้ง store ส่วนใหญ่ใช้ credential ของ store ดังนั้น app ที่ได้รับอนุมัติทำในนามของ store รายการ extension ที่มีอยู่ดูบท <a href="#extensions">Extensions</a> ก่อนให้ agent เขียนการเชื่อมต่อเองด้วย server code ให้ถามก่อนว่ามี extension ของระบบนั้นแล้วหรือไม่</p>
+<div class="prompt">app นี้ต้องส่ง SMS แจ้งลูกค้า มี extension ของ store ที่ใช้ได้ไหม ถ้ามีให้ขอใช้</div>
+<p>admin อนุมัติราย app เมื่ออนุมัติแล้ว extension แสดงใน tab <span class="ui">Connections</span> ของ app (ภาพใน<a href="#app-page.app-page-connections">Connections</a>) สถานะระหว่างรอ ถาม agent หรือ AI assistant</p>
+
+<h2 id="advanced-arsenal">Arsenals</h2>
+<div class="tags"><span class="path">App page <i>›</i> Arsenals</span><span class="role b">builder</span></div>
+<p>arsenal คือ service ที่ admin สร้างให้ห่อระบบภายนอกหนึ่งระบบ (เช่น API ของผู้ขาย, ERP) และเก็บ credential ไว้เอง app เรียกใช้ route ที่ arsenal เปิดไว้ นับใน quota รายเดือนของ arsenal นั้น รายละเอียดดูบท <a href="#arsenals">Arsenals</a></p>
+<div class="prompt">ขอใช้ arsenal LINE Notify ให้ app นี้ เพื่อส่งข้อความแจ้งเตือนเมื่อมีรายการรออนุมัติ</div>
+<p>admin อนุมัติราย app (บางครั้งเฉพาะบาง route) หรือเปิดให้ทุก app เมื่อมีคำขอหรือได้รับแล้ว tab <span class="ui">Arsenals</span> แสดงสถานะ <span class="ui">Granted</span> หรือรออนุมัติ (ภาพใน<a href="#app-page.app-page-connections">Connections และ Arsenals</a>)</p>
+
+<h2 id="advanced-ms">Microsoft 365</h2>
+<div class="tags"><span class="path">App page <i>›</i> Microsoft 365</span><span class="role b">builder</span></div>
+<p>อ่านและเขียน file ใน SharePoint/OneDrive และ workbook Excel ผ่าน connection Microsoft ของบริษัท แต่ละ connection เข้าถึงได้เฉพาะ site ที่ได้รับสิทธิ์ ขั้นแรกขอ connection แล้วจึงเพิ่ม site, library, folder หรือ file ที่ app ใช้</p>
+<ol class="steps">
+  <li><b>เปิด tab <span class="ui">Microsoft 365</span> แล้วกด <span class="ui">Request access</span> ที่ connection ที่ต้องการ</b> ใส่จุดประสงค์แล้วส่ง ระบบแสดง <span class="ui">Requested — an admin has been notified</span> และป้าย <span class="ui">Requested</span> ถ้าถูกปฏิเสธ ปุ่มเป็น <span class="ui">Ask again</span>
+    <figure class="shot"><img src="img/advanced/ms-01-request.webp" width="940" height="268" alt="tab Microsoft 365 ของ LINE Notify connection default สถานะ Not requested กรอบ 1 ล้อมปุ่ม Request access" loading="lazy"></figure></li>
+  <li><b>เมื่อได้ <span class="ui">Approved</span> เลือก <span class="ui">Type</span> วาง link ในช่อง <span class="ui">Link or ID</span> ตั้งชื่อ (optional) แล้วกด <span class="ui">Add</span></b> store ตรวจว่าเข้าถึงได้ก่อนเพิ่ม เพิ่มให้แคบที่สุดที่ใช้งานได้: file เดียวสำหรับ app ที่อ่าน workbook เดียว, folder หรือ library สำหรับ app ที่จัดการเอกสาร, ทั้ง site เมื่อจำเป็นจริง
+    <figure class="shot"><img src="img/advanced/ms-02-approved.webp" width="940" height="634" alt="tab Microsoft 365 ของ Expense Tracker connection default Approved รายการ SharePoint site, Document library และ file Excel พร้อมปุ่ม Test และ Remove และแถวเพิ่มรายการ" loading="lazy"></figure></li>
+</ol>
+<ul>
+  <li>รายการที่ builder เพิ่มเป็น read only ถ้า app ต้องเขียนหรือลบ ขอ admin เปลี่ยนเป็น <span class="ui">read &amp; write</span></li>
+  <li><span class="ui">Test</span> ตรวจว่ายังเข้าถึงได้ <span class="ui">Remove</span> นำออก app ใช้รายการนั้นไม่ได้อีก</li>
+  <li>ไม่มีรายการแยกรายคน ทุกคนใช้รายการเดียวกันของ app ให้ผู้ใช้เลือก file จาก OneDrive ของตัวเองใช้ OneDrive Picker แทน (ดูบท <a href="#capabilities">App capabilities</a>)</li>
+</ul>
+
+<h2 id="advanced-google">Google Workspace</h2>
+<div class="tags"><span class="path">App page <i>›</i> Google</span><span class="role b">builder</span></div>
+<p>app อ่านและเขียน Google Sheet, Doc, Slides, file/folder ใน Drive และ Calendar ได้เฉพาะรายการใน tab <span class="ui">Google</span> ผ่าน service account ของ store ผู้ใช้ไม่ต้อง sign in Google ไม่ต้องขอ admin builder เพิ่มรายการเอง (ทุกการเพิ่มถูกบันทึก)</p>
+<ol class="steps">
+  <li><b>กด <span class="ui">Copy</span> ที่ <span class="ui">Service account address</span></b> แล้วใน Google เปิด Sheet/Doc/folder → Share → วางที่อยู่นี้ (Editor ถ้า app ต้องเขียน, Viewer ถ้าอ่านอย่างเดียว)
+    <figure class="shot"><img src="img/advanced/google-list.webp" width="940" height="899" alt="tab Google ของ Expense Tracker กรอบ 1 ล้อมปุ่ม Copy ของ Service account address กรอบ 2 Test กรอบ 3 Remove กรอบ 4 Disconnect all" loading="lazy"><figcaption>ที่อยู่ service account ในภาพเป็นตัวอย่าง ใช้ที่อยู่ที่แสดงบนจอของคุณ</figcaption></figure></li>
+  <li><b>เลือก <span class="ui">Type</span> วาง link ในช่อง <span class="ui">Link or ID</span> ตั้งชื่อในช่อง <span class="ui">Name (optional)</span> แล้วกด <span class="ui">Add</span></b> store ตรวจว่ามองเห็น resource นั้นก่อนเพิ่ม ถ้ายังไม่ได้ share จะเพิ่มไม่ได้
+    <figure class="shot"><img src="img/advanced/google-add.webp" width="949" height="250" alt="แถวเพิ่มรายการ Type Google Sheet ช่อง Link or ID วาง link ช่อง Name ใส่ Cost centres กรอบ 2 ล้อมปุ่ม Add" loading="lazy"></figure></li>
+  <li><b>ตรวจรายการ</b> รายการใหม่แสดงชนิด ID และคนเพิ่ม <span class="ui">Test</span> ตรวจว่ายังเข้าถึงได้ <span class="ui">Remove</span> นำออก
+    <figure class="shot"><img src="img/advanced/google-add-result.webp" width="940" height="320" alt="รายการ Cost centres ชนิด Google Sheet added by Somchai Jaidee อยู่ในรายการ" loading="lazy"></figure></li>
+</ol>
+<ul>
+  <li>รายการที่เขียนว่า <span class="ui">added by the app itself</span> คือ file ที่ app สร้างเอง</li>
+  <li>app ที่ให้แต่ละคนเลือก folder ของตัวเอง: กล่อง <span class="ui">… people have connected their own Google resources</span> บอกจำนวน แต่ละคนเข้าถึงเฉพาะที่ Google บอกว่า share ให้เขา <span class="ui">Disconnect all</span> ยกเลิกทั้งหมด</li>
+  <li>ให้ผู้ใช้เลือก file จาก Drive ของตัวเองใน browser ใช้ Google Picker ไม่ต้องเพิ่มรายการ</li>
+</ul>
+
+<h2 id="advanced-data">ข้อมูลของ app อื่น</h2>
+<div class="tags"><span class="path">App page <i>›</i> Data sharing</span><span class="role b">builder</span></div>
+<p>app อ่านตารางของ app อื่นได้แบบอ่านอย่างเดียว เมื่อทั้งสอง app อยู่ใน team เดียวกัน และ builder ของ app เจ้าของข้อมูลอนุมัติ (ไม่ใช่ admin)</p>
+<div class="prompt">app นี้ต้องอ่านรายการอุปกรณ์จาก app Asset Log ช่วยหาตารางที่ใช้ได้แล้วยื่นคำขอ จุดประสงค์คือผูกแต่ละเป้าหมายกับอุปกรณ์ของทีม</div>
+<ul>
+  <li>agent หาตารางที่ app อื่นเปิดให้ แล้วยื่นคำขอระบุตารางและจุดประสงค์</li>
+  <li>คำขอแสดงใน tab <span class="ui">Data sharing</span> ของ app คุณ สถานะ <span class="ui">pending</span> พร้อม <span class="ui">Waiting for the builders of … to decide.</span> ถอนได้ด้วย <span class="ui">Withdraw</span></li>
+  <li>ฝั่งเจ้าของข้อมูลอนุมัติหรือปฏิเสธใน tab <span class="ui">Data sharing</span> ของ app ตัวเอง (ขั้นตอนใน<a href="#app-page.app-page-data">Data sharing</a>)</li>
+  <li>ถ้า app ที่คุณอ่านยังไม่ live app ของคุณขอ go-live ไม่ได้จนกว่า app นั้น live</li>
+</ul>
+
+<h2 id="advanced-other">API และ assistant actions</h2>
+<p>ทั้งสองอย่างทำงานด้วย server code จึงต้องได้รับอนุมัติ server code ก่อน ไม่ต้องขอแยก การเปิด action และการสร้าง key ทำใน tab ของ app ดู<a href="#app-page.app-page-assistant">Assistant actions</a> และ<a href="#app-page.app-page-api">API</a></p>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#app-page"><small>← ก่อนหน้า</small>App page</a><a class="nx" href="#capabilities"><small>ถัดไป →</small>App capabilities</a></nav></article>

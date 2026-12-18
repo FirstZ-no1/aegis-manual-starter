@@ -1,0 +1,156 @@
+<article class="page" data-page="reviews" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Admin</span></nav><h1 tabindex="-1">Review queue</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<p class="lede">ทุกอย่างที่รอ admin ตัดสินอยู่ในกลุ่ม <span class="ui">REVIEWS</span> ของ sidebar: การขอ Go live, การขอใช้ server code, การขอใช้ AI, การแชร์ข้อมูลข้าม app และรายงาน bug หน้านี้อธิบายทีละคิว ทั้งรายการ รายละเอียด และหน้าต่างตัดสิน</p>
+<div class="tags"><span class="path">Console <i>›</i> Reviews</span><span class="role a">admin ที่มีสิทธิ์ของคิวนั้น</span></div>
+
+<h2 id="reviews-nav">กลุ่ม Reviews ใน sidebar</h2>
+<figure class="shot"><img src="img/reviews/nav.webp" width="574" height="380" alt="กลุ่ม REVIEWS ใน sidebar ห้ารายการพร้อมตัวเลขงานที่รอ" loading="lazy"><figcaption><span class="n">1</span> App Reviews <span class="n">2</span> Server Access <span class="n">3</span> AI Access <span class="n">4</span> Data Access <span class="n">5</span> Bug Reports</figcaption></figure>
+<div class="tw"><table><thead><tr><th>เมนู</th><th>รออะไร</th><th>สิทธิ์ที่ต้องมี</th></tr></thead><tbody>
+<tr><td><span class="ui">App Reviews</span></td><td>คำขอ Go live และคำขอเปลี่ยนคนที่เห็น app</td><td>Approve apps to go live</td></tr>
+<tr><td><span class="ui">Server Access</span></td><td>คำขอให้ app รัน server code และ monitor ของ backend</td><td>Approve server code</td></tr>
+<tr><td><span class="ui">AI Access</span></td><td>คำขอใช้ AI และ audio transcription</td><td>Approve AI access</td></tr>
+<tr><td><span class="ui">Data Access</span></td><td>ภาพรวมการแชร์ข้อมูลข้าม app (ขึ้นเมื่อ store เคยมีการแชร์)</td><td>Oversee cross-app data</td></tr>
+<tr><td><span class="ui">Bug Reports</span></td><td>รายงาน defect จาก assistant ของ builder</td><td>Handle bug reports</td></tr>
+</tbody></table></div>
+<ul>
+<li>ตัวเลขสีส้มคือจำนวนงานที่รอ ถ้ารออยู่เพียงงานเดียว กดหัวข้อกลุ่มแล้วจะพาไปที่งานนั้นเลย</li>
+<li>admin ที่ role จำกัด team จะเห็นเฉพาะงานของ app ใน team ตัวเอง แต่ละคิวมีตัวกรอง team (เช่น <span class="ui">All teams (3)</span>) เมื่อมีหลาย team ยกเว้น Bug Reports ที่เป็นของทั้ง store</li>
+<li>ค่าเริ่มต้นของ admin คือได้ email เมื่อมีงานรอใน App Reviews, Server Access และ AI Access ปิดได้ที่ <a href="#email-prefs">Email Preferences</a></li>
+<li>เมื่อตัดสินแล้ว การ์ดจะขึ้น "✓ Approved" หรือ "✕ Declined" แล้วค่อย ๆ หายไป</li>
+</ul>
+
+<h2 id="reviews-golive">App Reviews: คำขอ Go live</h2>
+<p>หัวหน้า <span class="ui">Review queue</span> บอกว่ามีสองแบบ: app ที่เจ้าของขอเผยแพร่ขึ้น production และคำขอเปลี่ยนคนที่เห็น app ที่ live อยู่ ดูขั้นตอนทั้งชีวิตของ app ได้ที่ <a href="#lifecycle">วงจรชีวิตของ app</a></p>
+<figure class="shot"><img src="img/reviews/golive-card.webp" width="930" height="160" alt="การ์ด Payroll Peek ที่ขอ Go live พร้อมปุ่ม Preview Approve Decline Delete" loading="lazy"><figcaption><span class="n">1</span> ชนิดคำขอ <span class="n">2</span> Preview <span class="n">3</span> Approve &amp; go live <span class="n">4</span> Decline <span class="n">5</span> Delete</figcaption></figure>
+<ol class="callouts">
+<li><b>ป้ายบนการ์ด</b> <span class="ui">New app</span> (ครั้งแรก) หรือ <span class="ui">Update</span> + <span class="ui">→ Go live</span> และป้ายความสามารถ เช่น T2 บรรทัดใต้ชื่อบอกผู้ส่ง เจ้าของ version ที่ขอ และ version ที่ live อยู่ <span class="ui">Visible to:</span> บอกว่าใครจะเห็น app ถ้า app จะ live แบบ unlisted จะมีบรรทัด Unlisted</li>
+<li><b><span class="ui">Preview ↗</span></b> เปิด version บน Staging ในแท็บใหม่ ลองใช้จริงก่อนตัดสิน (ดู <a href="#store-staging">Staging</a>)</li>
+<li><b><span class="ui">Approve & go live</span></b> เปิดหน้าต่างยืนยันผู้ชม แล้วเผยแพร่</li>
+<li><b><span class="ui">Decline</span></b> ส่งกลับให้ builder แก้ พร้อมเหตุผล (ไม่มีปุ่ม request changes แยก Decline คือการส่งกลับ)</li>
+<li><b><span class="ui">Delete</span></b> ลบ app (เข้าถังขยะ 7 วัน)</li>
+</ol>
+<p>ถ้าแถวไหนอยู่นอก team ที่คุณดูแล ปุ่มจะกดไม่ได้และขึ้น "Reviewed by another team's admin"</p>
+
+<h3 id="reviews-golive-detail">อ่านรายละเอียดก่อนตัดสิน</h3>
+<figure class="shot"><img src="img/reviews/golive-notes.webp" width="930" height="582" alt="ส่วน What changed since live และ Personal data it keeps ของ Payroll Peek" loading="lazy"></figure>
+<ul>
+<li><b><span class="ui">What changed since live …</span></b> (หรือ <span class="ui">What this app is</span> สำหรับ app ใหม่) คือ change notes ที่ builder ส่งมา โน้ตยาวจะมี "Show all" ถ้าไม่มีโน้ตจะขึ้น "No change notes were provided with this build."</li>
+<li><b><span class="ui">Personal data it keeps</span></b> คือข้อมูลส่วนบุคคลที่ app ประกาศ แยกตามชนิด พร้อมป้าย <span class="ui">Sensitive</span> / <span class="ui">High risk</span>, ที่เก็บ ระยะเวลาเก็บ และเหตุผล ถ้าเคย live มาก่อนจะเห็นว่าเปลี่ยนอะไรจาก version ที่ live</li>
+<li><b>คำเตือนสีส้ม</b> เช่น database มีคอลัมน์ที่ดูเหมือนข้อมูลส่วนบุคคลแต่ไม่ได้ประกาศ, schema ถูกลบตาราง/คอลัมน์ หรือ extension ที่ยังไม่ได้อนุมัติ</li>
+<li>บรรทัด Builder Kit Rules บอกผลการเช็กกฎของ store, ส่วน <span class="ui">Outside sites it uses</span> บอกเว็บภายนอกที่หน้า app เรียก (เมื่อ store เปิดการบล็อกไว้) และ app สาธารณะจะมีส่วนแสดงหน้าที่เปิดให้คนนอก</li>
+</ul>
+<div class="note"><b>ผลการสแกนโค้ด</b> การ์ดไม่แสดงรายงานสแกนเต็ม version ที่มาถึงคิวนี้ผ่านการตรวจโค้ดของ store แล้ว ดูประวัติการสแกนได้ที่หน้าของ app</div>
+
+<h3 id="reviews-approve">อนุมัติ Go live</h3>
+<ol class="steps">
+<li><b>กด <span class="ui">Approve & go live</span></b> หน้าต่าง <span class="ui">Approve “…” and publish it?</span> แสดงผู้ชมที่ builder ขอไว้</li>
+<li><b>ตรวจ <span class="ui">Who can see it once it’s live</span></b> เลือก <span class="ui">Everyone</span> หรือ <span class="ui">Handpicked</span> แล้วแก้รายชื่อ/group ได้ (คนนอก team ของ app จะอยู่ในรายชื่อแต่เปิดไม่ได้) แล้วกด <span class="ui">Approve & go live</span>
+<figure class="shot"><img src="img/reviews/golive-approve.webp" width="736" height="453" alt="หน้าต่าง Approve Payroll Peek and publish it? พร้อมตัวเลือกผู้ชม" loading="lazy"></figure></li>
+<li><b>รอจนขึ้น "… is live"</b> ระหว่างนั้นมีหน้าจอ "Publishing “…”…" builder ได้ email แจ้งผล</li>
+</ol>
+
+<h3 id="reviews-decline">ปฏิเสธ (ส่งกลับให้แก้)</h3>
+<ol class="steps">
+<li><b>กด <span class="ui">Decline</span></b> ในการ์ด</li>
+<li><b>พิมพ์ <span class="ui">Reason</span></b> ว่าต้องแก้อะไรก่อน Go live (ขึ้นบรรทัดใหม่ได้) แล้วกด <span class="ui">Decline</span> builder ได้ email พร้อมเหตุผล
+<figure class="shot"><img src="img/reviews/golive-decline.webp" width="456" height="329" alt="หน้าต่าง Decline Go-Live for Payroll Peek พร้อมเหตุผล" loading="lazy"></figure></li>
+</ol>
+
+<h3 id="reviews-delete">ลบ app จากคิว</h3>
+<p>กด <span class="ui">Delete</span> แล้วพิมพ์ชื่อย่อ (slug) ของ app เพื่อยืนยัน app ออกจาก store ทันทีและเก็บไว้ 7 วันใน Overview → Deleted apps ซึ่งกู้คืนได้ หลังจากนั้นไฟล์และข้อมูลถูกลบถาวร builder ได้ email แจ้ง</p>
+<figure class="shot"><img src="img/reviews/golive-delete.webp" width="456" height="306" alt="หน้าต่างยืนยัน Delete Payroll Peek" loading="lazy"></figure>
+
+<h3 id="reviews-access">คำขอเปลี่ยนคนที่เห็น app</h3>
+<p>builder ของ app ที่ live แล้วเปลี่ยนผู้ชมเองไม่ได้ ต้องส่งคำขอ ซึ่งมาเป็นการ์ดป้าย <span class="ui">→ Who can see it</span> บอก <span class="ui">Now:</span> (ปัจจุบัน) และ <span class="ui">Asked for:</span> (ที่ขอ) ใต้การ์ดมีส่วน <span class="ui">Access change only</span> ย้ำว่าไม่มี version ใหม่</p>
+<figure class="shot"><img src="img/reviews/access-card.webp" width="930" height="270" alt="การ์ดคำขอเปลี่ยนผู้ชมของ Lunch Vote" loading="lazy"><figcaption><span class="n">1</span> ป้ายคำขอ <span class="n">2</span> Review &amp; approve</figcaption></figure>
+<ol class="steps">
+<li><b>กด <span class="ui">Review & approve</span></b> หน้าต่าง <span class="ui">Change who can see “…”?</span> เลือกผู้ชมที่ขอไว้ให้แล้ว</li>
+<li><b>แก้ได้ถ้าจำเป็น แล้วกด <span class="ui">Approve change</span></b> มีผลทันที version ที่ live ไม่เปลี่ยน
+<figure class="shot"><img src="img/reviews/access-approve.webp" width="736" height="474" alt="หน้าต่าง Change who can see Lunch Vote?" loading="lazy"></figure></li>
+</ol>
+<p>หรือกด <span class="ui">Decline</span> แล้วใส่เหตุผล (ส่ง email ให้ builder) ถ้าคิวว่างจะขึ้น "Nothing to review. 🎉"</p>
+
+<h2 id="reviews-server">Server Access</h2>
+<p>อนุมัติว่า app ไหนรัน server code ได้ หลังตรวจโค้ด เว็บปลายทาง และชื่อ secret แถบ <span class="ui">Pending</span>, <span class="ui">Approved</span>, <span class="ui">Past</span> และ <span class="ui">Monitor</span> พร้อมช่องค้นหา <span class="ui">Search apps, owners, hosts…</span></p>
+<figure class="shot"><img src="img/reviews/server-pending.webp" width="949" height="540" alt="คำขอ server code ของ Kudos Wall ในแท็บ Pending" loading="lazy"><figcaption><span class="n">1</span> แท็บ <span class="n">2</span> View code <span class="n">3</span> Approve <span class="n">4</span> Decline</figcaption></figure>
+<ul>
+<li>คำอธิบายในเครื่องหมายคำพูดเป็นของผู้ขอ store ไม่ได้ตรวจ</li>
+<li><span class="ui">Egress:</span> เว็บที่ backend เรียกได้, <span class="ui">Secrets:</span> ชื่อ secret, <span class="ui">Platform access:</span> ความสามารถของ store ที่ใช้</li>
+<li>บรรทัดเพิ่มเติมบอก schedule ที่รันเองโดยไม่มีคนดู, webhook ที่คนนอกเรียกได้ และคำเตือนถ้าโค้ดมีการเขียนข้อมูลออกไปภายนอก</li>
+</ul>
+<ol class="steps">
+<li><b>กด <span class="ui">View code</span></b> อ่านโค้ด backend ทั้งหมด (<span class="ui">Hide code</span> เพื่อพับ)
+<figure class="shot"><img src="img/reviews/server-code.webp" width="930" height="900" alt="โค้ด backend ของ Kudos Wall ที่เปิดดูในคิว" loading="lazy"></figure></li>
+<li><b>กด <span class="ui">Approve</span></b> แล้วยืนยันใน <span class="ui">Grant server code to "…"?</span> หรือกด <span class="ui">Decline</span> แล้วใส่เหตุผล (ส่งให้ builder)
+<figure class="shot"><img src="img/reviews/server-approve.webp" width="456" height="205" alt="หน้าต่าง Grant server code to Kudos Wall?" loading="lazy"></figure></li>
+</ol>
+<p>แท็บ <span class="ui">Approved</span> มีปุ่ม <span class="ui">Remove access</span> (ยืนยันใน <span class="ui">Remove server code for "…"?</span>) แท็บ <span class="ui">Past</span> เก็บคำขอที่ถูกปฏิเสธหรือถอนแล้ว มีปุ่ม <span class="ui">Grant</span> เพื่ออนุมัติย้อนหลัง ถ้า store ตั้งให้อนุมัติอัตโนมัติ การ์ดจะขึ้น "approved automatically — no admin reviewed this"</p>
+<figure class="shot"><img src="img/reviews/server-approved.webp" width="930" height="600" alt="แท็บ Approved ของ Server Access" loading="lazy"></figure>
+
+<h3 id="reviews-monitor">Monitor: ดู backend ที่ทำงานอยู่</h3>
+<figure class="shot"><img src="img/reviews/server-monitor.webp" width="930" height="930" alt="แท็บ Monitor แสดงกล่อง Scheduled jobs Webhooks และสถิติของ OKR Board" loading="lazy"></figure>
+<ul>
+<li>กล่อง <span class="ui">Scheduled jobs</span> และ <span class="ui">Webhooks</span> มีปุ่ม <span class="ui">Stop all</span> / <span class="ui">Resume all</span> หยุดทั้ง store ในคราวเดียว</li>
+<li>แต่ละ app มีป้ายสถานะ <span class="ui">live</span>, <span class="ui">off</span>, <span class="ui">blocked</span> หรือ <span class="ui">auto-blocked</span> (หยุดเองเมื่อ timeout บ่อย) จำนวนครั้งที่เรียกเดือนนี้เทียบ quota และเวลา Live / Staging</li>
+<li><span class="ui">Scheduled jobs (n of max)</span> พร้อม <span class="ui">Stop scheduled jobs</span> / <span class="ui">Allow scheduled jobs</span> และ <span class="ui">Trigger limit…</span></li>
+<li><span class="ui">Webhooks (n)</span> พร้อม <span class="ui">Stop webhooks</span> / <span class="ui">Allow webhooks</span></li>
+<li><span class="ui">Block & unpublish</span> ปิด app และส่งเหตุผลให้ builder (<span class="ui">Unblock</span> เพื่อเปิดคืน) และ <span class="ui">Calls per minute…</span> ตั้งเพดานต่อนาที</li>
+<li>ถ้า backend ถูกหยุดบน testing จะขึ้น "Paused on testing" พร้อมปุ่ม <span class="ui">Resume testing</span></li>
+</ul>
+
+<h2 id="reviews-ai">AI Access</h2>
+<p>อนุมัติว่า app ไหนใช้ AI และ audio transcription ของ store ได้ แท็บ <span class="ui">Pending</span>, <span class="ui">Approved</span>, <span class="ui">Past</span> การใช้ AI นับเป็น credits ของ app</p>
+<figure class="shot"><img src="img/reviews/ai-pending.webp" width="930" height="600" alt="คำขอ AI และ Audio ของ Kudos Wall ในแท็บ Pending" loading="lazy"></figure>
+<ul>
+<li>ป้าย <span class="ui">AI</span> หรือ <span class="ui">Audio</span> บอกชนิดคำขอ</li>
+<li><span class="ui">Requesting model: … — approving grants this model only</span> บอก model ที่ขอ (และ backup ถ้ามี) อนุมัติแล้วได้เฉพาะ model นั้น</li>
+</ul>
+<ol class="steps">
+<li><b>กด <span class="ui">Approve</span></b> เพื่อให้สิทธิ์ (ขึ้น "AI access granted")</li>
+<li><b>หรือกด <span class="ui">Decline</span></b> แล้วพิมพ์ <span class="ui">Reason (shown to the builder)</span> แล้วกด <span class="ui">Decline</span>
+<figure class="shot"><img src="img/reviews/ai-decline.webp" width="456" height="329" alt="หน้าต่าง Decline AI for Kudos Wall?" loading="lazy"></figure></li>
+</ol>
+<p>แท็บ <span class="ui">Approved</span> แสดง <span class="ui">Granted:</span> model ที่ให้ และปุ่ม <span class="ui">Remove access</span> (ยืนยันใน <span class="ui">Remove AI for "…"?</span>) audio นับเป็นนาที ตั้ง quota ต่อ app ได้ใน App Settings แท็บ <span class="ui">Past</span> มีปุ่ม <span class="ui">Grant</span></p>
+<div class="shots2">
+<figure class="shot"><img src="img/reviews/ai-approved.webp" width="930" height="520" alt="แท็บ Approved ของ AI Access" loading="lazy"></figure>
+<figure class="shot"><img src="img/reviews/ai-past.webp" width="930" height="520" alt="แท็บ Past ของ AI Access" loading="lazy"></figure>
+</div>
+
+<h2 id="reviews-data">Data Access</h2>
+<p>หน้านี้มีไว้กำกับดูแล การอนุมัติคำขอแชร์ข้อมูลเป็นของ team เจ้าของข้อมูล ซึ่งทำบนหน้าของ app ตัวเอง ที่นี่ admin ดูทุก grant และถอนได้ถ้าเห็นว่าผิด เมนูนี้ขึ้นเมื่อ store เคยมีการแชร์ข้อมูลอย่างน้อยครั้งหนึ่ง</p>
+<figure class="shot"><img src="img/reviews/data-pending.webp" width="930" height="600" alt="แท็บ Pending ของ Data Access สองคำขอ" loading="lazy"></figure>
+<ul>
+<li>แต่ละการ์ดคือ "app ที่ขอ → app เจ้าของข้อมูล" พร้อมสถานะ ผู้ขอ ตารางและสิทธิ์ (read) และเหตุผลของผู้ขอ</li>
+<li><span class="ui">Pending</span> ขึ้น "Awaiting the data owner's decision on their app's page." ไม่มีปุ่มให้กดที่นี่</li>
+<li><span class="ui">Active</span> มีปุ่ม <span class="ui">Revoke</span> (ยืนยันใน <span class="ui">Revoke access?</span>) และบอกว่าใช้ล่าสุดเมื่อไร</li>
+<li><span class="ui">Past</span> แสดงประวัติ ไม่มีปุ่ม เมื่อรายการเยอะจะมีช่องค้นหา <span class="ui">Search apps, tables, people…</span></li>
+</ul>
+<figure class="shot"><img src="img/reviews/data-active.webp" width="930" height="600" alt="แท็บ Active ของ Data Access พร้อมปุ่ม Revoke" loading="lazy"></figure>
+
+<h2 id="reviews-bugs">Bug Reports</h2>
+<p>หน้า <span class="ui">Reports</span> รวม defect ของ platform ที่ assistant ของ builder ยื่นเข้ามา เป็นคิวของทั้ง store</p>
+<figure class="shot"><img src="img/reviews/bugs-list.webp" width="930" height="820" alt="หน้า Reports พร้อมแถบ area และการ์ดรายงาน" loading="lazy"></figure>
+<ul>
+<li><span class="ui">Queue</span> / <span class="ui">Dismissed</span> สลับระหว่างคิวกับที่ dismiss แล้ว, <span class="ui">Download all (N)</span> ดาวน์โหลดทั้งหมด</li>
+<li>แถบ area (<span class="ui">All</span>, api, lib, rule, validator, cli ฯลฯ) กรองตามส่วนที่มีปัญหา แสดงเฉพาะที่มีรายงาน</li>
+<li>แต่ละรายงานมีปุ่มคัดลอก, <span class="ui">Download</span>, <span class="ui">Answer</span> (เมื่อ store ตั้ง email ไว้) และ <span class="ui">Dismiss</span> บรรทัดเล็กบอก app ผู้ยื่น version ของ kit คำสั่ง และเวลา</li>
+</ul>
+<h3 id="reviews-answer">ตอบรายงาน</h3>
+<ol class="steps">
+<li><b>กด <span class="ui">Download</span></b> นำรายงานไปตรวจกับ coding agent ของคุณ แล้วเขียนคำตอบเป็น Markdown</li>
+<li><b>กด <span class="ui">Answer</span></b> เลือก <span class="ui">What did you find?</span> แล้วกด <span class="ui">Choose Markdown file</span> หรือพิมพ์ใน <span class="ui">Your note</span> (มี Preview) แล้วกด <span class="ui">Send answer</span>
+<figure class="shot"><img src="img/reviews/bugs-answer.webp" width="736" height="639" alt="หน้าต่าง Answer this report" loading="lazy"></figure></li>
+</ol>
+<div class="tw"><table><thead><tr><th>ตัวเลือกใน What did you find?</th><th>ความหมายต่อ builder</th></tr></thead><tbody>
+<tr><td>Fixed on the platform</td><td>แก้ที่ store แล้ว app ไม่ต้องเปลี่ยน</td></tr>
+<tr><td>Fixed — and your app needs a change</td><td>แก้ที่ store แล้ว แต่ app ยังต้องแก้หนึ่งขั้น</td></tr>
+<tr><td>Confirmed — fix on the way</td><td>ยืนยันว่าเป็นปัญหาของ store กำลังแก้</td></tr>
+<tr><td>Needs a change in your app</td><td>ต้องแก้ที่ app</td></tr>
+<tr><td>Working as intended</td><td>ไม่ต้องทำอะไร</td></tr>
+</tbody></table></div>
+<div class="note"><b>คำตอบไม่ถูกเก็บใน console</b> email ส่งถึง builder ของ app และผู้ยื่น พร้อมไฟล์ .md แนบ console ไม่เก็บสำเนา มีเพียงบันทึกใน Store Activity ว่าส่งแล้ว และการตอบไม่ปิดรายงาน ต้องกด <span class="ui">Dismiss</span> แยก</div>
+<h3 id="reviews-dismiss">Dismiss และกู้คืน</h3>
+<p>กด <span class="ui">Dismiss</span> แล้วยืนยันใน <span class="ui">Dismiss this report?</span> รายงานย้ายไปแท็บ <span class="ui">Dismissed</span> ซึ่งกด <span class="ui">Restore</span> คืนได้</p>
+<figure class="shot"><img src="img/reviews/bugs-dismiss.webp" width="456" height="240" alt="หน้าต่าง Dismiss this report?" loading="lazy"></figure>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#members"><small>← ก่อนหน้า</small>Members</a><a class="nx" href="#settings"><small>ถัดไป →</small>Store Settings</a></nav></article>

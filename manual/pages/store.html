@@ -1,0 +1,169 @@
+<article class="page" data-page="store" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>ใช้งาน Store</span></nav><h1 tabindex="-1">Store</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="store-tour">หน้า Store</h2>
+<div class="tags"><span class="path">appstore.company.co.th</span><span class="role u">user</span><span class="role b">builder</span><span class="role a">admin</span></div>
+<p class="lede">หลัง sign in หน้าแรกที่เห็นคือ Store ซึ่งรวม app ที่เพื่อนร่วมงานสร้างและคุณมีสิทธิ์เปิด ค้นหา กรองตามหมวด ปักหมุด app ที่ใช้บ่อย แล้วกด card เพื่อเปิด app</p>
+<p>ครั้งแรกที่เปิด Store จะเห็นหัวใหญ่ <span class="ui">Everyone builds. Everyone uses.</span> / <span class="ui">Apps built by the team, for the team.</span> ครั้งต่อไปหัวจะย่อเหลือบรรทัดเดียว เพื่อให้เห็น app ได้เร็วขึ้น</p>
+<figure class="shot"><img width="1280" height="800" src="img/store/tour.webp" alt="หน้า Store ของ somchai กรอบหมายเลข 1 ล้อมตัวเลือก team หมายเลข 2 ล้อมช่อง search หมายเลข 3 ล้อมแถบหมวด หมายเลข 4 ล้อมส่วน Recently used หมายเลข 5 ล้อมส่วน Featured หมายเลข 6 ล้อมจำนวน app และตัวเลือกการเรียง หมายเลข 7 ล้อมปุ่ม Store Console หมายเลข 8 ล้อมปุ่มเปลี่ยนธีม หมายเลข 9 ล้อม email ของผู้ใช้" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>ตัวเลือก team</b>: เลือกว่าจะดู app ของ team ไหน (<a href="#store.store-team">สลับ team</a>)</li>
+  <li><span class="n">2</span> <b>ช่อง search</b>: <span class="ui">Search apps, owners…</span> (<a href="#store.store-search">ค้นหา app</a>)</li>
+  <li><span class="n">3</span> <b>แถบหมวด</b>: <span class="ui">All</span>, <span class="ui">Built by me</span> และหมวดของ team (<a href="#store.store-category">กรองตามหมวด</a>)</li>
+  <li><span class="n">4</span> <b><span class="ui">Recently used</span></b>: app ที่คุณเพิ่งเปิด (<a href="#store.store-recent">Recently used</a>)</li>
+  <li><span class="n">5</span> <b><span class="ui">Featured</span></b>: app ที่ admin เลือกแนะนำ (<a href="#store.store-featured">Featured</a>)</li>
+  <li><span class="n">6</span> <b>จำนวน app และการเรียง</b> (<a href="#store.store-sort">เรียง app</a>)</li>
+  <li><span class="n">7</span> <b><span class="ui">Store</span> | <span class="ui">Console</span></b>: สลับไปหน้าทำงานของ builder และ admin</li>
+  <li><span class="n">8</span> <b>◐</b>: สลับธีมสว่างและมืด</li>
+  <li><span class="n">9</span> <b>email ของคุณ</b>: menu ที่มี <span class="ui">My Account</span> และ <span class="ui">Sign out</span></li>
+</ol>
+
+<h3 id="store-header">แถบด้านบน</h3>
+<figure class="shot"><img width="800" height="70" src="img/store/header.webp" alt="แถบด้านบนของ Store กรอบหมายเลข 1 ล้อมปุ่ม Store Console หมายเลข 2 ล้อมปุ่มเปลี่ยนธีม หมายเลข 3 ล้อม email somchai@company.co.th" loading="lazy">
+  <figcaption><span class="n">1</span> Store | Console <span class="n">2</span> เปลี่ยนธีม <span class="n">3</span> menu ของคุณ</figcaption></figure>
+<ul>
+  <li>menu email มี <span class="ui">My Account</span> (ดูบท <a href="#account">My Account</a>) และ <span class="ui">Sign out</span> (ดู<a href="#signin.signin-signout">Sign out</a>) admin มีป้าย <span class="ui">ADMIN</span> ต่อท้าย email</li>
+  <li>external user ไม่มีปุ่ม <span class="ui">Store</span> | <span class="ui">Console</span> และไม่มี <span class="ui">My Account</span></li>
+</ul>
+<div class="note"><b>ป้ายประกาศด้านบน</b><p>ถ้า admin ปิดการส่ง app ชั่วคราว Store แสดง <span class="ui">Publishing is paused — new apps and new versions can’t be submitted. Live apps keep working.</span> ถ้าปิดการสร้าง app ใหม่ จะแสดง <span class="ui">New app creation is turned off — you can still update existing apps.</span> app ที่ live อยู่ยังเปิดใช้ได้ตามปกติ</p></div>
+
+<h2 id="store-team">สลับ team</h2>
+<div class="tags"><span class="role u">user</span></div>
+<p>ตัวเลือก team แสดงเมื่อคุณมี app ให้เปิดได้มากกว่าหนึ่ง team แต่ละ team แสดงเฉพาะ app ที่อยู่ใน team นั้น ไม่รวม app ของ team ย่อยด้านล่าง ครั้งแรก Store เปิด team ของคุณเอง (หรือ <span class="ui">Global</span>) และจำ team ที่เลือกล่าสุดไว้ใน browser</p>
+<ol class="steps">
+  <li><b>กดตัวเลือก team</b> ที่ซ้ายของช่อง search
+    <figure class="shot"><img width="760" height="140" src="img/store/team-01-open.webp" alt="ส่วนบนของ Store ส่วนอื่นถูกหรี่ลง กรอบหมายเลข 1 ล้อมตัวเลือก team ที่แสดง Finance" loading="lazy">
+      <figcaption><span class="n">1</span> ตัวเลือก team</figcaption></figure></li>
+  <li><b>เลือก team</b> รายการแสดงเป็นต้นไม้ team ที่ไม่มี app ให้คุณจะไม่อยู่ในรายการ team แม่ที่แสดงเป็นหัวข้ออาจเลือกไม่ได้
+    <figure class="shot"><img width="620" height="330" src="img/store/team-02-pick.webp" alt="รายการ team แบบต้นไม้ Global, Finance, Payroll, Operations, Facilities, Bangkok Office กรอบหมายเลข 2 ล้อม Operations" loading="lazy">
+      <figcaption><span class="n">2</span> เลือก Operations</figcaption></figure></li>
+  <li><b>Store แสดง app ของ team นั้น</b> แถบหมวดเปลี่ยนเป็นหมวดของ team ที่เลือก
+    <figure class="shot"><img width="1240" height="470" src="img/store/team-03-result.webp" alt="Store หลังเลือก Operations กรอบหมายเลข 3 ล้อมตัวเลือก team ที่แสดง Operations หมายเลข 4 ล้อมแถบหมวด All, Built by me, Ops หมายเลข 5 ล้อมหัว All apps ที่มี Asset Log" loading="lazy">
+      <figcaption><span class="n">3</span> team ที่เลือก <span class="n">4</span> หมวดของ team <span class="n">5</span> app ของ team</figcaption></figure></li>
+</ol>
+
+<h2 id="store-search">ค้นหา app</h2>
+<div class="tags"><span class="role u">user</span></div>
+<p>พิมพ์ในช่อง <span class="ui">Search apps, owners…</span> Store กรองทันทีขณะพิมพ์ โดยค้นจากชื่อ app, คำอธิบาย, ชื่อและ email ของ owner ภายใน team ที่เลือกอยู่</p>
+<figure class="shot"><img width="1240" height="422" src="img/store/search.webp" alt="ช่อง search มีคำว่า asset กรอบหมายเลข 1 ล้อมช่อง search กรอบหมายเลข 2 ล้อมจำนวน app ที่พบ" loading="lazy">
+  <figcaption><span class="n">1</span> คำค้น <span class="n">2</span> จำนวนที่พบ</figcaption></figure>
+<p>ถ้าไม่พบ จะเห็น <span class="ui">No apps match “…”.</span> Store อาจเสนอชื่อที่ใกล้เคียง (<span class="ui">Did you mean …?</span>) กดชื่อนั้นเพื่อค้นใหม่ หรือกด <span class="ui">Clear the search</span> เพื่อล้างคำค้น ถ้าคำค้นตรงกับ app ในหมวดอื่น จะมีปุ่ม <span class="ui">Search all apps (N)</span></p>
+<figure class="shot"><img width="620" height="200" src="img/store/search-none.webp" alt="ข้อความ No apps match สำหรับคำค้น expens trackr กรอบหมายเลข 1 ล้อมชื่อที่เสนอ Expense Tracker กรอบหมายเลข 2 ล้อม link Clear the search" loading="lazy">
+  <figcaption><span class="n">1</span> ชื่อที่ใกล้เคียง <span class="n">2</span> Clear the search</figcaption></figure>
+
+<h2 id="store-category">กรองตามหมวด</h2>
+<div class="tags"><span class="role u">user</span></div>
+<p>กดหมวดในแถบใต้ช่อง search เพื่อดูเฉพาะ app ในหมวดนั้น หัวรายการเปลี่ยนเป็นชื่อหมวด กด <span class="ui">All</span> เพื่อกลับไปดูทั้งหมด หมวดที่แสดงเป็นหมวดของ team ที่เลือก และจะกลับเป็น <span class="ui">All</span> เมื่อสลับ team</p>
+<figure class="shot"><img width="1240" height="400" src="img/store/category.webp" alt="Store ที่เลือกหมวด Budgeting กรอบหมายเลข 1 ล้อมปุ่ม Budgeting กรอบหมายเลข 2 ล้อมหัวรายการ Budgeting" loading="lazy">
+  <figcaption><span class="n">1</span> หมวด <span class="n">2</span> หัวรายการเป็นชื่อหมวด</figcaption></figure>
+
+<h3 id="store-mine">Built by me</h3>
+<p>ถ้าคุณเป็น builder ของ app ใดที่อยู่ใน Store จะมีปุ่ม <span class="ui">Built by me</span> แสดงเฉพาะ app ที่คุณสร้างหรือร่วมสร้าง ตัวกรองนี้ยังเลือกค้างไว้เมื่อสลับ team</p>
+<figure class="shot"><img width="1240" height="380" src="img/store/built-by-me.webp" alt="Store ที่เลือก Built by me กรอบหมายเลข 1 ล้อมปุ่ม Built by me กรอบหมายเลข 2 ล้อม card Expense Tracker" loading="lazy">
+  <figcaption><span class="n">1</span> Built by me <span class="n">2</span> app ของคุณ</figcaption></figure>
+<p>ถ้า team ที่เลือกไม่มี app ของคุณ จะเห็น <span class="ui">None of your apps are in …</span> พร้อมชื่อ team</p>
+<figure class="shot"><img width="1240" height="300" src="img/store/built-by-me-none.webp" alt="ข้อความ None of your apps are in Operations. เมื่อเลือก Built by me ใน team Operations" loading="lazy">
+  <figcaption>ไม่มี app ของคุณใน team นี้</figcaption></figure>
+
+<h2 id="store-sections">ส่วนต่าง ๆ ของหน้า</h2>
+
+<h3 id="store-recent">Recently used</h3>
+<p>แสดง app ที่คุณเปิดล่าสุดได้ถึง 6 ตัว นับการเปิดจากทุกเครื่องที่คุณ sign in พร้อมเวลา เช่น <span class="ui">just now</span>, <span class="ui">Today</span>, <span class="ui">Yesterday</span> app ที่ปักหมุดแล้วจะไม่ซ้ำในส่วนนี้ ชี้เมาส์ที่ tile จะเห็นดาว ☆ สำหรับปักหมุด</p>
+<figure class="shot"><img width="600" height="146" src="img/store/recent-pin.webp" alt="ส่วน Recently used มี tile WFH Planner เวลา Today กรอบหมายเลข 1 ล้อมดาวปักหมุดที่ขึ้นเมื่อชี้เมาส์" loading="lazy">
+  <figcaption><span class="n">1</span> ดาวปักหมุด</figcaption></figure>
+
+<h3 id="store-featured">Featured</h3>
+<p>app ที่ admin เลือกแนะนำ แสดงเป็น card สีขนาดใหญ่พร้อมคำโปรย ชื่อ owner และจำนวนผู้ใช้ เลื่อนดูได้ด้วยปุ่ม ‹ › การลาก หรือปัดบนมือถือ app ที่คุณยังไม่เคยเปิดจะขึ้นก่อน เมื่อเลือกหมวด ส่วนนี้จะแสดงเมื่อหมวดนั้นมี app แนะนำตั้งแต่ 3 ตัว (ดูภาพรวมที่<a href="#store.store-tour">หน้า Store</a> หมายเลข 5)</p>
+
+<h3 id="store-shelves">ชั้น app อัตโนมัติ</h3>
+<p>เมื่อ team มี app มาก (ตั้งแต่ 12 ตัว) Store จัดชั้นให้เองเหนือรายการ เช่น <span class="ui">Trending now</span>, <span class="ui">New apps</span> และ <span class="ui">Popular you haven't tried</span> app หนึ่งตัวอยู่ได้ชั้นเดียว</p>
+<figure class="shot"><img width="1280" height="600" src="img/store/shelves.webp" alt="Store ที่มี app จำนวนมาก แถวบนเป็น app ที่มีป้าย Trending กรอบหมายเลข 1 ล้อมหัวชั้น New apps กรอบหมายเลข 2 ล้อมหัวชั้น Popular you haven't tried" loading="lazy">
+  <figcaption><span class="n">1</span> New apps <span class="n">2</span> Popular you haven't tried (ภาพจาก store ตัวอย่างที่มี app 60 ตัว)</figcaption></figure>
+
+<h3 id="store-sort">เรียง app</h3>
+<p>รายการ <span class="ui">All apps</span> (หรือชื่อหมวด) มีจำนวน app และตัวเลือกการเรียงที่มุมขวา Store จำการเลือกไว้ใน browser</p>
+<figure class="shot"><img width="500" height="260" src="img/store/sort.webp" alt="ตัวเลือกการเรียงที่เปิดอยู่ มี For you, Most used, Newest, A–Z กรอบหมายเลข 1 ล้อมตัวเลือก" loading="lazy">
+  <figcaption><span class="n">1</span> ตัวเลือกการเรียง</figcaption></figure>
+<dl class="gl">
+  <dt><span class="ui">For you</span></dt><dd>เรียงให้ตามการใช้งานของคุณ (ค่าเริ่มต้น)</dd>
+  <dt><span class="ui">Most used</span></dt><dd>app ที่มีคนใช้มากขึ้นก่อน</dd>
+  <dt><span class="ui">Newest</span></dt><dd>app ที่ขึ้น Store ล่าสุดขึ้นก่อน</dd>
+  <dt><span class="ui">A–Z</span></dt><dd>ตามชื่อ</dd>
+</dl>
+
+<h2 id="store-card">Card ของ app</h2>
+<p>แต่ละ card แสดงไอคอน ชื่อ คำอธิบายสั้น ชื่อ owner จำนวนผู้ใช้ และป้าย (ถ้ามี)</p>
+<figure class="shot"><img width="496" height="202" src="img/store/card.webp" alt="card ของ Lunch Vote กรอบหมายเลข 1 ล้อมดาวปักหมุด หมายเลข 2 ล้อมชื่อ owner Ploy Srisuk หมายเลข 3 ล้อม 33 users หมายเลข 4 ล้อมป้าย Trending" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>ดาวปักหมุด</b> (<a href="#store.store-pin">ปักหมุด app</a>)</li>
+  <li><span class="n">2</span> <b>owner</b>: คนที่สร้าง app</li>
+  <li><span class="n">3</span> <b>จำนวนผู้ใช้</b></li>
+  <li><span class="n">4</span> <b>ป้าย</b>: ดูตารางด้านล่าง</li>
+</ol>
+<div class="tw"><table>
+  <thead><tr><th>ป้าย</th><th>ความหมาย</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Trending</span></td><td>มีคนเปิดมากใน 30 วันล่าสุด (อย่างน้อย 5 ครั้ง และอยู่กลุ่มบนสุดของ app ที่คุณเห็น)</td></tr>
+    <tr><td><span class="ui">New</span></td><td>เพิ่งขึ้น Store ภายใน 14 วัน</td></tr>
+    <tr><td><span class="ui">Updated</span></td><td>มี version ใหม่ขึ้น live ภายใน 14 วัน</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="store-pin">ปักหมุด app</h3>
+<ol class="steps">
+  <li><b>กดดาว ☆</b> ที่มุมขวาบนของ card (ชื่อปุ่ม <span class="ui">Pin</span>)
+    <figure class="shot"><img width="436" height="192" src="img/store/pin-01-star.webp" alt="card ของ app ส่วนอื่นถูกหรี่ลง กรอบหมายเลข 1 ล้อมดาวปักหมุด" loading="lazy">
+      <figcaption><span class="n">1</span> ดาว Pin</figcaption></figure></li>
+  <li><b>app ขึ้นไปอยู่ในส่วน <span class="ui">Pinned</span></b> ด้านบน ดาวเปลี่ยนเป็น ★
+    <figure class="shot"><img width="900" height="222" src="img/store/pin-02-pinned.webp" alt="กรอบหมายเลข 2 ล้อมหัว Pinned กรอบหมายเลข 3 ล้อมดาวทึบบน app ที่ปักหมุด" loading="lazy">
+      <figcaption><span class="n">2</span> ส่วน Pinned <span class="n">3</span> ดาวทึบ</figcaption></figure></li>
+</ol>
+<p>กด ★ อีกครั้ง (<span class="ui">Unpin</span>) เพื่อเอาออก ถ้าปักหมุดหลายตัว ลาก tile เพื่อเรียงลำดับได้ การปักหมุดเก็บไว้ใน browser นี้ เครื่องอื่นจะไม่เห็น</p>
+
+<h2 id="store-open">เปิด app</h2>
+<div class="tags"><span class="role u">user</span></div>
+<ol class="steps">
+  <li><b>กด card ของ app</b> ที่ใดก็ได้ ยกเว้นดาว
+    <figure class="shot"><img width="900" height="222" src="img/store/open-01-card.webp" alt="รายการ All apps ส่วนอื่นถูกหรี่ลง กรอบหมายเลข 1 ล้อม card Expense Tracker" loading="lazy">
+      <figcaption><span class="n">1</span> card ของ app</figcaption></figure></li>
+  <li><b>app เปิดในแท็บใหม่</b> ที่ <code>apps.company.co.th/&lt;ชื่อ app&gt;/</code> แท็บ Store ยังเปิดอยู่ คัดลอก link นี้ส่งให้เพื่อนได้ คนที่มีสิทธิ์จะเปิดได้ทันที</li>
+</ol>
+<p>app บางตัวแสดงแถบด้านบนของ store ซึ่งมี logo ชื่อ app ปุ่มเปลี่ยนธีม และ menu email</p>
+<figure class="shot"><img width="1280" height="120" src="img/store/app-bar.webp" alt="แถบด้านบนใน app Expense Tracker กรอบหมายเลข 1 ล้อม logo AEGIS หมายเลข 2 ล้อมชื่อ Expense Tracker หมายเลข 3 ล้อมปุ่มเปลี่ยนธีม หมายเลข 4 ล้อม email somchai@company.co.th" loading="lazy">
+  <figcaption><span class="n">1</span> logo <span class="n">2</span> ชื่อ app <span class="n">3</span> เปลี่ยนธีม <span class="n">4</span> menu email</figcaption></figure>
+<figure class="shot"><img width="560" height="240" src="img/store/app-menu.webp" alt="menu email ในแถบของ app ที่เปิดอยู่ กรอบหมายเลข 1 ล้อม All apps กรอบหมายเลข 2 ล้อม Sign out" loading="lazy">
+  <figcaption><span class="n">1</span> All apps กลับไป Store <span class="n">2</span> Sign out</figcaption></figure>
+
+<h3 id="store-open-errors">เปิด app ไม่ได้</h3>
+<div class="tw"><table>
+  <thead><tr><th>สิ่งที่เห็น</th><th>สาเหตุ</th></tr></thead>
+  <tbody>
+    <tr><td><b>403</b> <span class="ui">You don't have access to this app.</span></td><td>app ไม่ได้เปิดให้คุณ ถามสิทธิ์จาก owner ของ app</td></tr>
+    <tr><td><b>404</b> <span class="ui">App not found.</span></td><td>link ผิด หรือ app ยังไม่ live, ถูกปิด หรือถูกลบ</td></tr>
+  </tbody>
+</table></div>
+<figure class="shot"><img width="1280" height="420" src="img/store/err-403.webp" alt="หน้า 403 ข้อความ You don't have access to this app. และ link Back to the store" loading="lazy">
+  <figcaption>ไม่มีสิทธิ์เปิด app</figcaption></figure>
+<figure class="shot"><img width="1280" height="420" src="img/store/err-404.webp" alt="หน้า 404 ข้อความ App not found. กรอบหมายเลข 1 ล้อม link Back to the store" loading="lazy">
+  <figcaption><span class="n">1</span> Back to the store</figcaption></figure>
+
+<h2 id="store-staging">ทดสอบ app บน Staging (tester)</h2>
+<div class="tags"><span class="role u">tester</span><span class="role b">builder</span></div>
+<p>builder เพิ่มพนักงานเป็น tester ของ app ได้ (external user เป็น tester ไม่ได้) เมื่อมี version ใหม่บน Staging tester ได้ email หัวข้อ <span class="ui">Ready to test — “…”</span> app ที่ทดสอบไม่แสดงใน Store และไม่แสดงใน Console ของ tester ให้เปิดจาก email</p>
+<ol class="steps">
+  <li><b>เปิด email <span class="ui">“…” is ready for you to test</span></b></li>
+  <li><b>กด <span class="ui">Open the staging preview</span></b> app เปิดที่ <code>apps-staging.company.co.th</code> ถ้ายังไม่ได้ sign in ให้ sign in ก่อน</li>
+  <li><b>ลองใช้ app</b> มุมซ้ายล่างมีป้าย <span class="ui">STAGING</span> สีส้ม บอกว่านี่เป็น version ทดสอบ
+    <figure class="shot"><img width="560" height="160" src="img/store/staging-badge.webp" alt="มุมซ้ายล่างของ app บน Staging กรอบหมายเลข 1 ล้อมป้าย STAGING สีส้ม" loading="lazy">
+      <figcaption><span class="n">1</span> ป้าย STAGING</figcaption></figure></li>
+  <li><b>ส่งความเห็นให้ builder</b> ทางช่องทางที่ทีมใช้</li>
+</ol>
+<div class="note"><b>Staging ไม่กระทบของจริง</b><p>ข้อมูลบน Staging แยกจาก app ที่ live สิ่งที่ทำระหว่างทดสอบไม่กระทบข้อมูลจริง และไม่นับในสถิติผู้ใช้ คนที่ไม่ได้เป็น tester, builder หรือ admin จะเห็น <b>403</b> <span class="ui">You don't have access to this app.</span></p></div>
+
+<h2 id="store-phone">ใช้บนมือถือ</h2>
+<p>บนจอแคบ ตัวเลือก team ย้ายไปอยู่มุมขวาบน ส่วนปุ่ม <span class="ui">Store</span> | <span class="ui">Console</span>, ปุ่มเปลี่ยนธีม และ menu ของคุณย้ายไปอยู่ใน drawer ที่เปิดด้วยปุ่มสามขีดมุมซ้ายบน</p>
+<figure class="shot"><img width="390" height="700" src="img/store/phone-store.webp" alt="Store บนจอมือถือ กรอบหมายเลข 1 ล้อมปุ่มสามขีด กรอบหมายเลข 2 ล้อมตัวเลือก team Finance" loading="lazy">
+  <figcaption><span class="n">1</span> เปิด drawer <span class="n">2</span> ตัวเลือก team</figcaption></figure>
+<figure class="shot"><img width="390" height="844" src="img/store/phone-menu.webp" alt="drawer บนมือถือ กรอบหมายเลข 1 ล้อมปุ่ม Store Console และปุ่มเปลี่ยนธีม กรอบหมายเลข 2 ล้อมกลุ่ม ACCOUNT ที่มี email, My Account และ Sign out" loading="lazy">
+  <figcaption><span class="n">1</span> Store | Console และธีม <span class="n">2</span> Account</figcaption></figure>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#signin"><small>← ก่อนหน้า</small>Sign in</a><a class="nx" href="#account"><small>ถัดไป →</small>My Account</a></nav></article>

@@ -1,0 +1,74 @@
+<article class="page" data-page="activity" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Admin</span></nav><h1 tabindex="-1">Store Activity และ Privacy</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="activity-log">Store Activity: ใครเปลี่ยนอะไร เมื่อไร</h2>
+<div class="tags"><span class="path">Console <i>›</i> Store Activity</span><span class="role a">admin</span><span class="perm">Store activity</span></div>
+<p class="lede">บทนี้สำหรับ admin ที่ต้องตรวจย้อนหลัง หน้า <span class="ui">Store activity</span> บันทึกทุกการเปลี่ยนแปลงที่คนทำใน store เช่น การอนุมัติ สิทธิ์ การตั้งค่า และ App Patches เก็บไว้ 730 วัน อ่านอย่างเดียว แก้หรือลบไม่ได้ ส่วนหน้า <span class="ui">Privacy</span> บอกว่าแต่ละ app เก็บข้อมูลส่วนบุคคลอะไรบ้าง ตามที่ builder ประกาศไว้</p>
+<figure class="shot"><img width="1280" height="800" src="img/activity/tour.webp" alt="หน้า Store activity เมนู Store Activity ทางซ้ายถูกกรอบหมายเลข 1 ช่องค้นหาและตัวเลือก All teams ถูกกรอบหมายเลข 2 แถบ Everything, Settings, Credentials, App patches ถูกกรอบหมายเลข 3 และปุ่ม Export CSV ถูกกรอบหมายเลข 4" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>Store Activity</b> ในเมนู Admin</li>
+  <li><span class="n">2</span> <b>ช่อง <span class="ui">Search by person, app or what changed…</span></b> (แสดงเมื่อมีอย่างน้อย 3 รายการ) และตัวเลือก team (<span class="ui">All teams</span>) เมื่อ store มีหลาย team</li>
+  <li><span class="n">3</span> <b>แถบเรื่อง</b>: <span class="ui">Everything</span>, <span class="ui">Apps</span>, <span class="ui">Access</span>, <span class="ui">Settings</span>, <span class="ui">Credentials</span>, <span class="ui">Services</span>, <span class="ui">App patches</span> แสดงเฉพาะแถบที่มีรายการ พร้อมจำนวน</li>
+  <li><span class="n">4</span> <b><span class="ui">Export CSV</span></b> ส่งออกเป็น file</li>
+</ol>
+<p>แต่ละรายการมีประโยคบอกสิ่งที่เปลี่ยน ทางขวาคือผู้ทำ (ถ้าทำในนามของ admin role จะมีชื่อ role กำกับ, งานที่ระบบทำเองแสดงเป็น <em>automatic</em>) และวันเวลา บรรทัดที่สองแสดงค่าเดิม → ค่าใหม่ เมื่อมี รายการเรียงใหม่สุดก่อน และแบ่งหน้า</p>
+
+<h3 id="activity-filter">กรองตามเรื่อง</h3>
+<ol class="steps">
+  <li><b>กดแถบ</b> เช่น <span class="ui">Settings</span> เพื่อดูเฉพาะการเปลี่ยนการตั้งค่า
+    <figure class="shot"><img width="932" height="280" src="img/activity/area-settings.webp" alt="แถบ Settings 30 ถูกเลือก รายการเปลี่ยนการตั้งค่า เช่น Changed what is approved without an admin reading it และ Blocked api.line.me on the CSP allow list พร้อมบรรทัดค่าเดิม → ค่าใหม่" loading="lazy"></figure></li>
+</ol>
+
+<h3 id="activity-search">ค้นหา</h3>
+<ol class="steps">
+  <li><b>พิมพ์ในช่องค้นหา</b> ชื่อคน, app หรือคำที่เปลี่ยน ผลและจำนวนในแถบเปลี่ยนตาม ถ้าไม่พบ หน้าแสดง <span class="ui">Nothing matches that.</span> กด ✕ ในช่องเพื่อล้าง
+    <figure class="shot"><img width="950" height="230" src="img/activity/search.webp" alt="ช่องค้นหามีคำ store name ถูกกรอบหมายเลข 1 ผลหนึ่งรายการ Changed the store name to AEGIS Store พร้อมบรรทัด AEGIS → AEGIS Store ถูกกรอบหมายเลข 2" loading="lazy"><figcaption><span class="n">1</span> คำค้น <span class="n">2</span> ค่าเดิม → ค่าใหม่</figcaption></figure></li>
+</ol>
+<p>การค้นหาครอบคลุมรายการล่าสุดจำนวนหนึ่ง ถ้ามีมากกว่านั้น หน้าแสดง <span class="ui">Showing the most recent … changes.</span> ให้ค้นให้แคบลง หรือ export ช่วงวันที่เพื่อได้ทุกรายการ</p>
+
+<h3 id="activity-export">Export CSV</h3>
+<ol class="steps">
+  <li><b>กด <span class="ui">Export CSV</span></b> ระบบเปิดหน้าต่าง <span class="ui">Export store activity</span></li>
+  <li><b>เลือกช่วงวันที่</b> ช่อง <span class="ui">From</span> เว้นว่าง = ตั้งแต่รายการเก่าสุดที่เก็บไว้ ช่อง <span class="ui">To</span> ค่าเริ่มต้นคือวันนี้ แล้วกด <span class="ui">Export</span>
+    <figure class="shot"><img width="520" height="348" src="img/activity/export.webp" alt="หน้าต่าง Export store activity ช่อง From ว่างถูกกรอบหมายเลข 1 ช่อง To เป็นวันนี้ถูกกรอบหมายเลข 2 และปุ่ม Export ถูกกรอบหมายเลข 3" loading="lazy"><figcaption><span class="n">1</span> From <span class="n">2</span> To <span class="n">3</span> ปุ่ม Export</figcaption></figure>
+    คำค้น แถบ และ team ที่เลือกอยู่ใช้กับการ export ด้วย ระบบ download file <code>store-activity-….csv</code> และแสดง <span class="ui">Exported N entries</span> คอลัมน์ใน file: when, who, role, what, app, version, area, action, target, before, after, ref</li>
+</ol>
+
+<h2 id="activity-privacy">Privacy: ข้อมูลส่วนบุคคลที่ app เก็บ</h2>
+<div class="tags"><span class="path">Console <i>›</i> Privacy</span><span class="role a">admin</span><span class="perm">Privacy</span></div>
+<p>ทะเบียนข้อมูลส่วนบุคคลของทั้ง store สร้างจากสิ่งที่ builder ประกาศไว้กับแต่ละ app ตอนส่ง version (ไม่ใช่ข้อมูลจริง ระบบไม่เปิดดูข้อมูลของ app) ใช้ตอบคำถามแบบ “app ไหนเก็บเลขบัตรประชาชนบ้าง” อ่านอย่างเดียว</p>
+<figure class="shot"><img width="1280" height="800" src="img/activity/privacy-tour.webp" alt="หน้า Privacy เมนู Privacy ถูกกรอบหมายเลข 1 แถบค้นหา ตัวเลือก team และปุ่ม Export CSV ถูกกรอบหมายเลข 2 ตัวเลขสรุปห้าช่องถูกกรอบหมายเลข 3 และตาราง By kind of personal data ถูกกรอบหมายเลข 4" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>Privacy</b> ในเมนู Admin</li>
+  <li><span class="n">2</span> <b>ช่องค้นหา</b> (ค้นชื่อ field, ประเภทข้อมูล หรือ app), ตัวเลือก team และ <span class="ui">Export CSV</span></li>
+  <li><span class="n">3</span> <b>ตัวเลขสรุป</b> กดแต่ละช่องเพื่อดูรายการ app: <span class="ui">keep personal data</span>, <span class="ui">keep sensitive data</span>, <span class="ui">keep high-risk data</span>, <span class="ui">have columns not declared</span>, <span class="ui">not declared yet</span></li>
+  <li><span class="n">4</span> <b><span class="ui">By kind of personal data</span></b> แต่ละประเภทข้อมูลพร้อมตัวอย่าง คอลัมน์ <span class="ui">Apps</span> = จำนวน app ที่ประกาศ คอลัมน์ <span class="ui">Possibly</span> = จำนวน app ที่ฐานข้อมูลมีคอลัมน์ที่ดูเหมือนข้อมูลประเภทนี้แต่ไม่ได้ประกาศ ใต้ตารางมี link <span class="ui">Keep no personal data</span> และ <span class="ui">Not declared yet</span></li>
+</ol>
+<div class="tw"><table class="wide">
+  <thead><tr><th>ป้าย</th><th>ความหมาย</th></tr></thead>
+  <tbody>
+    <tr><td><span class="st bad">Sensitive</span></td><td>ข้อมูลอ่อนไหวตาม PDPA เช่น สุขภาพ ต้องได้ความยินยอมชัดแจ้งและดูแลเข้มงวดกว่าปกติ</td></tr>
+    <tr><td><span class="st warn">High risk</span></td><td>ถ้ารั่วหรือถูกใช้ผิด กระทบตัวบุคคลโดยตรง เช่น ข้อมูลการเงิน เลขบัตรประชาชน laser ID</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="activity-privacy-kind">ดูรายละเอียดของข้อมูลแต่ละประเภท</h3>
+<ol class="steps">
+  <li><b>กดแถวในตาราง</b> เช่น <span class="ui">Government ID numbers</span> หน้าแสดงทุก app ที่ประกาศข้อมูลประเภทนี้ (ตาม version ล่าสุดที่ผ่านการอนุมัติ)
+    <figure class="shot"><img width="992" height="720" src="img/activity/privacy-kind.webp" alt="หน้า Government ID numbers ป้าย High risk แถว Expense Tracker มี field national ID และ laser ID ที่เก็บ ระยะเวลาเก็บ และเหตุผล ถูกกรอบหมายเลข 1 กล่อง Possibly keeping it แสดง Payroll Peek คอลัมน์ Payslips.national_id ถูกกรอบหมายเลข 2" loading="lazy"><figcaption><span class="n">1</span> สิ่งที่ app ประกาศ <span class="n">2</span> Possibly keeping it</figcaption></figure>
+    <ol class="callouts">
+      <li><span class="n">1</span> <b>แต่ละ app</b>: ชื่อ, team, สถานะ (<span class="ui">Live</span>, <span class="ui">Live · update on staging</span> หรือ <span class="ui">Staging only</span>), field ที่เก็บ, ที่เก็บ (<span class="ui">Kept in</span>), ระยะเวลาเก็บ (<span class="ui">Kept for</span>) และเหตุผล link <span class="ui">App privacy page ›</span> เปิดหน้าข้อมูลส่วนบุคคลของ app นั้น (แสดงเมื่อคุณเปิดหน้า app ได้)</li>
+      <li><span class="n">2</span> <b><span class="ui">Possibly keeping it</span></b> app ที่มีคอลัมน์ชื่อคล้ายข้อมูลประเภทนี้แต่ไม่ได้ประกาศ ชื่อคอลัมน์เป็นแค่ข้อสังเกต ไม่ใช่หลักฐาน ให้สอบถาม builder ของ app</li>
+    </ol></li>
+  <li><b>กด <span class="ui">← Privacy</span></b> เพื่อกลับหน้าสรุป</li>
+</ol>
+<p>ช่อง <span class="ui">not declared yet</span> คือ app ที่ builder ยังไม่ได้ประกาศเลย (ไม่ได้แปลว่าไม่เก็บข้อมูล) กดเพื่อดูรายการ app ที่ต้องตามให้ประกาศ</p>
+<figure class="shot"><img width="932" height="560" src="img/activity/privacy-undeclared.webp" alt="หน้า Apps not declared yet ตารางรายชื่อ app พร้อมสถานะและ link App privacy page" loading="lazy"></figure>
+
+<h3 id="activity-privacy-search">ค้นหาและ export</h3>
+<ol class="steps">
+  <li><b>พิมพ์คำค้น</b> เช่น <code>laser</code>, <code>passport</code> หรือชื่อ app ผลแสดงทุก app ที่มี field ตรงกัน คำที่ตรงเป็นตัวหนา คำค้นอยู่ใน URL ส่ง link ผลการค้นให้เพื่อนร่วมงานได้
+    <figure class="shot"><img width="950" height="242" src="img/activity/privacy-search.webp" alt="ช่องค้นหามีคำ laser ถูกกรอบหมายเลข 1 ผล Expense Tracker มี field laser ID เป็นตัวหนาถูกกรอบหมายเลข 2" loading="lazy"><figcaption><span class="n">1</span> คำค้น <span class="n">2</span> field ที่ตรง</figcaption></figure></li>
+  <li><b>กด <span class="ui">Export CSV</span></b> เพื่อ download สิ่งที่แสดงอยู่ (ตามหน้าที่เปิดและคำค้น) เป็น file <code>privacy-register….csv</code> แต่ละแถวคือ app + ประเภทข้อมูล พร้อม field, ที่เก็บ, เหตุผล, ระยะเวลาเก็บ, สถานะ และคอลัมน์ Basis ที่บอกว่า Declared หรือ Possibly การ export ถูกบันทึกใน Store Activity</li>
+</ol>
+<div class="note tip"><b>รายละเอียดของแต่ละ app</b><p>Builder ประกาศข้อมูลส่วนบุคคลทุกครั้งที่ส่ง app หน้าข้อมูลส่วนบุคคลของแต่ละ app อยู่ในหน้า app ของ console (ดู <a href="#admin-apps">จัดการ app</a>)</p></div>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#app-patches"><small>← ก่อนหน้า</small>App Patches</a><a class="nx" href="#integrations"><small>ถัดไป →</small>Integrations</a></nav></article>

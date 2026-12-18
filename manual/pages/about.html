@@ -1,0 +1,108 @@
+<article class="page" data-page="about" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Getting started</span></nav><h1 tabindex="-1">รู้จัก AEGIS</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="about-intro">AEGIS Store คืออะไร</h2>
+<p class="lede">AEGIS Store คือ app store ภายในของบริษัทคุณ สร้างบน AEGIS พนักงานที่ไม่ใช่ programmer สร้าง web app เล็ก ๆ ด้วย AI agent บนเครื่องของตัวเอง แล้วส่งขึ้น store ให้เพื่อนร่วมงานใช้ store ดูแลการ sign in, สิทธิ์การเปิด app, การตรวจ code และการเก็บข้อมูลให้ทั้งหมด ตัว app จึงไม่ต้องมีระบบ sign in ของตัวเอง</p>
+<p>Store มีสองส่วน สลับได้ที่ปุ่ม <span class="ui">Store</span> | <span class="ui">Console</span> มุมขวาบน</p>
+<ul>
+  <li><b><span class="ui">Store</span></b> หน้ารวม app สำหรับค้นและเปิดใช้ (ดูบท <a href="#store">Store</a>)</li>
+  <li><b><span class="ui">Console</span></b> ที่ทำงานของ builder (สร้างและส่ง app) และของ admin (อนุมัติ app, จัดการ member, ตั้งค่า store)</li>
+</ul>
+<p>App ที่ live แล้วเปิดที่ <code>apps.company.co.th</code> ส่วน version ทดสอบเปิดที่ <code>apps-staging.company.co.th</code> ตัว Store อยู่ที่ <code>appstore.company.co.th</code></p>
+<p>ในคู่มือนี้ <code>company.co.th</code> เป็นที่อยู่ตัวอย่าง ให้แทนด้วย domain ของบริษัทคุณ ถามที่อยู่จริงได้จาก admin ของ store</p>
+
+<h2 id="about-roles">Role ใน store</h2>
+<p>คนหนึ่งคนมีได้หลาย role พร้อมกัน เช่น admin ที่สร้าง app เองด้วย menu ที่เห็นใน console เปลี่ยนตาม role</p>
+<div class="cards">
+  <div class="card"><span class="role u">user</span><h3 id="about-role-user">เปิดใช้ app</h3><p>พนักงานของบริษัท ทุกคนที่เป็น member ของ store sign in ด้วยบัญชี Google <code>@company.co.th</code> แล้วค้นและเปิด app ที่ตัวเองมีสิทธิ์</p><a href="#store">ไปที่บท Store →</a></div>
+  <div class="card"><span class="role b">builder</span><h3 id="about-role-builder">สร้าง app</h3><p>สร้าง app ใน <span class="ui">Create App</span> พัฒนาบนเครื่องด้วย Builder Kit ส่ง version ไปทดสอบบน Staging แล้วขอ go-live app หนึ่งมี builder ได้หลายคน คนที่สร้างคือ owner</p></div>
+  <div class="card"><span class="role u">tester</span><h3 id="about-role-tester">ทดสอบ app</h3><p>พนักงานที่ builder เพิ่มเป็น tester เปิด version ทดสอบบน Staging ได้ก่อนขึ้น live ผ่าน link ใน email <span class="ui">Ready to test</span></p><a href="#store.store-staging">วิธีเปิด Staging →</a></div>
+  <div class="card"><span class="role a">admin</span><h3 id="about-role-admin">ดูแล store</h3><p>อนุมัติ app และคำขอใช้ service ต่าง ๆ จัดการ member และ team ตั้งค่า store และติดตามการใช้งาน admin เห็นป้าย <span class="ui">ADMIN</span> ข้าง email ที่มุมขวาบน</p><a href="#admin-overview">ไปที่บท admin →</a></div>
+  <div class="card"><span class="role a">approver</span><h3 id="about-role-approver">อนุมัติ go-live</h3><p>admin ที่ role ของตัวเองมี permission <span class="perm">Approve apps to go live</span> เป็นคนตัดสินคำขอ go-live ของ builder</p></div>
+  <div class="card"><span class="role s">super admin</span><h3 id="about-role-super">admin ที่ทำได้ทุกอย่าง</h3><p>admin ที่ไม่ได้ผูกกับ role ใด ได้ทุก permission และเห็นทุก menu ของ admin</p></div>
+  <div class="card"><span class="role u">external user</span><h3 id="about-role-external">คนนอกบริษัท</h3><p>คนที่ไม่มีบัญชี <code>@company.co.th</code> เช่น partner หรือลูกค้า admin เชิญด้วย email แล้ว sign in ด้วย email และ password เห็นเฉพาะ app ที่ builder เปิดให้คนนอกและใส่ชื่อไว้ สร้างหรือทดสอบ app ไม่ได้ และไม่เห็น <span class="ui">Console</span></p><a href="#signin.signin-external">วิธี sign in ของคนนอก →</a></div>
+</div>
+<div class="note"><b>role ของ admin</b><p>admin แต่ละคนถูกจำกัดได้ด้วย role ซึ่งเป็นชุด permission เช่น <span class="perm">Approve apps to go live</span>, <span class="perm">Manage members</span>, <span class="perm">Store settings</span> admin จะเห็นเฉพาะ menu ของ permission ที่มี ถ้าไม่เห็น menu ที่คู่มือกล่าวถึง แปลว่า role ของคุณไม่มี permission นั้น ให้ถาม super admin</p></div>
+
+<h2 id="lifecycle">App lifecycle</h2>
+
+<h3 id="about-steps">ขั้นตอนของ app</h3>
+<p>ทุก app ผ่านขั้นตอนเดียวกันตั้งแต่สร้างจนขึ้น live แต่ละขั้นมีป้าย status ใน <span class="ui">My Apps</span> และในหน้า app ของ builder</p>
+<div class="flow" role="list">
+  <div class="fs" role="listitem"><b>Draft</b><span>สร้าง app ใน console ยังไม่เคยส่ง version</span></div>
+  <div class="ar" aria-hidden="true">→</div>
+  <div class="fs" role="listitem"><b>Scanning</b><span>ส่ง version จาก Builder Kit store ตรวจ code อัตโนมัติ</span></div>
+  <div class="ar" aria-hidden="true">→</div>
+  <div class="fs hl" role="listitem"><b>Staging</b><span>ผ่านการตรวจ ลองกับข้อมูลทดสอบ เชิญ tester ได้</span></div>
+  <div class="ar" aria-hidden="true">→</div>
+  <div class="fs" role="listitem"><b>Go-live pending</b><span>builder ขอ go-live รอ admin พิจารณา</span></div>
+  <div class="ar" aria-hidden="true">→</div>
+  <div class="fs hl" role="listitem"><b>Live</b><span>app ขึ้น Store เปิดใช้ได้จริง</span></div>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>ป้าย</th><th>ความหมาย</th></tr></thead>
+  <tbody>
+    <tr><td><span class="st">Draft</span></td><td>สร้าง app แล้วแต่ยังไม่เคยส่ง version draft ที่ไม่ส่งเลยจะถูกลบเองหลัง 60 วัน ระหว่างนั้นจะเห็นคำเตือน <span class="ui">Unsubmitted — auto-deletes in N days. Submit to keep it.</span></td></tr>
+    <tr><td><span class="st info">Queued</span> / <span class="st info">Scanning</span></td><td>version ที่ส่งมารอคิวหรือกำลังถูกตรวจ code</td></tr>
+    <tr><td><span class="st bad">Scan failed</span></td><td>การตรวจพบปัญหาที่ต้องแก้ แก้กับ AI agent แล้วส่ง version ใหม่</td></tr>
+    <tr><td><span class="st warn">Staging</span></td><td>version ล่าสุดอยู่บน Staging พร้อมทดสอบและขอ go-live</td></tr>
+    <tr><td><span class="st warn">Go-live pending</span></td><td>ขอ go-live แล้ว รอ admin ตัดสิน</td></tr>
+    <tr><td><span class="st bad">Rejected</span></td><td>admin ไม่อนุมัติ หน้า app แสดงกล่อง <span class="ui">Changes requested</span> พร้อมหมายเหตุของ admin ให้แก้แล้วส่ง version ใหม่</td></tr>
+    <tr><td><span class="st ok">Live</span></td><td>app อยู่ใน Store</td></tr>
+    <tr><td><span class="st">Disabled</span></td><td>app ที่เคย live ถูกปิด ไม่แสดงใน Store และเปิดไม่ได้</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="about-stepper">แถบขั้นตอนในหน้า app</h3>
+<p>หน้า app ของ builder ใน console แสดงขั้นตอนเป็นแถบสี่ขั้น <span class="ui">Submitted</span> → <span class="ui">On staging</span> → <span class="ui">Go-live requested</span> → <span class="ui">Live</span> พร้อมปุ่มของขั้นที่ทำต่อได้</p>
+<figure class="shot"><img width="900" height="242" src="img/about/lifecycle-steps.webp" alt="กล่องขั้นตอนบนหน้า app Asset Log กรอบหมายเลข 1 ล้อมแถบสี่ขั้น Submitted, Update on staging, Go-live requested, Live โดยขั้นที่ 2 กำลังทำงาน กรอบหมายเลข 2 ล้อมปุ่ม Preview staging กรอบหมายเลข 3 ล้อมปุ่ม Request go-live for this update" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>แถบขั้นตอน</b>: ขั้นที่ผ่านแล้วมีเครื่องหมายถูก ขั้นปัจจุบันมีวงสีน้ำเงิน</li>
+  <li><span class="n">2</span> <b><span class="ui">Preview staging ↗</span></b>: เปิด version ทดสอบในแท็บใหม่</li>
+  <li><span class="n">3</span> <b><span class="ui">Request go-live →</span></b>: ส่งคำขอให้ admin อนุมัติ ถ้าเปลี่ยนใจก่อน admin ตัดสิน กด <span class="ui">Cancel request</span></li>
+</ol>
+
+<h3 id="about-updates">แก้ไข app ที่ live แล้ว</h3>
+<p>การแก้ไขทุกครั้งเริ่มจากส่ง version ใหม่ version ใหม่ที่ผ่านการตรวจไปอยู่ที่ Staging ก่อนเสมอ หน้า app มีป้าย <span class="st ok">Live</span> คู่กับ <span class="st warn">Update on staging</span> และแถบขั้นตอนเปลี่ยนเป็น <span class="ui">Update on staging</span> อย่างในภาพด้านบน ทุกคนใน Store ยังได้ version เดิมจนกว่า admin จะอนุมัติ version ใหม่ ถ้า version ใหม่มีปัญหา admin ย้อนกลับไป version ก่อนหน้าได้</p>
+<p>ใน Store app ที่เพิ่งได้ version ใหม่ภายใน 14 วันจะมีป้าย <span class="ui">Updated</span> บน card</p>
+
+<h3 id="about-envs">Staging กับ Live</h3>
+<p>ทุก app มีสอง environment แยกกัน</p>
+<div class="tw"><table>
+  <thead><tr><th>Environment</th><th>ใช้ทำอะไร</th><th>ใครเปิดได้</th></tr></thead>
+  <tbody>
+    <tr><td><b>Staging</b> (ทดสอบ)</td><td>ลอง version ล่าสุดที่ส่งมา ข้อมูลแยกจากของจริง สิ่งที่ทำบน Staging ไม่กระทบ app ที่ live มีป้าย <span class="ui">STAGING</span> สีส้มที่มุมซ้ายล่าง การเปิดบน Staging ไม่นับเป็นสถิติผู้ใช้</td><td>builder, tester ที่ builder เพิ่ม และ admin</td></tr>
+    <tr><td><b>Live</b> (ใช้งานจริง)</td><td>version ที่ admin อนุมัติแล้ว เก็บข้อมูลจริง</td><td>คนที่ app เปิดให้ ภายใน team ของ app รวมถึง builder ของ app และ admin</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="about-teams">Team</h2>
+<p>Store แบ่ง app และคนออกเป็น team ได้ team บนสุดคือ <span class="ui">Global</span> ใต้ <span class="ui">Global</span> ซ้อน team ได้อีกหลายชั้น เช่น Operations → Facilities → Bangkok Office</p>
+<ul>
+  <li><b>ทุก app อยู่ใน team อย่างน้อยหนึ่ง team</b> และอยู่หลาย team ได้</li>
+  <li><b>team คือขอบเขตชั้นนอก</b> app ที่ตั้งให้ <span class="ui">Everyone</span> เปิดได้ หมายถึงทุกคนใน team ของ app และ team ที่อยู่เหนือและใต้ ไม่ใช่ทุกคนใน store ถ้า builder เลือกเฉพาะบางคน (<span class="ui">Handpicked</span>) คนนั้นต้องอยู่ในสายของ team ด้วย</li>
+  <li><b>member ของ team ลูกนับเป็น member ของ team ที่อยู่เหนือทุกชั้น</b> เช่น คนใน Payroll นับว่าอยู่ใน Finance ด้วย</li>
+  <li><b>admin สร้าง team และกำหนด member</b> คนหนึ่งอยู่ได้หลาย team</li>
+  <li>external user เปิด app ได้เมื่อ builder เปิดให้คนนอกและใส่ชื่อคนนั้นไว้</li>
+</ul>
+<p>ใน Store ตัวเลือก team แสดงโครงสร้างนี้เป็นต้นไม้ (ดู<a href="#store">บท Store</a>)</p>
+
+<h2 id="conventions">วิธีอ่านคู่มือ</h2>
+<dl class="gl">
+  <dt><span class="path">Admin <i>›</i> Store Settings</span></dt><dd>ตำแหน่ง menu ใน console อ่านจากซ้ายไปขวา</dd>
+  <dt><span class="ui">Save</span></dt><dd>ข้อความบนปุ่มหรือช่องในหน้าจอ คงเป็นภาษาอังกฤษตามที่เห็นจริง</dd>
+  <dt><span class="perm">Store settings</span></dt><dd>permission ที่ admin ต้องมีสำหรับหน้านั้น</dd>
+  <dt><span class="st ok">Live</span></dt><dd>ป้าย status ที่เห็นบนหน้าจอ</dd>
+  <dt><span class="role u">user</span> <span class="role b">builder</span> <span class="role a">admin</span></dt><dd>role ที่ใช้หัวข้อนั้น</dd>
+</dl>
+
+<h3 id="about-shots">ภาพหน้าจอในคู่มือ</h3>
+<ul>
+  <li><b>กรอบสีแดง</b> ล้อมปุ่มหรือส่วนที่ต้องกดหรืออ่าน</li>
+  <li><b>วงกลมสีแดงมีตัวเลข</b> ตรงกับลำดับในข้อความใต้ภาพหรือรายการข้างล่างภาพ ภาพที่ส่วนอื่นเป็นสีเทา หมายถึงให้กดในกรอบ</li>
+  <li><b>กดที่ภาพเพื่อขยาย</b> ดูรายละเอียดได้ชัดขึ้น</li>
+  <li>ชื่อ email, app และข้อมูลในภาพเป็นข้อมูลตัวอย่าง จำนวน app, team และ menu ที่คุณเห็นจริงขึ้นกับ role และ team ของคุณ</li>
+  <li>หน้าจอ sign in ของ Google เป็นของ Google คู่มือนี้อธิบายด้วยข้อความ ไม่มีภาพ</li>
+</ul>
+<p>เลือกหมวดจากแถบด้านบน หัวข้อของหมวดอยู่ด้านซ้าย และหัวข้อย่อยของหน้าอยู่ด้านขวา กด <kbd>⌘</kbd> <kbd>K</kbd> (Windows: <kbd>Ctrl</kbd> <kbd>K</kbd>) หรือ <kbd>/</kbd> เพื่อ search ทั้งคู่มือ</p>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#home"><small>← ก่อนหน้า</small>หน้าแรก</a><a class="nx" href="#signin"><small>ถัดไป →</small>Sign in</a></nav></article>

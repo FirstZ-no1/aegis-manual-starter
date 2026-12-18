@@ -1,0 +1,26 @@
+// API tab: create a key (okr-board), then remove it again.
+import { open, go, shot, highlight, clear, bb, around, fixUrls } from "./common.mjs";
+const C = "app-page";
+const s = await open(); const p = s.page;
+await go(s, "/console/app/okr-board/api");
+await p.click("button:has-text('Create a key')"); await p.waitForTimeout(600);
+const M = ".modal";
+await p.locator(M + " input").first().fill("Finance ERP");
+let b = await bb(p, M);
+await highlight(p, [{ sel: M + " input >> nth=0", n: 1, pos: "r" }, { sel: M + " button:has-text('Create')", n: 2 }]);
+await shot(s, C, "api-01-create", { clip: around(b, { padX: 20, padY: 20 }) });
+await clear(p);
+await p.click(M + " .modal-actions button:has-text('Create'), " + M + " button:text-is('Create')"); await p.waitForTimeout(1500);
+await fixUrls(p);
+b = await bb(p, M);
+await highlight(p, [{ sel: M + " button:has-text('Copy key')", n: 1 }, { sel: M + " button:has-text('I have saved it')", n: 2 }]);
+await shot(s, C, "api-02-copy", { clip: around(b, { padX: 20, padY: 20 }) });
+await clear(p);
+await p.click(M + " button:has-text('I have saved it')"); await p.waitForTimeout(1200);
+b = await bb(p, ".box:has(h3:has-text('1 key'))");
+await highlight(p, [{ sel: ".box:has(h3:has-text('1 key')) button:has-text('Remove')", n: 1 }]);
+await shot(s, C, "api-03-key", { clip: around(b) });
+await clear(p);
+await p.click(".box:has(h3:has-text('1 key')) button:has-text('Remove')"); await p.waitForTimeout(500);
+await p.click(".modal-actions button:has-text('Remove')"); await p.waitForTimeout(1000);
+await s.close();

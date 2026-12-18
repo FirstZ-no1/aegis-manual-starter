@@ -1,0 +1,125 @@
+<article class="page" data-page="kit-start" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>สร้าง App</span></nav><h1 tabindex="-1">เริ่มใช้ Builder Kit</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<p class="lede">Builder Kit คือโฟลเดอร์เริ่มต้นของ app ที่ download จาก Console ข้างในมีไฟล์ของ app คู่มือให้ AI coding agent และเครื่องมือที่ agent ใช้ sign in, ลองเปิด app ในเครื่อง และส่ง version ขึ้น store คุณเปิดโฟลเดอร์นี้ใน agent แล้วสั่งงานด้วยภาษาธรรมดา ไม่ต้องจำคำสั่งใดๆ</p>
+<div class="tags"><span class="path">Console <i>›</i> My Apps <i>›</i> (app) <i>›</i> Get started / Build &amp; update</span><span class="role b">builder</span></div>
+
+<h2 id="kit-start-download">Download kit</h2>
+<p>มีสามแบบ เลือกตามสถานการณ์:</p>
+<div class="tw"><table>
+<thead><tr><th>ปุ่ม</th><th>อยู่ที่</th><th>ใช้เมื่อ</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Download the kit</span></td><td>tab <span class="ui">Get started</span> ของ app ที่ยังไม่เคยส่ง</td><td>เริ่ม app ใหม่ (ดู<a href="#build-start">เริ่มสร้าง app</a>)</td></tr>
+<tr><td><span class="ui">Download working copy</span></td><td>tab <span class="ui">Build &amp; update</span> หลังส่ง version แล้ว</td><td>ทำต่อบนเครื่องใหม่ หรือโฟลเดอร์เดิมหาย ได้ code ล่าสุดที่ส่งไว้ พร้อม kit รุ่นปัจจุบัน</td></tr>
+<tr><td><span class="ui">Download blank kit</span></td><td>tab <span class="ui">Build &amp; update</span></td><td>ตั้งใจเริ่ม app นี้ใหม่ทั้งหมด ไม่มี code เดิม</td></tr>
+</tbody></table></div>
+
+<h3 id="kit-start-working-copy">ทำต่อจาก version ที่ส่งไว้</h3>
+<ol class="steps">
+  <li>เปิด <span class="ui">My Apps</span> แล้วคลิกแถวของ app
+    <figure class="shot"><img width="1018" height="168" src="img/kit-start/open-app.webp" alt="แถวของ Equipment Loans ในหน้า My Apps ส่วนอื่นถูกหรี่ กรอบ 1 ล้อมทั้งแถว" loading="lazy"></figure></li>
+  <li>ไปที่ tab <span class="ui">Build &amp; update</span> แล้วกด <span class="ui">Download working copy</span>
+    <figure class="shot"><img width="1018" height="732" src="img/kit-start/build-update-tab.webp" alt="tab Build &amp; update กรอบ 1 ชื่อ tab กรอบ 2 ปุ่ม Download working copy ในกล่อง Continue building this app พร้อมขั้นตอน 1 ถึง 3 กรอบ 3 ปุ่ม Download blank kit ในกล่อง Start this app over from scratch" loading="lazy"></figure></li>
+  <li>แตกไฟล์ zip จะได้โฟลเดอร์ชื่อตาม short name เช่น equipment-loans</li>
+  <li>เปิดโฟลเดอร์นั้นใน agent แล้วบอกว่าจะแก้อะไร</li>
+</ol>
+<div class="note tip"><b>มีโฟลเดอร์เดิมอยู่แล้ว</b><p>ถ้าโฟลเดอร์ของ app ยังอยู่ในเครื่อง ทำงานในโฟลเดอร์เดิมต่อได้เลย ไม่ต้อง download ใหม่ agent จะ update kit ให้เอง</p></div>
+<div class="note warn"><b>Blank kit แทนที่ app ทั้งตัว</b><p>เมื่อส่ง version จาก blank kit, code ใหม่แทนที่ code เดิมทั้งหมด app ที่คนใช้อยู่ไม่เปลี่ยนจนกว่าคุณจะส่งและ version นั้นได้ go-live</p></div>
+
+<h2 id="kit-start-agent">เตรียม AI coding agent</h2>
+<p>kit ใช้ได้กับ agent หลายตัว แต่ละตัวอ่านคู่มือชุดเดียวกัน:</p>
+<div class="tw"><table>
+<thead><tr><th>Agent</th><th>วิธีเปิด</th><th>ทางลัด</th></tr></thead>
+<tbody>
+<tr><td>Claude Code</td><td>เปิดโฟลเดอร์ของ app</td><td>พิมพ์ <code>/appstore-</code> แล้วเลือก เช่น <code>/appstore-preview</code></td></tr>
+<tr><td>Google Antigravity</td><td><span class="ui">Open Folder</span> แล้วเลือกโฟลเดอร์ของ app</td><td><code>/appstore-…</code></td></tr>
+<tr><td>Cursor, GitHub Copilot Chat</td><td>เปิดโฟลเดอร์ของ app</td><td><code>/appstore-…</code></td></tr>
+<tr><td>Codex</td><td>เปิดโฟลเดอร์ของ app</td><td><code>$appstore-…</code></td></tr>
+</tbody></table></div>
+<p>ทางลัดเป็นทางเลือกเท่านั้น พิมพ์บอกเป็นภาษาธรรมดาก็ได้ผลเหมือนกัน เช่น "ส่ง app" หรือ "เปิดให้ดูในเบราว์เซอร์" agent จะเรียกเครื่องมือที่ถูกต้องเอง</p>
+<div class="note"><b>สิ่งที่เครื่องต้องมี</b><p>เครื่องต้องมี Node.js รุ่น 18 ขึ้นไป ถ้าเก่ากว่า agent จะได้ข้อความ <span class="ui">This tool needs Node 18 or newer</span> ถ้าเครื่องยังไม่มี agent ให้ขอ link ติดตั้งจาก admin ของ store</p></div>
+<div class="note warn"><b>เปิดโฟลเดอร์ให้ถูกชั้น</b><p>โฟลเดอร์ที่ถูกต้องมีไฟล์ของ app อยู่ข้างในทันที ถ้าเห็นแค่โฟลเดอร์ย่อยอีกชั้นเดียว แปลว่าเปิดสูงไปหนึ่งชั้น ให้เปิดโฟลเดอร์ข้างในแทน ไม่อย่างนั้น agent จะไม่เห็นคู่มือของ kit</p></div>
+
+<h2 id="kit-start-first-session">เริ่ม session แรก</h2>
+<p>พิมพ์อะไรก็ได้ เช่น ทักทายหรือบอกว่าอยากได้ app แบบไหน สิ่งที่ agent ทำเองโดยไม่ต้องสั่ง:</p>
+<ol class="steps">
+  <li><b>update kit ก่อนทุกอย่าง</b><p>ทุก session agent ดึงกฎ เครื่องมือ และกฎของ store รุ่นล่าสุดก่อนเริ่มทำงาน (ดู<a href="#kit-start-update">update kit</a>)</p></li>
+  <li><b>ขึ้นบรรทัดแรกว่า kit พร้อม</b><p>คำตอบแรกของ session เริ่มด้วยบรรทัดนี้ ใช้ยืนยันว่า agent ทำงานผ่าน kit อยู่จริง</p>
+    <pre class="term">AEGIS builder kit · Equipment Loans · พร้อมแล้ว</pre>
+    <p>ถ้าไม่เห็นบรรทัดนี้ มักแปลว่าเปิดโฟลเดอร์ผิดชั้น</p></li>
+  <li><b>ตอบเป็นภาษาที่คุณพิมพ์</b><p>พิมพ์ไทย agent ตอบไทย พิมพ์อังกฤษก็ตอบอังกฤษ admin ของ store กำหนดภาษาบังคับได้ในกฎของ store</p></li>
+</ol>
+<p>ตัวอย่างคำสั่งแรก:</p>
+<div class="prompt">สร้าง app บันทึกการยืม-คืนอุปกรณ์สำนักงาน มีฟอร์มบันทึกว่าใครยืมอะไร คืนวันไหน และตารางของที่ยังไม่คืน กดปุ่ม "คืนแล้ว" เพื่อปิดรายการ</div>
+
+<h2 id="kit-start-signin">Sign in ครั้งแรก</h2>
+<p>ก่อนส่ง version ครั้งแรก agent ต้องเชื่อมกับ AEGIS Store ในนามคุณ ทำครั้งเดียวต่อเครื่อง</p>
+<ol class="steps">
+  <li>agent แจ้งว่ากำลังเปิดเบราว์เซอร์
+    <pre class="term">Opening your browser to sign in…
+  If no page opened, copy that address into a web browser on this computer.</pre></li>
+  <li>หน้าในเบราว์เซอร์เขียนว่า <span class="ui">Sign in with your work Google account to connect the builder tools on this computer.</span> กด <span class="ui">Continue with Google</span> แล้วเลือกบัญชี @company.co.th</li>
+  <li>กลับมาที่ agent จะเห็น <span class="ui">Signed in.</span></li>
+</ol>
+<div class="note"><b>ถ้าเบราว์เซอร์ไม่เปิด</b><p>agent บางตัวเปิดหน้าในหน้าต่างแชตเอง Google ไม่ยอมให้ sign in ในหน้าต่างแบบนั้น ให้ copy address ของหน้าไปเปิดในเบราว์เซอร์ปกติ ถ้ายังไม่ได้ หน้านั้นมีปุ่ม <span class="ui">Use this code</span> สำหรับ sign in ด้วยรหัสแทน</p></div>
+<p>เครื่องมือของ builder ใช้ได้เฉพาะบัญชีพนักงาน ผู้ใช้ภายนอกที่ sign in ด้วย email และ password จะได้ข้อความว่า <span class="ui">The builder tools are for staff accounts…</span></p>
+
+<h2 id="kit-start-update">Update kit</h2>
+<p>kit มีรุ่นของตัวเอง (ตอนเขียนคู่มือนี้คือ 25.5.0) agent update ให้เองตอนเริ่มทุก session คุณไม่ต้องสั่ง ถ้าอยากสั่งเองพิมพ์ "update kit" หรือ <code>/appstore-update</code></p>
+<pre class="term">  ↻ Store toolbox refreshed — read … before choosing how to build a feature.
+Builder kit up to date (25.5.0).</pre>
+<p>ข้อความที่อาจเห็น:</p>
+<dl class="gl">
+<dt><span class="ui">Builder kit up to date</span></dt><dd>เป็นรุ่นล่าสุดแล้ว</dd>
+<dt><span class="ui">Builder kit updated: … → …</span></dt><dd>update เสร็จ agent อ่านคู่มือรุ่นใหม่ก่อนทำงานต่อ</dd>
+<dt><span class="ui">Store rules refreshed</span></dt><dd>admin เปลี่ยนกฎของ store agent อ่านกฎใหม่ก่อนสร้างหรือส่งต่อ</dd>
+<dt><span class="ui">🔄 New buttons were just added</span></dt><dd>มีทางลัดใหม่ ปิดแชตแล้วเปิดใหม่ในโฟลเดอร์เดิม แล้วพิมพ์ "carry on" ระหว่างนั้น agent ทำงานต่อได้ตามปกติ</dd>
+<dt><span class="ui">Builder kit …: restored … missing or changed kit file(s)</span></dt><dd>ไฟล์ของ kit ถูกลบหรือแก้ไป agent คืนให้เป็นของเดิม</dd>
+</dl>
+
+<h2 id="kit-start-preview">ลองเปิด app ในเครื่อง</h2>
+<p>ก่อนส่ง ให้ agent เปิด app ในเบราว์เซอร์ของคุณ</p>
+<div class="prompt">เปิด app ให้ดูในเบราว์เซอร์หน่อย</div>
+<p>agent เริ่ม preview และเปิดเบราว์เซอร์ให้ คุณถูก sign in ในฐานะตัวเอง ข้อมูลที่กรอกเป็นสำเนาส่วนตัวในเครื่อง ไม่กระทบข้อมูลจริง</p>
+<pre class="term">Preview running at …
+Signed in locally as somchai@company.co.th (data is a private local copy). Press Ctrl+C to stop.</pre>
+<figure class="shot"><img width="1280" height="420" src="img/kit-workflow/local-preview.webp" alt="app Equipment Loans ที่เปิดในเครื่อง มีแถบด้านบนชื่อ app ฟอร์มภาษาไทยสำหรับบันทึกการยืม และตารางที่มีรายการ Projector หนึ่งแถว" loading="lazy"></figure>
+<ul>
+<li>แก้แล้ว reload หน้าเพื่อดูผล</li>
+<li>อยากได้ข้อมูลตัวอย่างไว้ลอง บอก agent ว่า "โหลดข้อมูลตัวอย่าง" แล้ว reload หน้า</li>
+<li>ปิด preview: บอก agent ให้หยุด หรือกด Ctrl+C ในหน้าต่างที่ preview ทำงาน</li>
+</ul>
+<div class="note warn"><b>AI และ OCR ใช้ credits จริง</b><p>ใน preview ส่วนที่เรียก AI, OCR หรือสร้างภาพ ทำงานกับบริการจริงและใช้ credits ของ app จริง</p></div>
+
+<h2 id="kit-start-rulebook">กฎที่ agent ทำตาม</h2>
+<p>kit มีคู่มือที่ agent อ่านก่อนทำงาน บอกว่า app ใน store ต้องเป็นแบบไหน เช่น เป็น web app ธรรมดาไม่ต้อง build, ห้ามใส่รหัสลับในหน้าเว็บ, ใช้ helper ของ store เก็บข้อมูล และต้องบอกว่า app เก็บข้อมูลส่วนบุคคลอะไร agent ตรวจเองก่อนส่งทุกครั้ง ถ้าไม่ผ่านจะไม่ส่ง</p>
+<h3 id="kit-start-house-rules">กฎของ store</h3>
+<p>admin ของ store เพิ่มกฎของ store เองได้ เมื่อ update kit agent ได้กฎล่าสุดมาด้วย ก่อนส่ง agent ต้องตรวจ app กับกฎทุกข้อ ถ้ายังไม่ตรวจ store จะหยุดการส่ง ตัวอย่างกฎที่ admin อาจตั้ง:</p>
+<ol>
+<li>Use the company brand logo in the app bar of every app.</li>
+<li>Label all buttons and headings in Thai unless the builder asks for English.</li>
+<li>Never call an external CDN or third-party API directly — use platform helpers only.</li>
+</ol>
+<p>admin เห็นผลการตรวจนี้ตอนอนุมัติ go-live (ดู<a href="#kit-workflow">ส่ง version</a>)</p>
+
+<h2 id="kit-start-commands">สิ่งที่สั่ง agent ได้</h2>
+<p>พิมพ์บอกเป็นภาษาธรรมดาตามคอลัมน์แรก หรือใช้ทางลัดตามคอลัมน์ที่สอง</p>
+<div class="tw"><table>
+<thead><tr><th>อยากให้ทำ</th><th>ทางลัด</th><th>ผล</th></tr></thead>
+<tbody>
+<tr><td>sign in</td><td><code>/appstore-login</code></td><td>เชื่อมเครื่องนี้กับ store ในนามคุณ</td></tr>
+<tr><td>update kit</td><td><code>/appstore-update</code></td><td>ดึง kit และกฎล่าสุด</td></tr>
+<tr><td>เปิดให้ดูในเครื่อง</td><td><code>/appstore-preview</code></td><td>เปิด app ในเบราว์เซอร์</td></tr>
+<tr><td>ส่ง app</td><td><code>/appstore-submit</code></td><td>ตรวจแล้วส่ง version ขึ้น Staging</td></tr>
+<tr><td>สถานะเป็นยังไง</td><td><code>/appstore-status</code></td><td>บอกสถานะ app และ version ล่าสุด</td></tr>
+<tr><td>ดึง code ล่าสุดจาก store</td><td><code>/appstore-pull-app</code></td><td>เอา version ที่ส่งไว้มาแทนในโฟลเดอร์</td></tr>
+<tr><td>ใช้ข้อมูลของ app อื่น</td><td><code>/appstore-request-data</code></td><td>ขอสิทธิ์อ่านข้อมูลจาก app อื่น</td></tr>
+<tr><td>ใช้ AI</td><td><code>/appstore-request-llm</code></td><td>ขอให้ app เรียก AI ได้ (admin อนุมัติ)</td></tr>
+<tr><td>ใช้ server</td><td><code>/appstore-request-server</code></td><td>ขอให้ app มีส่วน server (admin อนุมัติ)</td></tr>
+<tr><td>แจ้งปัญหาของ store</td><td><code>/appstore-report-bug</code></td><td>ส่งรายงานปัญหาให้ทีมดูแล store</td></tr>
+</tbody></table></div>
+<p>ยังมีคำสั่งอื่นสำหรับ Microsoft 365, extension, audio และข้อมูลร่วม ดูความสามารถเหล่านี้ที่ <a href="#app-page">App page</a></p>
+
+<h2 id="kit-start-next">ต่อไป</h2>
+<p>เมื่อ app ทำงานตามต้องการในเครื่องแล้ว ไปที่ <a href="#kit-workflow">ส่ง version</a></p>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#build-start"><small>← ก่อนหน้า</small>เริ่มสร้าง app</a><a class="nx" href="#kit-workflow"><small>ถัดไป →</small>ส่ง version</a></nav></article>

@@ -1,0 +1,89 @@
+<article class="page" data-page="extensions" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Admin</span></nav><h1 tabindex="-1">Extensions</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<h2 id="extensions-overview">Extension คืออะไร</h2>
+<div class="tags"><span class="path">Console <i>›</i> Integrations <i>›</i> Extensions</span><span class="role a">admin</span><span class="perm">Extensions</span><span class="perm">Grant extension access</span></div>
+<p class="lede">extension คือการเชื่อม store กับ service ภายนอก เช่น CRM, ERP, SMS gateway หรือระบบค้นข้อมูลบริษัท ติดตั้งจาก file JSON หนึ่ง file ใส่ credential แล้วเลือกว่า app ใดใช้ได้ extension ไม่มี code และไม่มีอะไร run ใน store: file บอกเพียงว่า service อยู่ที่ไหน ใช้ credential อะไร และ app ทำ action อะไรได้บ้าง store สร้าง request ให้ทีละ action แล้วส่งคำตอบกลับให้ app</p>
+<div class="note warn"><b>app ที่อนุมัติทำงานในนามของ store</b><p>app ที่ใช้ extension เรียก service ด้วย credential ของ store ไม่ใช่ของ user การอนุมัติ app จึงเป็นการตัดสินว่าใครทำงานในนาม store ได้ อนุมัติเฉพาะ app ที่ต้องใช้จริง</p></div>
+<figure class="shot"><img width="952" height="425" src="img/extensions/01-list.webp" alt="หน้า Extensions ปุ่ม How to create one ถูกกรอบหมายเลข 1 ปุ่ม Install extension ถูกกรอบหมายเลข 2 card Contoso CRM v1.2.0 มีป้าย 2 waiting, Needs setup, 1 app approved ถูกกรอบหมายเลข 3 และ switch ถูกกรอบหมายเลข 4" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">How to create one</span></b> วิธีเขียน file extension (หัวข้อ <a href="#extensions.extensions-create">สร้าง file extension</a>)</li>
+  <li><span class="n">2</span> <b><span class="ui">Install extension</span></b> ติดตั้งหรือ update extension</li>
+  <li><span class="n">3</span> <b>card ของ extension</b> กดเพื่อเปิดหน้ารายละเอียด ป้ายสถานะ: <span class="ui">N waiting</span> = request ของ app รอตัดสิน, <span class="ui">Needs setup</span> = ยังขาด credential ที่จำเป็น (ข้อความใต้ป้ายบอกว่าขาดอะไร), <span class="ui">N app approved</span> = จำนวน app ที่ใช้ได้</li>
+  <li><span class="n">4</span> <b>switch</b> เปิด/ปิด extension ถ้ามี app ใช้อยู่ ระบบถามยืนยันใน <span class="ui">Turn off …?</span> app ที่ใช้อยู่จะหยุดทำงานจนกว่าจะเปิดกลับ</li>
+</ol>
+
+<h2 id="extensions-install">ติดตั้ง extension</h2>
+<ol class="steps">
+  <li><b>กด <span class="ui">Install extension</span></b> หน้าต่าง <span class="ui">Install an extension</span> เปิดขึ้น
+    <figure class="shot"><img width="744" height="292" src="img/extensions/03-install.webp" alt="หน้าต่าง Install an extension ช่อง Drop the file the supplier gave you, or click to choose — A single .json file และปุ่ม Cancel กับ Install" loading="lazy"></figure></li>
+  <li><b>วาง file JSON</b> ที่ผู้ให้บริการหรือทีมของคุณเตรียม (ลากมาวางหรือกดเลือก) ระบบตรวจ file ทันที ถ้า file ผิด แสดง <span class="ui">This file can't be installed.</span> พร้อมรายการที่ต้องแก้</li>
+  <li><b>อ่านสรุปสิทธิ์</b> ใต้ <span class="ui">Installing this lets apps you approve:</span> ระบบบอก address เดียวที่ extension ติดต่อได้, action ที่ app ใช้ได้ และ credential ที่ต้องใส่ ถ้า id ซ้ำกับ extension ที่ติดตั้งแล้ว ป้าย <span class="ui">Updates an installed extension</span> แสดงขึ้น app ที่ใช้อยู่ยังใช้ต่อได้ (ถ้า update ขอสิทธิ์เพิ่ม app เหล่านั้นอาจต้องอนุมัติใหม่)
+    <figure class="shot"><img width="762" height="548" src="img/extensions/12-install-check.webp" alt="หน้าต่าง Install an extension หลังเลือก contoso.json แสดง Contoso CRM v1.3.0 ป้าย Updates an installed extension รายการ contact api.contoso.example — and nowhere else, use 2 actions: findCustomer, logActivity, act with credentials you provide (CRM API key) และปุ่ม Install ถูกกรอบหมายเลข 1" loading="lazy"></figure></li>
+  <li><b>กด <span class="ui">Install</span></b> ระบบแสดง <span class="ui">Installed</span> ยังไม่มี app ใดใช้ได้จนกว่าคุณจะใส่ credential และอนุมัติทีละ app</li>
+</ol>
+
+<h2 id="extensions-detail">หน้ารายละเอียด extension</h2>
+<p>กด card ของ extension หน้ารายละเอียดมี tab <span class="ui">Overview</span>, <span class="ui">Credentials</span>, <span class="ui">Apps</span> และ <span class="ui">Try it</span> ถ้ามี request รออยู่ หน้าเปิดที่ tab Apps ก่อน กด <span class="ui">← Extensions</span> เพื่อกลับ</p>
+
+<h3 id="extensions-overview-tab">Overview</h3>
+<figure class="shot"><img width="940" height="751" src="img/extensions/05-overview.webp" alt="tab Overview ของ Contoso CRM ส่วน What it can reach: Only api.contoso.example ตาราง What apps can do with it มี action findCustomer (email, phone) และ logActivity (id*, note*) และปุ่ม Download manifest กับ Remove extension" loading="lazy"></figure>
+<ul>
+  <li><span class="ui">What it can reach</span> address เดียวที่ extension ติดต่อได้</li>
+  <li><span class="ui">What apps can do with it</span> action ทั้งหมด ค่าที่ app ต้องส่ง (<code>*</code> = บังคับ) และคำอธิบาย</li>
+  <li><span class="ui">Download manifest</span> ดาวน์โหลด file JSON ที่ติดตั้งอยู่ ใช้เป็นต้นแบบเมื่อจะ update</li>
+  <li><span class="ui">Remove extension</span> ลบ extension และ credential ที่เก็บไว้ (ยืนยันในหน้าต่าง <span class="ui">Remove …?</span> ซึ่งบอกจำนวน app ที่ใช้อยู่) app ที่ใช้อยู่หยุดทำงานทันที</li>
+</ul>
+
+<h3 id="extensions-credentials">ใส่ credential</h3>
+<ol class="steps">
+  <li><b>เปิด tab <span class="ui">Credentials</span></b> แต่ละแถวบอกชื่อ credential และที่มา (เช่น From Contoso → Settings → API) แถวที่มี <code>*</code> ต้องใส่ก่อน app ใช้ได้</li>
+  <li><b>กด <span class="ui">Set</span></b>
+    <figure class="shot"><img width="940" height="592" src="img/extensions/06-creds.webp" alt="tab Credentials แถว CRM API key * ค่า not set และปุ่ม Set ถูกกรอบหมายเลข 1" loading="lazy"></figure></li>
+  <li><b>วางค่าแล้วกด <span class="ui">Confirm</span></b> ระบบแสดง <span class="ui">Saved</span>
+    <figure class="shot"><img width="464" height="251" src="img/extensions/07-setcred.webp" alt="หน้าต่าง CRM API key ข้อความ From Contoso → Settings → API. ช่องที่ใส่ค่าแล้ว และปุ่ม Cancel กับ Confirm" loading="lazy"></figure></li>
+  <li><b>ตรวจผล</b> แถวแสดงสี่ตัวท้ายและชื่อผู้ตั้ง ป้าย <span class="ui">Needs setup</span> หายไป <span class="ui">Replace</span> เปลี่ยนค่า <span class="ui">Clear</span> ลบค่า ค่าที่บันทึกแล้วไม่มีใครอ่านกลับได้
+    <figure class="shot"><img width="940" height="562" src="img/extensions/09-creds-set.webp" alt="tab Credentials หลังตั้งค่า แถว CRM API key แสดง •••• 8842 · set by Picha M. ปุ่ม Replace ถูกกรอบหมายเลข 1 และปุ่ม Clear ถูกกรอบหมายเลข 2 ป้าย Needs setup หายไป" loading="lazy"></figure></li>
+</ol>
+<p>ถ้า extension มีระบบทดสอบแยก tab นี้มีชุด credential ของระบบทดสอบด้วย app ที่อยู่ในช่วงทดสอบเรียกระบบทดสอบ ส่วน app ที่ live เรียกระบบจริง</p>
+
+<h3 id="extensions-apps">อนุมัติ app</h3>
+<div class="tags"><span class="perm">Grant extension access</span></div>
+<p>builder ขอใช้ extension ผ่าน AI agent ของตัวเอง request เข้ามาที่ tab <span class="ui">Apps</span> และนับในตัวเลขของเมนู Integrations</p>
+<figure class="shot"><img width="940" height="1036" src="img/extensions/04-apps.webp" alt="tab Apps ของ Contoso CRM ที่มี 2 request tab Apps 2 ถูกกรอบหมายเลข 1 ส่วน Which apps can use it, Offered to teams, Monthly call limit per app 5000 tab ย่อย Requests 2 ถูกกรอบหมายเลข 2 และแถว Lunch Vote สถานะ Requested พร้อมเหตุผล มีปุ่ม Approve ถูกกรอบหมายเลข 3 และ Decline ถูกกรอบหมายเลข 4" loading="lazy"></figure>
+<ol class="steps">
+  <li><b>เปิด tab <span class="ui">Apps</span></b> แล้วดูที่ <span class="ui">Requests</span> แต่ละแถวมีชื่อ app และเหตุผลที่ builder เขียน</li>
+  <li><b>กด <span class="ui">Approve</span></b> หรือ <b><span class="ui">Decline</span></b> Decline ให้พิมพ์หมายเหตุถึง builder (บอกว่าต้องแก้หรือขออะไร) ซึ่งส่งไปใน email</li>
+  <li><b>ดู app ที่ใช้ได้</b> ใน <span class="ui">Can use it</span> แต่ละแถวแสดงจำนวนครั้งที่เรียกในเดือนนี้เทียบกับ limit
+    <figure class="shot"><img width="944" height="249" src="img/extensions/11-canuse.webp" alt="tab ย่อย Can use it 2 ถูกกรอบหมายเลข 1 ตาราง Expense Tracker และ Lunch Vote สถานะ Approved 0 / 5,000 calls this month ปุ่ม Limit ถูกกรอบหมายเลข 2 ปุ่ม Pause ถูกกรอบหมายเลข 3 และปุ่ม Revoke ถูกกรอบหมายเลข 4" loading="lazy"></figure></li>
+</ol>
+<dl class="gl">
+  <dt><span class="ui">Limit</span></dt><dd>ตั้ง limit การเรียกต่อเดือนของ app นั้นแยกจากค่ากลาง</dd>
+  <dt><span class="ui">Pause</span> / <span class="ui">Resume</span></dt><dd>หยุดชั่วคราวโดยคงการอนุมัติ แล้วใช้ต่อได้</dd>
+  <dt><span class="ui">Revoke</span></dt><dd>ถอนสิทธิ์ app ต้องขอใหม่</dd>
+  <dt><span class="ui">Other apps</span></dt><dd>app ที่ยังไม่ได้ขอ หรือถูกปฏิเสธ/ถอนสิทธิ์แล้ว ใช้ช่อง <span class="ui">Search apps…</span> ค้นหา</dd>
+</dl>
+<p>ด้านบนของ tab นี้มี <span class="ui">Offered to teams</span> (เลือก team ที่เห็น extension นี้ ค่าเริ่มต้น Every team) และ <span class="ui">Monthly call limit per app</span> limit ต่อเดือนของทุก app ที่ไม่ได้ตั้ง limit เอง (เว้นว่าง = 10,000 ครั้ง) แล้วกด <span class="ui">Save</span></p>
+
+<h3 id="extensions-try">Try it</h3>
+<p>ทดลองเรียก action หนึ่งครั้งในนามของ store เพื่อตรวจว่า credential ใช้ได้ ไม่มี app เกี่ยวข้องและไม่มีอะไรถูกบันทึก</p>
+<ol class="steps">
+  <li><b>เลือก action</b> ใน <span class="ui">Choose an action</span> ช่องด้านขวาเติมค่าที่ action นั้นต้องใช้เป็น JSON</li>
+  <li><b>แก้ค่า</b> ให้เป็นข้อมูลทดสอบจริง แล้ว<b>กด <span class="ui">Run</span></b> คำตอบจาก service แสดงใต้ช่อง
+    <figure class="shot"><img width="940" height="721" src="img/extensions/08-tryit.webp" alt="tab Try it ข้อความ Runs one action right now, as the store ช่อง Choose an action ช่อง JSON ที่มี {} ข้อความ Valid JSON และปุ่ม Run" loading="lazy"></figure></li>
+</ol>
+
+<h2 id="extensions-create">สร้าง file extension</h2>
+<p>ถ้ายังไม่มี file กด <span class="ui">How to create one</span> หน้าต่าง <span class="ui">How to create an extension</span> อธิบายทุก field ใน file พร้อมตัวอย่างที่ครบ</p>
+<figure class="shot"><img width="744" height="1084" src="img/extensions/02-howto.webp" alt="หน้าต่าง How to create an extension ส่วน A complete example แสดง JSON ของ contoso-crm ปุ่ม Copy example และ Download the guide และตาราง The file อธิบาย kind, id, label" loading="lazy"></figure>
+<ol class="steps">
+  <li><b>กด <span class="ui">Download the guide</span></b> ได้ file คู่มือ (ระบบแสดง <span class="ui">Guide downloaded</span>)</li>
+  <li><b>ส่งคู่มือพร้อมเอกสาร API ของ service ให้ AI coding assistant</b> ให้ร่าง file JSON</li>
+  <li><b>นำ file ไปติดตั้ง</b> ด้วย <span class="ui">Install extension</span> ถ้าระบบแจ้งข้อผิดพลาด ส่งข้อความนั้นกลับให้ assistant แก้</li>
+</ol>
+
+<h2 id="extensions-apps-use">app ใช้ extension อย่างไร</h2>
+<ul>
+  <li>app เรียก extension จาก server code เท่านั้น ไม่เรียกจากหน้าเว็บ app จึงต้องมี server code ที่ได้รับอนุมัติ</li>
+  <li>app ส่งชื่อ action และค่าที่ action ต้องใช้ store เติม credential เรียก service แล้วส่งคำตอบกลับ app ไม่เคยเห็นค่า credential</li>
+  <li>การเรียกแต่ละครั้งนับใน limit ต่อเดือนของ app เมื่อปิด extension, Pause หรือ Revoke การเรียกได้ error</li>
+</ul>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#datasets"><small>← ก่อนหน้า</small>Datasets</a><a class="nx" href="#arsenals"><small>ถัดไป →</small>Arsenals</a></nav></article>

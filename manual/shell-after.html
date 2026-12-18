@@ -1,0 +1,208 @@
+
+  </main>
+  <aside class="toc" id="toc" aria-label="ในหน้านี้"></aside>
+</div>
+
+<div class="smodal" id="smodal" hidden role="dialog" aria-modal="true" aria-label="ค้นหาในคู่มือ">
+  <div class="sbox">
+    <div class="sfield">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="sq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">คำค้นหา</label>
+      <input id="sq" type="search" autocomplete="off" placeholder="ค้นหา เช่น go-live, quota, secret" aria-controls="sres">
+      <button class="esc" id="sclose" type="button">Esc</button>
+    </div>
+    <div class="sres" id="sres" role="listbox"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var PAGES={"home": {"tab": "start", "title": "หน้าแรก", "crumb": "Getting started"}, "about": {"tab": "start", "title": "รู้จัก AEGIS", "crumb": "Getting started"}, "signin": {"tab": "use", "title": "Sign in", "crumb": "ใช้งาน Store"}, "store": {"tab": "use", "title": "Store", "crumb": "ใช้งาน Store"}, "account": {"tab": "use", "title": "My Account", "crumb": "ใช้งาน Store"}, "assistant": {"tab": "use", "title": "AI assistant (MCP)", "crumb": "ใช้งาน Store"}, "build-start": {"tab": "build", "title": "เริ่มสร้าง app", "crumb": "สร้าง App"}, "app-page": {"tab": "build", "title": "App page", "crumb": "สร้าง App"}, "advanced": {"tab": "build", "title": "Advanced capabilities", "crumb": "สร้าง App"}, "capabilities": {"tab": "build", "title": "App capabilities", "crumb": "สร้าง App"}, "kit-start": {"tab": "build", "title": "เริ่มใช้ Builder Kit", "crumb": "สร้าง App"}, "kit-workflow": {"tab": "build", "title": "ส่ง version", "crumb": "สร้าง App"}, "kit-reference": {"tab": "kit", "title": "Kit reference", "crumb": "Builder Kit"}, "admin-overview": {"tab": "admin", "title": "Admin overview", "crumb": "Admin"}, "admin-apps": {"tab": "admin", "title": "จัดการ app", "crumb": "Admin"}, "insights": {"tab": "admin", "title": "Insights", "crumb": "Admin"}, "members": {"tab": "admin", "title": "Members", "crumb": "Admin"}, "reviews": {"tab": "admin", "title": "Review queue", "crumb": "Admin"}, "settings": {"tab": "admin", "title": "Store Settings", "crumb": "Admin"}, "app-patches": {"tab": "admin", "title": "App Patches", "crumb": "Admin"}, "integrations": {"tab": "admin", "title": "Integrations", "crumb": "Admin"}, "datasets": {"tab": "admin", "title": "Datasets", "crumb": "Admin"}, "extensions": {"tab": "admin", "title": "Extensions", "crumb": "Admin"}, "arsenals": {"tab": "admin", "title": "Arsenals", "crumb": "Admin"}, "reference": {"tab": "ref", "title": "Limit, FAQ, Glossary", "crumb": "Reference"}, "activity": {"tab": "admin", "title": "Store Activity และ Privacy", "crumb": "Admin"}}, ANCH={}, GLOSS={"ร้านแอปภายในองค์กร": "internal app store", "ผู้สร้างแอป": "builder", "ผู้ร่วมสร้าง": "builder", "ผู้สร้าง": "builder", "ซูเปอร์แอดมิน": "super admin", "แอดมิน": "admin", "ผู้ทดสอบ": "tester", "บุคคลภายนอก": "external user", "ผู้ช่วย AI": "AI agent", "ผู้ช่วย": "agent", "โค้ดฝั่งเซิร์ฟเวอร์": "server code", "อีเมลแจ้งเตือน": "notification email", "งานตั้งเวลา": "scheduled job", "ชุดข้อมูลอ้างอิง": "reference dataset", "ชุดข้อมูล": "dataset", "ชุดเครื่องมือ": "Builder Kit", "แอปเดสก์ท็อป": "desktop app", "เว็บแอป": "web app", "เว็บไซต์": "website", "แอปพลิเคชัน": "application", "หน้าร้าน": "Store", "ทีมย่อย": "sub-team", "ทีมแม่": "parent team", "ทีมพี่น้อง": "sibling team", "ทีมบนสุด": "top-level team", "ทีมรวม": "root team", "แอป": "app", "ร้าน": "store", "ทีม": "team", "เวอร์ชัน": "version", "ไฟล์แนบ": "attachment", "ไฟล์": "file", "อีเมล": "email", "โค้ด": "code", "แท็บ": "tab", "สแกน": "scan", "เข้าสู่ระบบ": "sign in", "ออกจากระบบ": "sign out", "ล็อกอิน": "login", "ลิงก์": "link", "โควต้า": "quota", "เซิร์ฟเวอร์": "server", "โฟลเดอร์": "folder", "รหัสผ่าน": "password", "รหัสลับ": "secret", "เมนู": "menu", "คำสั่ง": "command", "โมเดล": "model", "เบราว์เซอร์": "browser", "แชร์": "share", "ดาวน์โหลด": "download", "อัปโหลด": "upload", "อัปเดต": "update", "ฐานข้อมูล": "database", "สวิตช์": "switch", "แดชบอร์ด": "dashboard", "การ์ด": "card", "คีย์": "key", "เครดิต": "credits", "คอลัมน์": "column", "โลโก้": "logo", "ไอคอน": "icon", "ไซต์": "site", "แชต": "chat", "เว็บ": "web", "คลิกขวา": "right-click", "ดับเบิลคลิก": "double-click", "คลิก": "click", "รีเซ็ต": "reset", "ฟอร์ม": "form", "โหมด": "mode", "ฟีเจอร์": "feature", "ไลบรารี": "library", "รีเฟรช": "refresh", "ชิป": "chip", "ไดรฟ์": "drive", "ส่วนขยาย": "extension", "เทอร์มินัล": "terminal", "โดเมน": "domain", "เมาส์": "mouse", "เดสก์ท็อป": "desktop", "สเปรดชีต": "spreadsheet", "ชีต": "sheet", "ป๊อปอัป": "popup", "ลูป": "loop", "แพลตฟอร์ม": "platform", "พอร์ทัล": "portal", "เกตเวย์": "gateway", "อินเทอร์เน็ต": "internet", "ไอที": "IT", "คอนโซล": "console", "รัน": "run", "โหลด": "load", "เช็ก": "check", "อาร์กิวเมนต์": "argument", "โฮสต์": "host", "คิว": "queue", "เข้ารหัส": "encrypted", "คอมพิวเตอร์": "computer", "ดิสก์": "disk", "โปรแกรมเมอร์": "programmer", "รีสตาร์ท": "restart", "แบรนด์": "brand", "บั๊ก": "bug", "ฟอนต์": "font", "วงจรชีวิตของ app": "app lifecycle", "วงจรชีวิต": "lifecycle", "สภาพแวดล้อม": "environment", "ประเภท app": "app type", "สถานะของ app": "app status", "อนุมัติอัตโนมัติ": "auto-approve", "สิทธิ์": "permission", "บทบาท": "role", "สถานะ": "status", "ค่าเริ่มต้น": "default", "ข้อจำกัดการเรียกใช้": "rate limit", "ขีดจำกัด": "limit", "ข้อจำกัด": "limit", "คำขอ": "request", "ความสามารถขั้นสูง": "advanced capabilities", "ความสามารถของ app": "app capabilities", "รายการความสามารถ": "capability list", "ความสามารถ": "capability", "หมวดหมู่": "category", "ตัวกรอง": "filter", "กรอง": "filter", "ช่องค้นหา": "search box", "ค้นหา": "search", "ช่องกรอกข้อมูล": "form field", "ประวัติ version": "version history", "ประวัติการ scan": "scan history", "ผลการ scan ความปลอดภัย": "security scan result", "ผลการ scan": "scan result", "ผล scan": "scan result", "scan ความปลอดภัย": "security scan", "การใช้งานและ quota": "usage และ quota", "การเชื่อมต่อ": "connection", "ผู้ให้บริการ": "provider", "ขอบเขต": "scope", "ตัวชี้วัด": "measure", "สรุปการเปลี่ยนแปลง": "change summary", "เขตเวลา": "time zone", "ข้อผิดพลาด": "error", "ข้อมูลทดสอบ": "test data", "ข้อมูลอ้างอิง": "reference data", "ช่องโหว่": "vulnerability", "ปัญหาความปลอดภัย": "security issue", "เหตุด้านความปลอดภัย": "security incident", "ความปลอดภัย": "security", "หมดเวลา": "timeout", "รายชื่อสมาชิก": "member roster", "กลุ่มสมาชิก": "member group", "สมาชิก": "member", "กติกาเรื่องข้อมูล": "data rule", "กติกาข้อมูล": "data rule", "กฎ": "rule", "กติกา": "rule", "ชื่อสั้น": "short name", "เส้นทาง": "route", "ระงับ": "block", "หยุดชั่วคราว": "pause", "บัญชีบริการ": "service account", "บริการกลาง": "shared service", "บริการภายนอก": "external service", "ระบบภายนอก": "external system", "บริการ": "service", "หรืองบ AI": "หรือ AI budget", "งบ AI": "AI budget", "อภิธานศัพท์": "glossary", "ปัญหาที่พบบ่อย": "FAQ", "ผู้ใช้งาน": "user", "ผู้ใช้": "user", "ผู้ส่ง": "sender", "ผู้รับ": "recipient", "กล่องแจ้งเตือน": "notification box", "แจ้งเตือน": "notification", "ที่อยู่ web": "URL", "ที่อยู่เว็บ": "URL", "queue พิจารณา": "review queue", "หน้า app": "app page", "เอกสารของ app": "app documentation", "ดูตัวอย่างบนเครื่อง": "local preview", "ข้อมูลอ้างอิงของบริษัท": "company reference data", "อ้างอิง": "reference", "ให้บริการ": "ให้บริการ", "ผู้รับผิดชอบ": "ผู้รับผิดชอบ", "คู่มือการใช้งาน": "คู่มือการใช้งาน"};
+  var GKEYS=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length});
+  function toEn(q){GKEYS.forEach(function(k){q=q.split(k).join(' '+GLOSS[k]+' ')});return q}
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+  /* theme */
+  var root=document.documentElement, saved=store('aegis-docs-theme');
+  if(saved)root.setAttribute('data-theme',saved);
+  $('#themeBtn').onclick=function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var nx=cur==='dark'?'light':'dark';root.setAttribute('data-theme',nx);store('aegis-docs-theme',nx);
+  };
+
+  /* drawer */
+  var side=$('#side'),mb=$('#menuBtn'),scrim=null;
+  function sideFade(){side.classList.toggle('fb',side.scrollTop+side.clientHeight<side.scrollHeight-2)}
+  side.addEventListener('scroll',sideFade,{passive:true});addEventListener('resize',sideFade);
+  function closeDrawer(){side.classList.remove('open');mb.setAttribute('aria-expanded','false');if(scrim){scrim.remove();scrim=null}}
+  mb.onclick=function(){if(side.classList.contains('open'))return closeDrawer();side.classList.add('open');mb.setAttribute('aria-expanded','true');
+    scrim=document.createElement('div');scrim.className='dscrim';scrim.onclick=closeDrawer;document.body.appendChild(scrim)};
+
+  /* tabs component */
+  var isWin=/Win/i.test((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent);
+  function tabPref(key,labels){var v=store('aegis-docs-tab-'+key);if(v&&labels.indexOf(v)>=0)return v;if(key==='os')return isWin?'Windows':'macOS';return labels[0]}
+  function selectTab(key,label){store('aegis-docs-tab-'+key,label);$$('.tabs[data-sync="'+key+'"]').forEach(function(g){applyTab(g,label)})}
+  function applyTab(g,label){
+    var secs=$$(':scope>section',g),has=secs.some(function(s){return s.dataset.tab===label});if(!has)label=secs[0].dataset.tab;
+    secs.forEach(function(s){s.hidden=s.dataset.tab!==label});
+    $$('[role=tab]',g).forEach(function(b){b.setAttribute('aria-selected',b.textContent===label?'true':'false');b.tabIndex=b.textContent===label?0:-1});
+  }
+  $$('.tabs').forEach(function(g,gi){
+    var secs=$$(':scope>section',g),key=g.dataset.sync||('t'+gi),labels=secs.map(function(s){return s.dataset.tab});
+    var bar=document.createElement('div');bar.setAttribute('role','tablist');
+    labels.forEach(function(l,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=l;
+      b.onclick=function(){g.dataset.sync?selectTab(key,l):applyTab(g,l)};
+      b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var n=(i+d+labels.length)%labels.length;
+        g.dataset.sync?selectTab(key,labels[n]):applyTab(g,labels[n]);bar.children[n].focus()};
+      bar.appendChild(b)});
+    secs.forEach(function(s){s.setAttribute('role','tabpanel')});
+    g.insertBefore(bar,g.firstChild);applyTab(g,tabPref(key,labels));
+  });
+
+  /* copy buttons on prompts */
+  $$('.prompt').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent='คัดลอก';
+    b.onclick=function(){var t=p.firstChild.textContent.trim();var done=function(){b.textContent='คัดลอกแล้ว';setTimeout(function(){b.textContent='คัดลอก'},1500)};
+      try{navigator.clipboard.writeText(t).then(done,function(){sel(p)})}catch(e){sel(p)}};p.appendChild(b)});
+  function sel(el){var r=document.createRange();r.selectNodeContents(el.firstChild);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+
+  /* router — every internal link is handled here, not left to the browser: a click on the link that is
+     already in the address bar fires no hashchange, and hash handling inside a sandboxed frame is not
+     something to depend on. The hash is still written, for deep links and the back button. */
+  var cur=null,spyLock=0;
+  function headerH(){var t=$('.top');return t?t.getBoundingClientRect().height:56}
+  function resolve(h){
+    h=decodeURIComponent((h||'').replace(/^#/,''));if(!h)return {p:'home',a:''};
+    var i=h.indexOf('.'),p=i<0?h:h.slice(0,i),a=i<0?'':h.slice(i+1);
+    if(PAGES[p])return {p:p,a:a};
+    if(ANCH[h]){var d=ANCH[h],j=d.indexOf('.');return j<0?{p:d,a:''}:{p:d.slice(0,j),a:d.slice(j+1)}}
+    return {p:'home',a:''};
+  }
+  function setSection(){}
+  function scrollToEl(el){var y=el.getBoundingClientRect().top+window.pageYOffset-headerH()-16;window.scrollTo(0,Math.max(0,y))}
+  function go(h,push){
+    var r=resolve(h),art=$('article[data-page="'+r.p+'"]');if(!art)return;
+    var changed=cur!==art;
+    if(changed){
+      $$('article.page').forEach(function(a){a.hidden=a!==art});cur=art;
+      setSection(PAGES[r.p].tab,true);
+      $$('.side a[data-p]').forEach(function(a){var on=a.dataset.p===r.p;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+      buildToc(art);closeDrawer();
+      var on=$('.side a.on');if(on&&innerWidth>900){var sr=side.getBoundingClientRect(),ar=on.getBoundingClientRect(),d=0;
+        if(ar.top<sr.top+44)d=ar.top-sr.top-44;else if(ar.bottom>sr.bottom-44)d=ar.bottom-sr.bottom+44;
+        if(d)side.scrollTo({top:side.scrollTop+d,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+      sideFade()
+    }
+    var t=r.a&&document.getElementById(r.a);
+    if(t&&art.contains(t)){scrollToEl(t);markToc(r.a);spyLock=Date.now()+700}
+    else{window.scrollTo(0,0);if(changed){var h1=$('h1',art);if(h1)h1.focus({preventScroll:true})}markToc(tocHs[0]?tocHs[0].id:null);spyLock=0}
+    var want='#'+r.p+(t?'.'+r.a:'');
+    if(push&&location.hash!==want){try{history.pushState(null,'',want)}catch(e){try{location.hash=want}catch(e2){}}}
+  }
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+    e.preventDefault();if(!modal.hidden)closeS();go(a.getAttribute('href'),true);
+  });
+  addEventListener('hashchange',function(){go(location.hash,false)});
+  addEventListener('popstate',function(){go(location.hash,false)});
+
+  /* "on this page": every section (h2) always listed; the sub-sections (h3) of the section being read
+     open under it, so a long page keeps a short list */
+  var tocHs=[];
+  function markToc(id){
+    var h2=null;
+    if(id){var el=document.getElementById(id);if(el){if(el.tagName==='H2')h2=el.id;else{var i=tocHs.indexOf(el);for(;i>=0;i--)if(tocHs[i].tagName==='H2'){h2=tocHs[i].id;break}}}}
+    $$('#toc a,.mtoc a').forEach(function(a){a.classList.toggle('on',!!id&&a.dataset.h===id);a.classList.toggle('in',!!h2&&a.dataset.h===h2&&id!==h2)});
+    $$('#toc .sub').forEach(function(g){g.hidden=g.dataset.of!==h2});
+  }
+  function buildToc(art){
+    var hs=$$('.content>h2[id],.content>h3[id]',art),toc=$('#toc'),m=$('.mtoc',art);tocHs=hs;
+    var n2=hs.filter(function(h){return h.tagName==='H2'}).length;
+    if(n2<2&&hs.length<3){toc.innerHTML='';if(m)m.hidden=true;tocHs=[];return}
+    var id=art.dataset.page,html='',open=null;
+    hs.forEach(function(h){
+      var link='<a href="#'+id+'.'+h.id+'" data-h="'+h.id+'"'+(h.tagName==='H3'?' class="h3"':'')+'>'+h.textContent+'</a>';
+      if(h.tagName==='H2'){if(open){html+='</div>';open=null}html+=link;html+='<div class="sub" data-of="'+h.id+'" hidden>';open=h.id}
+      else html+=link;
+    });
+    if(open)html+='</div>';
+    toc.innerHTML='<h5>ในหน้านี้</h5>'+html;
+    if(m){m.hidden=false;$('nav',m).innerHTML=html;$$('.sub',m).forEach(function(g){g.hidden=false})}
+  }
+  function spy(){
+    if(!tocHs.length||Date.now()<spyLock)return;
+    var line=headerH()+28,act=null;
+    for(var i=0;i<tocHs.length;i++){if(tocHs[i].getBoundingClientRect().top<=line)act=tocHs[i];else break}
+    if(window.innerHeight+window.pageYOffset>=document.documentElement.scrollHeight-4)act=tocHs[tocHs.length-1];
+    markToc(act?act.id:(tocHs[0]&&tocHs[0].id));
+  }
+  var spyQ=false;addEventListener('scroll',function(){if(spyQ)return;spyQ=true;requestAnimationFrame(function(){spyQ=false;spy()})},{passive:true});
+  ['wheel','touchmove','keydown'].forEach(function(ev){addEventListener(ev,function(){if(spyLock){spyLock=0;requestAnimationFrame(spy)}},{passive:true})});
+
+
+
+  /* search */
+  var idx=[];
+  $$('article.page').forEach(function(art){
+    var pid=art.dataset.page,meta=PAGES[pid],c=$('.content',art),seg={a:'',h:'',t:''},segs=[seg];
+    [].forEach.call(c.children,function(el){
+      if(el.tagName==='H2'&&el.id){seg={a:el.id,h:el.textContent,t:''};segs.push(seg)}
+      else if(!el.classList.contains('mtoc'))seg.t+=' '+el.textContent;
+    });
+    segs.forEach(function(s,i){if(!s.h&&i>0)return;idx.push({p:pid,a:s.a,title:meta.title,crumb:meta.crumb,h:s.h,t:s.t.replace(/\s+/g,' ').trim()})});
+  });
+  var modal=$('#smodal'),sq=$('#sq'),sres=$('#sres'),sel_i=0,lastFocus=null;
+  $('#kbhint').textContent=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?'⌘ K':'Ctrl K';
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function hl(s,terms){var o=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');o=o.replace(re,function(m){return '<mark>'+m+'</mark>'})});return o}
+  function openS(){lastFocus=document.activeElement;modal.hidden=false;sq.value='';render();sq.focus();document.body.style.overflow='hidden'}
+  function closeS(){modal.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  function render(){
+    var q=sq.value.trim().toLowerCase();
+    if(!q){sres.innerHTML='<div class="hint">พิมพ์คำที่ต้องการหา ค้นได้ทั้งภาษาไทยและภาษาอังกฤษ<br>ลองดู: <a href="#golive">ขอเผยแพร่</a> · <a href="#kit-setup">เตรียมเครื่อง</a> · <a href="#faq">ปัญหาที่พบบ่อย</a></div>';return}
+    var terms=toEn(q).toLowerCase().split(/\s+/).filter(Boolean);
+    var hits=idx.map(function(e){var T=e.title.toLowerCase(),H=e.h.toLowerCase(),X=e.t.toLowerCase(),sc=0;
+      for(var i=0;i<terms.length;i++){var t=terms[i],w=0;if(T.indexOf(t)>=0)w=6;else if(H.indexOf(t)>=0)w=4;else if(X.indexOf(t)>=0)w=1;else return null;sc+=w}
+      return {e:e,s:sc}}).filter(Boolean).sort(function(a,b){return b.s-a.s}).slice(0,30);
+    if(!hits.length){sres.innerHTML='<div class="none">ไม่พบผลลัพธ์สำหรับ “'+esc(sq.value)+'” ลองใช้คำที่สั้นลง หรือชื่อปุ่มตามที่เห็นบนหน้าจอ</div>';return}
+    sel_i=0;
+    sres.innerHTML=hits.map(function(h,i){var e=h.e,x=e.t,lx=x.toLowerCase(),pos=-1;terms.some(function(t){pos=lx.indexOf(t);return pos>=0});
+      var snip=pos<0?x.slice(0,120):(pos>50?'…':'')+x.slice(Math.max(0,pos-50),pos+90)+'…';
+      return '<a role="option" id="sr'+i+'" href="#'+e.p+(e.a?'.'+e.a:'')+'" aria-selected="'+(i===0)+'"><div class="t">'+hl(e.h||e.title,terms)+'</div><div class="c">'+esc(e.crumb+(e.h?' › '+e.title:''))+'</div><div class="x">'+hl(snip,terms)+'</div></a>'}).join('');
+  }
+  function move(d){var as=$$('a[role=option]',sres);if(!as.length)return;as[sel_i].setAttribute('aria-selected','false');sel_i=(sel_i+d+as.length)%as.length;as[sel_i].setAttribute('aria-selected','true');as[sel_i].scrollIntoView({block:'nearest'});sq.setAttribute('aria-activedescendant',as[sel_i].id)}
+  sq.addEventListener('input',render);
+  sq.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();move(1)}else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}
+    else if(e.key==='Enter'){var a=$$('a[role=option]',sres)[sel_i];if(a){e.preventDefault();closeS();go(a.getAttribute('href'),true)}}});
+  $('#sbtn').onclick=openS;
+  go(location.hash,false);$('#sclose').onclick=closeS;
+  modal.addEventListener('mousedown',function(e){if(e.target===modal)closeS()});
+  document.addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();modal.hidden?openS():closeS();return}
+    if(e.key==='Escape'){if(!modal.hidden)closeS();else if(side.classList.contains('open'))closeDrawer();return}
+    if(e.key==='/'&&modal.hidden&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){e.preventDefault();openS()}
+  });
+})();
+</script>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="ภาพขยาย"><button class="x" type="button" aria-label="ปิด">×</button><img alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),im=lb.querySelector('img');
+  document.addEventListener('click',function(e){var t=e.target;
+    if(t.tagName==='IMG'&&t.closest('.shot')){im.src=t.currentSrc||t.src;im.alt=t.alt;lb.hidden=false;document.body.style.overflow='hidden';return}
+    if(!lb.hidden&&(t===lb||t===im||t.classList.contains('x'))){lb.hidden=true;document.body.style.overflow='';}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden){lb.hidden=true;document.body.style.overflow='';}});
+})();
+</script>
+<script>
+(function(){ // PDF menu: close on a pick, an outside click or Escape
+  var m=document.querySelector('.pdfmenu'); if(!m) return;
+  document.addEventListener('click',function(e){if(m.open&&(!m.contains(e.target)||e.target.closest('.pdfpop a')))m.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
+})();
+</script>
+</body>
+</html>

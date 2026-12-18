@@ -1,0 +1,144 @@
+<article class="page" data-page="signin" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>ใช้งาน Store</span></nav><h1 tabindex="-1">Sign in</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="signin">เข้าสู่ AEGIS Store</h2>
+<div class="tags"><span class="path">appstore.company.co.th</span><span class="role u">user</span><span class="role b">builder</span><span class="role a">admin</span></div>
+<p class="lede">เปิด <code>appstore.company.co.th</code> ใน browser ถ้ายังไม่ได้ sign in จะเห็นกล่อง sign in ของ <span class="ui">AEGIS Store</span> พนักงานของบริษัท sign in ด้วยบัญชี Google ของบริษัท คนนอกบริษัทที่ได้รับเชิญ sign in ด้วย email และ password</p>
+<ul>
+  <li><b>พนักงาน</b> ที่มีบัญชี <code>@company.co.th</code> ดู<a href="#signin.signin-google">Sign in ด้วย Google</a></li>
+  <li><b>คนนอกบริษัท</b> (external user) ดู<a href="#signin.signin-external">Sign in แบบ guest</a></li>
+</ul>
+<p>Sign in ครั้งหนึ่งใช้ได้ 14 วันบน browser นั้น หลังจากนั้น store จะให้ sign in ใหม่</p>
+
+<h2 id="signin-google">Sign in ด้วย Google (พนักงาน)</h2>
+<div class="tags"><span class="role u">user</span><span class="role b">builder</span><span class="role a">admin</span></div>
+<ol class="steps">
+  <li><b>เปิด <code>appstore.company.co.th</code></b> กล่อง sign in แสดงข้อความ <span class="ui">Sign in with your account.</span></li>
+  <li><b>กดปุ่ม Google</b> ข้อความบนปุ่มเป็นภาษาตาม browser ของคุณ เช่น <span class="ui">ลงชื่อเข้าใช้ด้วย Google</span> หรือ <span class="ui">Sign in with Google</span>
+    <figure class="shot"><img width="460" height="298" src="img/signin/google-01-card.webp" alt="กล่อง sign in ของ AEGIS Store มี logo AEGIS ชื่อ AEGIS Store ข้อความ Sign in with your account. กรอบหมายเลข 1 ล้อมปุ่ม ลงชื่อเข้าใช้ด้วย Google ด้านล่างมี link Not in the organization? Sign in as a guest" loading="lazy">
+      <figcaption><span class="n">1</span> ปุ่ม sign in ด้วย Google</figcaption></figure></li>
+  <li><b>เลือกบัญชี <code>@company.co.th</code></b> ในหน้าต่างของ Google ถ้ายังไม่เคย sign in บัญชีนี้ใน browser Google จะถาม email และ password ก่อน (หน้าจอนี้เป็นของ Google ไม่มีภาพในคู่มือ) ถ้า browser จำบัญชีไว้แล้ว อาจ sign in ให้เองโดยไม่ต้องเลือก</li>
+  <li><b>เข้า Store</b> เมื่อ sign in สำเร็จ หน้าจอเปลี่ยนเป็น Store ทันที (ดูบท <a href="#store">Store</a>)</li>
+</ol>
+<div class="note"><b>ใช้บัญชีบริษัทเท่านั้น</b><p>บัญชี Gmail ส่วนตัวหรือบัญชีที่ไม่ได้เป็น member ของ store จะ sign in ผ่าน Google ได้ แต่จะเจอหน้า <span class="ui">No access</span> (ดู<a href="#signin.signin-noaccess">ไม่มีสิทธิ์เข้า store</a>)</p></div>
+<p>ถ้า admin เปิด <b>two-step sign-in</b> ให้พนักงาน store จะขอรหัส 6 หลักทาง email หลัง sign in กับ Google ด้วย ขั้นตอนเหมือน<a href="#signin.signin-code">ขั้นใส่รหัส</a>ของคนนอก</p>
+
+<h3 id="signin-app-link">Sign in เมื่อเปิด link ของ app</h3>
+<p>ถ้าเปิด link ของ app (ที่ <code>apps.company.co.th</code>) ขณะยังไม่ได้ sign in จะเห็นกล่อง sign in หน้าตาเดียวกัน sign in แบบเดียวกันแล้ว store พากลับไปที่ app ที่จะเปิด</p>
+<figure class="shot"><img width="460" height="298" src="img/signin/app-host-card.webp" alt="กล่อง sign in ของ AEGIS Store ที่ apps.company.co.th มีปุ่ม ลงชื่อเข้าใช้ด้วย Google และ link Not in the organization? Sign in as a guest" loading="lazy">
+  <figcaption>กล่อง sign in เมื่อเปิด link ของ app</figcaption></figure>
+
+<h2 id="signin-external">Sign in แบบ guest (คนนอกบริษัท)</h2>
+<div class="tags"><span class="role u">external user</span></div>
+<p>คนนอกบริษัทต้องได้รับเชิญจาก admin ก่อน คำเชิญมาทาง email พร้อม link สำหรับตั้ง password หลังจากนั้นใช้ email และ password นี้ sign in</p>
+
+<h3 id="signin-setpw">ตั้ง password ครั้งแรก</h3>
+<ol class="steps">
+  <li><b>เปิด link ใน email คำเชิญ</b> link ใช้ได้ 7 วันและใช้ได้ครั้งเดียว หน้าที่เปิดขึ้นแสดง <span class="ui">Welcome! Choose a password for …</span> พร้อม email ของคุณ</li>
+  <li><b>พิมพ์ password สองครั้ง</b> แล้วกด <span class="ui">Save password</span> คำแนะนำใต้ปุ่มบอกว่าวลีสั้น ๆ ที่จำได้ใช้ได้ดี ความยาวสำคัญกว่าสัญลักษณ์
+    <figure class="shot"><img width="500" height="438" src="img/signin/external-setpw.webp" alt="หน้าตั้ง password ข้อความ Welcome! Choose a password for guest@partner.co.th to finish setting up. กรอบหมายเลข 1 ล้อมช่อง password กรอบหมายเลข 2 ล้อมช่องพิมพ์ซ้ำ กรอบหมายเลข 3 ล้อมปุ่ม Save password" loading="lazy">
+      <figcaption><span class="n">1</span> password <span class="n">2</span> พิมพ์ซ้ำ <span class="n">3</span> Save password</figcaption></figure></li>
+  <li><b>เห็น <span class="ui">✓ Password saved. Taking you to sign in…</span></b> แล้ว store พาไปที่หน้า sign in</li>
+</ol>
+<div class="tw"><table>
+  <thead><tr><th>ข้อความ</th><th>ทำอย่างไร</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">The two passwords don't match.</span></td><td>พิมพ์ทั้งสองช่องให้ตรงกัน</td></tr>
+    <tr><td><span class="ui">This link has expired. Ask a store admin to send you a new invitation.</span></td><td>เกิน 7 วันแล้ว ขอคำเชิญใหม่จาก admin</td></tr>
+    <tr><td><span class="ui">This link was already used. …</span></td><td>link ถูกใช้ไปแล้ว ถ้าไม่ใช่คุณใช้ ให้ขอ link ใหม่จาก admin</td></tr>
+    <tr><td><span class="ui">This link is incomplete — open the one from your email again.</span></td><td>เปิด link จาก email อีกครั้ง โดยคัดลอกให้ครบ</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="signin-guest">Sign in ด้วย email และ password</h3>
+<ol class="steps">
+  <li><b>กด <span class="ui">Not in the organization? Sign in as a guest ›</span></b> ใต้ปุ่ม Google
+    <figure class="shot"><img width="460" height="298" src="img/signin/external-01-toggle.webp" alt="กล่อง sign in ส่วนอื่นถูกหรี่ลง กรอบหมายเลข 1 ล้อม link Not in the organization? Sign in as a guest" loading="lazy">
+      <figcaption><span class="n">1</span> เปิดช่อง sign in แบบ guest</figcaption></figure></li>
+  <li><b>พิมพ์ email และ password แล้วกด <span class="ui">Sign in</span></b>
+    <figure class="shot"><img width="460" height="491" src="img/signin/external-02-form.webp" alt="กล่อง sign in ที่เปิดส่วน guest แล้ว กรอบหมายเลข 1 ล้อมช่อง you@example.com หมายเลข 2 ล้อมช่อง Password หมายเลข 3 ล้อมปุ่ม Sign in หมายเลข 4 ล้อม link Forgot password?" loading="lazy">
+      <figcaption><span class="n">1</span> email <span class="n">2</span> Password <span class="n">3</span> Sign in <span class="n">4</span> Forgot password?</figcaption></figure></li>
+  <li><b>ถ้า store ขอรหัส ให้ทำ<a href="#signin.signin-code">ขั้นใส่รหัส</a></b> ถ้าไม่ขอ จะเข้า Store ทันที</li>
+</ol>
+<p>ถ้า email หรือ password ไม่ถูก จะเห็นข้อความใต้ปุ่ม <span class="ui">Sign in</span></p>
+<figure class="shot"><img width="460" height="434" src="img/signin/external-err-password.webp" alt="ส่วน guest ของกล่อง sign in กรอบหมายเลข 1 ล้อมข้อความ That email and password don't match. If you've forgotten it, use the link below." loading="lazy">
+  <figcaption><span class="n">1</span> email และ password ไม่ตรงกัน</figcaption></figure>
+<div class="tw"><table>
+  <thead><tr><th>ข้อความ</th><th>ทำอย่างไร</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Enter your email and password.</span></td><td>กรอกให้ครบทั้งสองช่อง</td></tr>
+    <tr><td><span class="ui">That email and password don't match. …</span></td><td>ตรวจตัวสะกด หรือกด <span class="ui">Forgot password?</span></td></tr>
+    <tr><td><span class="ui">Too many attempts — wait a few minutes and try again.</span></td><td>รอสักครู่แล้วลองใหม่</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="signin-code">ขั้นใส่รหัส 6 หลัก</h3>
+<p>ถ้า admin เปิด two-step sign-in หลังกด <span class="ui">Sign in</span> store ส่งรหัส 6 หลักไปที่ email ของคุณ email นี้มีแค่รหัส ไม่มี link</p>
+<figure class="shot"><img width="460" height="402" src="img/signin/external-03-code.webp" alt="กล่อง sign in ข้อความ Enter the 6-digit code we emailed to guest@partner.co.th. กรอบหมายเลข 1 ล้อมช่องรหัสที่มี 482 913 หมายเลข 2 ล้อม checkbox Trust this browser for 5 days หมายเลข 3 ล้อมปุ่ม Continue หมายเลข 4 ล้อม link Send a new code หมายเลข 5 ล้อม link Use a different account" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>ช่องรหัส</b>: พิมพ์ 6 หลักจาก email</li>
+  <li><span class="n">2</span> <b><span class="ui">Trust this browser for 5 days</span></b>: ติ๊กถ้าเป็นเครื่องของคุณเอง store จะไม่ถามรหัสบน browser นี้ 5 วัน</li>
+  <li><span class="n">3</span> <b><span class="ui">Continue</span></b>: ยืนยันรหัส</li>
+  <li><span class="n">4</span> <b><span class="ui">Send a new code</span></b>: ขอรหัสใหม่</li>
+  <li><span class="n">5</span> <b><span class="ui">Use a different account</span></b>: กลับไป sign in ด้วยบัญชีอื่น</li>
+</ol>
+<ul>
+  <li>รหัสใช้ได้ 10 นาทีและใช้ได้ครั้งเดียว พิมพ์ผิดได้ 5 ครั้ง</li>
+  <li>ขอรหัสใหม่ได้ห่างกันอย่างน้อย 1 นาที และไม่เกิน 5 ครั้งต่อชั่วโมง</li>
+  <li>ไม่เห็น email ให้ดูใน folder spam</li>
+</ul>
+<div class="tw"><table>
+  <thead><tr><th>ข้อความ</th><th>ทำอย่างไร</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">That code isn't right. Check the email and try again.</span></td><td>ตรวจรหัสใน email แล้วพิมพ์ใหม่</td></tr>
+    <tr><td><span class="ui">Too many wrong tries. Send a new code.</span></td><td>กด <span class="ui">Send a new code</span></td></tr>
+    <tr><td><span class="ui">That code is no longer valid. Send a new one.</span></td><td>รหัสหมดอายุ ขอรหัสใหม่</td></tr>
+    <tr><td><span class="ui">A code was sent a moment ago. Check your inbox, and your spam folder.</span></td><td>รอ email ที่ส่งไปแล้ว</td></tr>
+    <tr><td><span class="ui">Too many codes were sent to this address. Try again in an hour.</span></td><td>รอหนึ่งชั่วโมง</td></tr>
+    <tr><td><span class="ui">The code could not be sent: this store's email is not working. Ask your store admin.</span></td><td>แจ้ง admin</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="signin-forgot">ลืม password</h3>
+<ol class="steps">
+  <li><b>กด <span class="ui">Forgot password?</span></b> ในส่วน guest</li>
+  <li><b>ตรวจ email แล้วกด <span class="ui">Email me a reset link</span></b>
+    <figure class="shot"><img width="460" height="329" src="img/signin/external-forgot-01.webp" alt="ส่วน guest ของกล่อง sign in กรอบหมายเลข 1 ล้อมช่อง email กรอบหมายเลข 2 ล้อมปุ่ม Email me a reset link ด้านล่างมี link Back to sign in" loading="lazy">
+      <figcaption><span class="n">1</span> email <span class="n">2</span> Email me a reset link</figcaption></figure></li>
+  <li><b>เปิด email แล้วกด link</b> ข้อความยืนยันบอกว่า ถ้า email นี้มีบัญชีใน store จะมี link ส่งไปให้ จากนั้นตั้ง password ใหม่แบบเดียวกับ<a href="#signin.signin-setpw">ตั้ง password ครั้งแรก</a> (หน้าจะแสดง <span class="ui">Choose a new password for …</span>)
+    <figure class="shot"><img width="460" height="284" src="img/signin/external-forgot-02.webp" alt="กรอบหมายเลข 3 ล้อมข้อความ If guest@partner.co.th has an account here, a reset link is on its way. Check your inbox. ด้านล่างมี link Back to sign in" loading="lazy">
+      <figcaption><span class="n">3</span> ส่ง link แล้ว</figcaption></figure></li>
+</ol>
+<p>กด <span class="ui">← Back to sign in</span> เพื่อกลับไปที่ช่อง email และ password</p>
+<div class="note"><b>สิ่งที่คนนอกเห็น</b><p>external user เห็นเฉพาะ app ที่เปิดให้ตัวเอง ไม่มีปุ่ม <span class="ui">Console</span> และไม่มี <span class="ui">My Account</span> ถ้ายังไม่มี app ที่แชร์ให้ Store จะแสดง <span class="ui">Nothing has been shared with you yet.</span></p></div>
+
+<h2 id="signin-signout">Sign out</h2>
+<div class="tags"><span class="path">menu user <i>›</i> Sign out</span><span class="role u">user</span><span class="role b">builder</span><span class="role a">admin</span></div>
+<ol class="steps">
+  <li><b>กด email ของคุณ</b> ที่มุมขวาบนของ Store หรือ Console</li>
+  <li><b>กด <span class="ui">Sign out</span></b>
+    <figure class="shot"><img width="600" height="230" src="img/signin/signout-menu.webp" alt="มุมขวาบนของ Store กรอบหมายเลข 1 ล้อมปุ่ม somchai@company.co.th menu ที่เปิดอยู่มี My Account และ Sign out กรอบหมายเลข 2 ล้อม Sign out" loading="lazy">
+      <figcaption><span class="n">1</span> email ของคุณ <span class="n">2</span> Sign out</figcaption></figure></li>
+</ol>
+<p>บนมือถือ กดปุ่ม menu (สามขีด) มุมซ้ายบน แล้วกด <span class="ui">Sign out</span> ในกลุ่ม <span class="ui">Account</span> ด้านล่าง ใน app ที่มีแถบด้านบนของ store ใช้ <span class="ui">Sign out</span> ใน menu email ของแถบนั้นได้เช่นกัน</p>
+<div class="note warn"><b>Sign out จาก store ไม่ได้ sign out จาก Google</b><p>บัญชี Google ยังค้างอยู่ใน browser ถ้าใช้เครื่องที่คนอื่นใช้ร่วม ให้ sign out จาก Google ด้วย หลัง sign out store จะไม่เลือกบัญชีให้เองในครั้งถัดไป</p></div>
+
+<h2 id="signin-noaccess">ไม่มีสิทธิ์เข้า store</h2>
+<p>ถ้า sign in ด้วยบัญชีที่ไม่ได้เป็น member ของ store จะเห็นกล่อง <span class="ui">No access</span> พร้อมข้อความ <span class="ui">You're signed in, but your account isn't a member of this store. Contact your store admin to be added.</span></p>
+<figure class="shot"><img width="480" height="278" src="img/signin/no-access.webp" alt="กล่อง No access ข้อความ You're signed in, but your account isn't a member of this store. Contact your store admin to be added. กรอบหมายเลข 1 ล้อมปุ่ม Sign in as someone else" loading="lazy">
+  <figcaption><span class="n">1</span> Sign in as someone else</figcaption></figure>
+<ul>
+  <li>ถ้าเลือกบัญชีผิด (เช่น Gmail ส่วนตัว) กด <span class="ui">Sign in as someone else</span> แล้วเลือกบัญชี <code>@company.co.th</code></li>
+  <li>ถ้าเป็นบัญชีที่ถูกแล้ว ขอให้ admin เพิ่มคุณเป็น member</li>
+</ul>
+
+<h3 id="signin-problems">ปัญหาอื่นตอน sign in</h3>
+<div class="tw"><table>
+  <thead><tr><th>สิ่งที่เห็น</th><th>ทำอย่างไร</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Couldn't load sign-in. Check your connection or turn off any content/ad blocker, then retry.</span></td><td>ตรวจ internet ปิด ad blocker สำหรับ store แล้วกด <span class="ui">Retry</span></td></tr>
+    <tr><td><span class="ui">Down for maintenance</span> หรือ <span class="ui">Store unavailable</span></td><td>store ปิดปรับปรุงชั่วคราว ลองใหม่ภายหลัง</td></tr>
+    <tr><td>หน้าข้อตกลงการใช้งาน</td><td>ถ้า admin ตั้งข้อตกลงไว้ ต้องกดยอมรับก่อนเข้า store ครั้งแรก</td></tr>
+  </tbody>
+</table></div>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#about"><small>← ก่อนหน้า</small>รู้จัก AEGIS</a><a class="nx" href="#store"><small>ถัดไป →</small>Store</a></nav></article>

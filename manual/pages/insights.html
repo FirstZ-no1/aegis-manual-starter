@@ -1,0 +1,146 @@
+<article class="page" data-page="insights" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Admin</span></nav><h1 tabindex="-1">Insights</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="insights-intro">Insights คืออะไร</h2>
+<div class="tags"><span class="path">Console <i>›</i> Insights</span><span class="role a">admin ที่มี permission Insights</span></div>
+<p class="lede">Insights ตอบคำถามเดียว: app นี้มีคนใช้จริงไหม และคุ้มที่จะเก็บไว้หรือเปล่า ตัวเลขมาจากการใช้งานที่ store บันทึกอยู่แล้ว ดูได้ทั้ง store, ราย team และราย app สร้าง dashboard ใหม่ได้ด้วยการพิมพ์บอก AI และส่งออกเป็น PDF หรือ CSV</p>
+<p>Insights ไม่แสดงค่าใช้จ่าย, quota หรือสถานะของบริการ เรื่องเหล่านั้นอยู่ที่ <a href="#admin-overview">Overview</a> นับเฉพาะการใช้งานบน <b>Live</b> การเปิด app บน Staging ไม่ถูกนับ</p>
+<div class="note tip"><b>Builder ก็เห็น Insights ของ app ตัวเอง</b><p>เมื่อ app live แล้ว builder เห็น tab <span class="ui">Insights</span> ในหน้า app ของตัวเอง เป็น dashboard ราย app แบบอ่านอย่างเดียว ตัวเลขเดียวกับที่ admin เห็น (ดู <a href="#app-page">หน้า app</a>)</p></div>
+
+<h2 id="insights-controls">ตัวเลือกด้านบน</h2>
+<figure class="shot"><img src="img/insights/controls.webp" width="960" height="144" alt="แถวตัวเลือกของหน้า Insights กรอบ 1 team กรอบ 2 app กรอบ 3 dashboard กรอบ 4 ช่วงเวลา กรอบ 5 ปุ่ม New กรอบ 6 ปุ่ม Export" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>Team</b>: <span class="ui">Global</span> = ทั้ง store เลือก team แล้วจะรวม team ย่อยข้างใต้ด้วย เช่น เลือก Finance ได้ Finance และ Payroll admin ที่ดูแลบาง team เห็นเฉพาะ team ของตัวเอง (ไม่แสดงถ้า store มี team เดียว)</li>
+  <li><span class="n">2</span> <b>App</b>: <span class="ui">All apps</span> หรือเลือก app เดียว (พิมพ์ค้นหาได้) รายการมีเฉพาะ app ที่ live ใน team ที่เลือก</li>
+  <li><span class="n">3</span> <b>Dashboard</b>: dashboard ที่มีให้ และ dashboard ที่ admin บันทึกไว้ (ต่อท้ายรายการ)</li>
+  <li><span class="n">4</span> <b>ช่วงเวลา</b>: <span class="ui">Last 30 days</span>, <span class="ui">Last 90 days</span>, <span class="ui">Last 6 months</span>, <span class="ui">Last 12 months</span></li>
+  <li><span class="n">5</span> <b><span class="ui">New</span></b>: สร้าง dashboard ใหม่ด้วย AI (<a href="#insights.insights-generate">ดูด้านล่าง</a>)</li>
+  <li><span class="n">6</span> <b><span class="ui">Export</span></b>: PDF หรือ CSV (<a href="#insights.insights-export">ดูด้านล่าง</a>)</li>
+</ol>
+<div class="shots2">
+<figure class="shot"><img src="img/insights/menu-dashboard.webp" width="320" height="260" alt="รายการ dashboard ที่เปิดอยู่ มี Overview, Adoption, Delivery" loading="lazy"><figcaption>Dashboard ของทั้ง store</figcaption></figure>
+<figure class="shot"><img src="img/insights/menu-period.webp" width="320" height="260" alt="รายการช่วงเวลา Last 30 days, Last 90 days, Last 6 months, Last 12 months" loading="lazy"><figcaption>ช่วงเวลา</figcaption></figure>
+</div>
+<p>กราฟแสดงเฉพาะช่วงที่ store มีข้อมูลจริง ถ้าเลือก 12 เดือนแต่ store เพิ่งเก็บข้อมูลมา 3 เดือน กราฟจะมี 3 เดือน ไม่เติมศูนย์</p>
+
+<h2 id="insights-builtin">Dashboard ที่มีให้</h2>
+<p>เมื่อเลือก <span class="ui">All apps</span> มี dashboard ของทั้ง store สามแบบ เมื่อเลือก app เดียวจะได้ dashboard ราย app</p>
+<div class="tabs">
+<section data-label="Overview">
+<p>ภาพรวมการใช้งานของ store</p>
+<figure class="shot"><img src="img/insights/dash-overview.webp" width="960" height="774" alt="Dashboard Overview มีการ์ด App opens, People using apps, Live apps, เกจ Staff who used an app, กราฟ Opens over time, โดนัท Share of all use และแท่ง Most used apps" loading="lazy"></figure>
+<div class="tw"><table>
+  <thead><tr><th>Panel</th><th>บอกอะไร</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">App opens</span></td><td>จำนวนครั้งที่เปิด app ทั้งหมด เทียบกับช่วงก่อนหน้า</td></tr>
+    <tr><td><span class="ui">People using apps</span></td><td>จำนวนคนที่ใช้ (นับคนละครั้ง แม้ใช้หลาย app) และจำนวนคนใน member list</td></tr>
+    <tr><td><span class="ui">Live apps</span></td><td>App ที่ live เทียบกับ app ที่สร้างทั้งหมด</td></tr>
+    <tr><td><span class="ui">Staff who used an app</span></td><td>สัดส่วนคนใน member list ที่เปิด app อย่างน้อยหนึ่งตัวในเดือนที่ผ่านมา</td></tr>
+    <tr><td><span class="ui">Opens over time</span></td><td>จำนวนครั้งที่เปิดรายวัน (หรือรายเดือนเมื่อเลือก 6–12 เดือน)</td></tr>
+    <tr><td><span class="ui">Share of all use</span></td><td>สัดส่วนการใช้ของ 5 app แรก ที่เหลือรวมเป็น Other</td></tr>
+    <tr><td><span class="ui">Most used apps</span></td><td>5 app ที่เปิดมากที่สุด</td></tr>
+    <tr><td><span class="ui">Use by category</span></td><td>การใช้แยกตาม category ของ app</td></tr>
+    <tr><td><span class="ui">Whose apps get used</span></td><td>การใช้แยกตาม builder ที่เป็นเจ้าของ app</td></tr>
+  </tbody>
+</table></div>
+</section>
+<section data-label="Adoption">
+<p>คนรับ app ไปใช้จริงแค่ไหน และกลับมาใช้ซ้ำหรือไม่</p>
+<figure class="shot"><img src="img/insights/dash-adoption.webp" width="960" height="774" alt="Dashboard Adoption มีแท่ง Reach, Tried once and never returned, Came back versus used once, Which way apps are heading และตาราง Access and use app by app" loading="lazy"></figure>
+<div class="tw"><table>
+  <thead><tr><th>Panel</th><th>บอกอะไร</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Reach — how many people, of those who could</span></td><td>จำนวนคนที่ใช้ และสัดส่วนเทียบกับคนที่มีสิทธิ์เปิด app (เรียงตามจำนวนคน)</td></tr>
+    <tr><td><span class="ui">Tried once and never returned</span></td><td>สัดส่วนคนที่ลองครั้งเดียวแล้วไม่กลับมา ราย app</td></tr>
+    <tr><td><span class="ui">Came back, versus used once</span></td><td>คนที่ใช้ เทียบกับคนที่กลับมาใช้ซ้ำ</td></tr>
+    <tr><td><span class="ui">Which way apps are heading</span></td><td>จำนวน app ที่ใช้มากขึ้น คงที่ หรือไม่มีคนใช้เลย</td></tr>
+    <tr><td><span class="ui">Access and use, app by app</span></td><td>ตาราง: คนที่มีสิทธิ์, คนที่ใช้, reach ของทุก app</td></tr>
+    <tr><td><span class="ui">How apps are used</span></td><td>จำนวน app ตามจังหวะการใช้ เช่น ใช้ทุกวัน, ใช้วันทำงาน, ใช้ช่วงสิ้นเดือน, เงียบไปแล้ว</td></tr>
+    <tr><td><span class="ui">Reached people — and kept them?</span></td><td>จุดของแต่ละ app: reach เทียบกับสัดส่วนคนที่ใช้ครั้งเดียว</td></tr>
+  </tbody>
+</table></div>
+</section>
+<section data-label="Delivery">
+<p>การสร้างและเผยแพร่ app ของทั้ง store</p>
+<p>ภาพตัวอย่างของ Delivery ตอนที่ยังไม่มีข้อมูลอยู่ใน <a href="#insights.insights-states">เมื่อ panel ไม่มีตัวเลข</a></p>
+<div class="tw"><table>
+  <thead><tr><th>Panel</th><th>บอกอะไร</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">New apps started</span></td><td>จำนวน app ที่สร้างใหม่ตามช่วงเวลา</td></tr>
+    <tr><td><span class="ui">Apps published</span></td><td>จำนวน app ที่ go-live</td></tr>
+    <tr><td><span class="ui">Days waiting for a decision</span></td><td>จำนวนวันที่คำขอ go-live รอ admin ตัดสิน</td></tr>
+    <tr><td><span class="ui">Sent back rather than published</span></td><td>สัดส่วนคำขอที่ถูกส่งกลับ</td></tr>
+    <tr><td><span class="ui">Published by builder</span></td><td>จำนวน app ที่ go-live แยกตาม builder</td></tr>
+    <tr><td><span class="ui">How to read this</span></td><td>คำอธิบายวิธีอ่าน dashboard นี้</td></tr>
+  </tbody>
+</table></div>
+</section>
+<section data-label="ราย app">
+<p>เลือก app ในตัวเลือกที่ 2 เพื่อดู dashboard <span class="ui">This app</span> แถวบนสุดสรุป reach, จำนวนคนใน 30 วัน และคนที่กลับมาใช้</p>
+<figure class="shot"><img src="img/insights/dash-app.webp" width="960" height="816" alt="Dashboard ราย app ของ Expense Tracker แถวสรุป reached, people (30d), came back แล้วตามด้วย How this app is used ป้าย Monthly peak, เกจ Reach, People using it, Came back และ Visits, Time spent per visit, Screens per visit ที่ขึ้น Nothing in this period" loading="lazy"></figure>
+<ul>
+  <li><span class="ui">How this app is used</span>: จังหวะการใช้เป็นคำเดียว เช่น <span class="ui">Monthly peak</span> พร้อมเหตุผล</li>
+  <li><span class="ui">Reach</span>, <span class="ui">People using it</span>, <span class="ui">Came back</span>, <span class="ui">Visits</span>, <span class="ui">Time spent per visit</span>, <span class="ui">Screens per visit</span></li>
+  <li><span class="ui">Opens over time</span>, <span class="ui">When it gets used</span> (วันในสัปดาห์), <span class="ui">Tried once, never again</span>, <span class="ui">Screens people open</span>, <span class="ui">Phone or desktop</span></li>
+</ul>
+<p>ถ้า app ประกาศตัววัดผลของตัวเอง (builder สั่ง agent ด้วย <code>/appstore-measures</code> ดู <a href="#kit-reference">Kit reference</a>) จะมี dashboard <span class="ui">What this app does</span> เพิ่มในตัวเลือก dashboard แสดงตัวเลขของงานจริง เช่น จำนวนคำขอที่ส่ง หรือมูลค่าที่อนุมัติ พร้อมหน่วยที่ app กำหนด</p>
+</section>
+</div>
+
+<h3 id="insights-states">เมื่อ panel ไม่มีตัวเลข</h3>
+<p>Panel ที่แสดงไม่ได้จะมีกล่องเส้นประขนาดเท่าเดิม บอกเหตุผล และปุ่มให้ทำต่อ แถบสีส้มด้านบนบอกว่ามีกี่ panel ที่ต้องดู</p>
+<figure class="shot"><img src="img/insights/dash-delivery.webp" width="960" height="774" alt="Dashboard Delivery ที่ยังไม่มีข้อมูล แถบสีส้มด้านบน และ panel New apps started, Apps published, Days waiting for a decision, Sent back rather than published ขึ้น Nothing in this period พร้อมปุ่ม Widen the range" loading="lazy"></figure>
+<div class="tw"><table>
+  <thead><tr><th>ข้อความ</th><th>หมายความว่า</th><th>ทำอะไรได้</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Nothing in this period</span></td><td>ไม่มีการใช้งานในช่วงที่เลือก</td><td>กด <span class="ui">Widen the range</span> เพื่อขยายช่วงเวลา</td></tr>
+    <tr><td><span class="ui">Not recorded yet</span></td><td>Store นี้ยังไม่ได้เก็บตัววัดนี้</td><td>—</td></tr>
+    <tr><td>App ไม่บันทึกตัววัดนี้แล้ว</td><td>App เลิกประกาศตัววัดนั้น ข้อมูลเก่ายังอยู่</td><td>เลือกตัววัดอื่น</td></tr>
+    <tr><td>App ถูกลบ</td><td>Dashboard ที่บันทึกไว้อ้างถึง app ที่ไม่มีแล้ว</td><td>ลบ dashboard</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="insights-generate">สร้าง dashboard ด้วย AI</h2>
+<p>บอกเป็นประโยคว่าอยากรู้อะไร AI ของ store จะเลือก panel จากตัววัดที่ store มีให้ AI สร้างตัววัดที่ไม่มีอยู่จริงไม่ได้ แต่ละครั้งใช้ credits จาก AI ของ store (ไม่หัก budget ของ app ไหน) และระบบแสดงว่าใช้ไปเท่าไร</p>
+<ol class="steps">
+  <li><b>กด <span class="ui">New</span></b> (ถ้ากำลังดู dashboard ที่บันทึกไว้ ปุ่มจะเป็นเมนู ให้เลือก <span class="ui">Describe a new one</span>)</li>
+  <li><b>พิมพ์คำถามในช่อง <span class="ui">What do you want to know?</span></b> (ไม่เกิน 500 ตัวอักษร) เลือก model ได้ถ้า store มีหลาย model (<span class="ui">Store default model</span> = ตามที่ store ตั้ง) แล้วกด <span class="ui">Draft it</span> (หรือ Ctrl/⌘ + Enter)
+    <figure class="shot"><img src="img/insights/ask.webp" width="960" height="236" alt="กล่อง What do you want to know? มีคำถามพิมพ์ไว้ ตัวเลือก model และปุ่ม Cancel กรอบ 1 ล้อมปุ่ม Draft it" loading="lazy">
+      <figcaption><span class="n">1</span> ปุ่ม Draft it</figcaption></figure></li>
+  <li><b>รอบนหน้านี้</b> ระหว่างรอ หน้าจะแสดงโครง panel สีเทาพร้อมข้อความ <span class="ui">Stay on this page</span> ถ้าออกจากหน้า จะไม่ได้ผลลัพธ์แต่ credits ถูกใช้ไปแล้ว</li>
+  <li><b>ตรวจ draft</b> แถบสีฟ้าด้านบนบอกว่ายังไม่บันทึก (<span class="ui">not saved yet — visible only to you</span>), model ที่ใช้ และ credits ที่ใช้ แก้ชื่อ dashboard ในช่องซ้ายได้
+    <figure class="shot"><img src="img/insights/draft.webp" width="960" height="500" alt="Draft dashboard ที่ AI สร้าง แถบสีฟ้ามีช่องชื่อ ข้อความ not saved yet และ credits ที่ใช้ ปุ่ม Ask for a change, Discard, Save ด้านล่างเป็น panel ที่สร้างขึ้น" loading="lazy">
+      <figcaption>Draft: ยังไม่บันทึก</figcaption></figure>
+    <ul>
+      <li><span class="ui">Ask for a change</span>: บอกสิ่งที่จะเปลี่ยน เช่น "เอาโดนัทออก เพิ่ม reach ของแต่ละ app" แล้วกด <span class="ui">Apply it</span> panel ที่ไม่ได้พูดถึงจะคงเดิม</li>
+      <li><span class="ui">Discard</span>: ทิ้ง draft</li>
+      <li><span class="ui">Save</span>: บันทึก</li>
+    </ul></li>
+  <li><b>กด <span class="ui">Save</span></b> จะขึ้นข้อความ <span class="ui">Saved — every admin can see it</span> และ dashboard ใหม่อยู่ในตัวเลือก dashboard
+    <figure class="shot"><img src="img/insights/saved.webp" width="960" height="116" alt="แถวตัวเลือกหลังบันทึก ตัวเลือก dashboard แสดงชื่อ Apps people return to และปุ่ม New มีลูกศรเมนู" loading="lazy"></figure></li>
+</ol>
+<p>ถ้าคำถามตอบไม่ได้จากข้อมูลที่ store มี จะขึ้นกล่อง <span class="ui">That can't be answered from what this store records</span> พร้อมเหตุผลและ credits ที่ใช้ กด <span class="ui">Ask something else</span> เพื่อถามใหม่ ถ้าตอบได้บางส่วน draft จะบอกว่าตัววัดไหนที่ store ไม่ได้บันทึก</p>
+
+<h3 id="insights-saved">Dashboard ที่บันทึกไว้</h3>
+<p>Dashboard ที่บันทึกเป็นของ store: admin ทุกคนที่เปิด Insights ได้เห็นเหมือนกัน builder ไม่เห็น เมื่อเลือก dashboard ที่บันทึกไว้ ปุ่ม <span class="ui">New</span> เป็นเมนู</p>
+<figure class="shot"><img src="img/insights/menu-new.webp" width="420" height="240" alt="เมนูของปุ่ม New มี Describe a new one, Change this with AI และ Delete this dashboard" loading="lazy"></figure>
+<ul>
+  <li><span class="ui">Describe a new one</span>: สร้าง dashboard ใหม่</li>
+  <li><span class="ui">Change this with AI</span>: แก้ dashboard นี้ด้วยการบอก AI (บันทึกแล้วทับตัวเดิม ทุกคนเห็นเวอร์ชันใหม่)</li>
+  <li><span class="ui">Delete this dashboard</span>: ลบ dashboard สำหรับ admin ทุกคน ข้อมูลการใช้งานไม่ถูกลบ กด <span class="ui">Delete</span> ในหน้าต่างยืนยัน
+    <figure class="shot"><img src="img/insights/delete-confirm.webp" width="472" height="221" alt="หน้าต่างยืนยันการลบ dashboard บอกว่าจะหายไปสำหรับ admin ทุกคน มีปุ่ม Cancel และ Delete" loading="lazy"></figure></li>
+</ul>
+<p>Dashboard ที่มีให้ (Overview, Adoption, Delivery, This app) ลบหรือแก้ไม่ได้</p>
+
+<h2 id="insights-export">ส่งออก PDF / CSV</h2>
+<ol class="steps">
+  <li><b>เลือก team, app, dashboard และช่วงเวลา</b> ให้ตรงกับที่ต้องการส่งออก</li>
+  <li><b>กด <span class="ui">Export</span></b> แล้วเลือก
+    <figure class="shot"><img src="img/insights/menu-export.webp" width="400" height="220" alt="เมนู Export มีสองรายการ PDF for sharing or printing และ CSV the numbers for a spreadsheet" loading="lazy"></figure>
+    <ul>
+      <li><span class="ui">PDF</span>: dashboard ตามที่เห็นบนจอ ในธีมสว่างเสมอ สำหรับส่งต่อหรือพิมพ์ ถ้ามี panel ที่ไม่มีข้อมูล ระบบจะถามก่อน (<span class="ui">Some panels have no data</span>) กด <span class="ui">Export anyway</span> เพื่อส่งออกต่อ</li>
+      <li><span class="ui">CSV</span>: ตัวเลขของทุก panel สำหรับเปิดใน spreadsheet</li>
+    </ul></li>
+  <li><b>ไฟล์ถูก download</b> เมื่อ PDF เสร็จจะขึ้นข้อความ <span class="ui">Saved the PDF</span></li>
+</ol>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#admin-apps"><small>← ก่อนหน้า</small>จัดการ app</a><a class="nx" href="#members"><small>ถัดไป →</small>Members</a></nav></article>

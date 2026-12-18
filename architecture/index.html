@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEGIS Store — สถาปัตยกรรมระบบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16181d;--ink-2:#4a505c;--ink-3:#7a8190;--line:#d9dde4;--hair:#eceef2;--paper:#fff;--bg:#f6f7f9;
+  --blue:#2459d6;--blue-bg:#eaf0fd;--green:#1d7a4c;--green-bg:#e7f4ec;--amber:#9a5b00;--amber-bg:#fdf3e1;--violet:#6a3fc2;--violet-bg:#f1ecfb;--red:#c2283c;--red-bg:#fcebed}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Thai",-apple-system,"Segoe UI",sans-serif}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:44px;padding-bottom:36px}
+.kick{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+h1{font-size:34px;line-height:1.25;margin:8px 0 10px;letter-spacing:-.01em}
+.lede{color:var(--ink-2);max-width:720px;margin:0}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.toc a{font-size:14px;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--paper)}
+nav.toc a:hover{border-color:var(--blue);color:var(--blue)}
+section{padding:44px 0 8px}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.005em}
+h2 .n{color:var(--ink-3);font-weight:500;margin-right:8px}
+.sub{color:var(--ink-2);margin:0 0 20px;max-width:760px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:720px}
+.cap{font-size:13.5px;color:var(--ink-3);margin:10px 2px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+.tw{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--hair)}
+th{font-size:13px;font-weight:600;color:var(--ink-3);background:#fafbfc;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td b{font-weight:600}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.t-nosql{background:var(--amber-bg);color:var(--amber)}
+.t-sql{background:var(--blue-bg);color:var(--blue)}
+.t-file{background:var(--green-bg);color:var(--green)}
+.t-git{background:var(--violet-bg);color:var(--violet)}
+.t-local{background:#eef0f3;color:var(--ink-2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card h3{font-size:17px;margin:0 0 6px}
+.card p{margin:0;color:var(--ink-2);font-size:15px}
+.card ul{margin:6px 0 0;padding-left:18px;color:var(--ink-2);font-size:15px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;display:grid;grid-template-columns:44px 1fr 1fr;gap:16px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:600;font-size:14px}
+.steps h3{font-size:16.5px;margin:2px 0 4px}
+.steps p{margin:0;color:var(--ink-2);font-size:15px}
+.where{font-size:14px;color:var(--ink-2);border-left:3px solid var(--hair);padding-left:12px}
+.where div{margin:2px 0}
+.note{background:var(--blue-bg);border-radius:12px;padding:14px 16px;color:#1d3f8f;font-size:15px;margin-top:16px}
+footer{color:var(--ink-3);font-size:13.5px;padding:40px 0 56px}
+@media (max-width:760px){
+  h1{font-size:27px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .steps li{grid-template-columns:36px 1fr}
+  .steps .where{grid-column:2}
+}
+@media print{body{background:#fff}.fig,.card,.tw,.steps li{break-inside:avoid}nav.toc{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kick">AEGIS Store · เอกสารเทคนิค</div>
+  <h1>สถาปัตยกรรมระบบ AEGIS Store</h1>
+  <p class="lede">ระบบประกอบด้วยอะไร ข้อมูลเก็บที่ไหน ใช้ database แบบไหน และเมื่อสร้าง app หนึ่งตัว code, ไฟล์ และข้อมูลไปอยู่ที่ใดบ้าง สำหรับ IT และ admin ของบริษัท</p>
+  <nav class="toc">
+    <a href="#overview">1 ภาพรวม</a><a href="#storage">2 ข้อมูลเก็บที่ไหน</a><a href="#lifecycle">3 สร้าง app แล้วไปไหน</a>
+    <a href="#appdata">4 ข้อมูลของ app</a><a href="#services">5 service ในระบบ</a><a href="#security">6 ความปลอดภัย</a><a href="#backup">7 backup</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<section id="overview">
+  <h2><span class="n">1</span>ภาพรวม</h2>
+  <p class="sub">ทั้งระบบอยู่ใน Google Cloud project ของบริษัทเอง ผู้ใช้เข้าผ่านเว็บสามที่อยู่ ทุกคำขอผ่าน service ของ store ก่อนถึงข้อมูล app ไม่ได้ต่อ database เองโดยตรง</p>
+  <div class="fig">
+<svg viewBox="0 0 980 540" role="img" aria-label="แผนภาพภาพรวมระบบ: ผู้ใช้และ builder เข้าผ่าน gateway และ console ซึ่งอ่านเขียน Firestore, Cloud SQL, Cloud Storage และ GitLab">
+<defs>
+ <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a8190"/></marker>
+ <style>.bx{fill:#fff;stroke:#c9ced8;stroke-width:1.2}.tl{font:600 14px "IBM Plex Sans Thai",sans-serif;fill:#16181d}.ds{font:12.5px "IBM Plex Sans Thai",sans-serif;fill:#4a505c}.mn{font:12px "IBM Plex Mono",monospace;fill:#4a505c}.ln{stroke:#9aa1ad;stroke-width:1.4;fill:none}.zone{fill:#f6f7f9;stroke:#d9dde4;stroke-dasharray:5 4}.zl{font:600 12px "IBM Plex Sans Thai",sans-serif;fill:#7a8190;letter-spacing:.06em}</style>
+</defs>
+<!-- people -->
+<rect class="bx" x="20" y="40" width="190" height="74" rx="12"/><text class="tl" x="38" y="70">พนักงาน / ผู้ใช้</text><text class="ds" x="38" y="92">เปิด app ใน browser</text>
+<rect class="bx" x="20" y="150" width="190" height="74" rx="12"/><text class="tl" x="38" y="180">Builder + AI agent</text><text class="ds" x="38" y="202">สร้าง app บนเครื่องตัวเอง</text>
+<rect class="bx" x="20" y="260" width="190" height="74" rx="12"/><text class="tl" x="38" y="290">Admin</text><text class="ds" x="38" y="312">ตรวจ อนุมัติ ตั้งค่า</text>
+<!-- project zone -->
+<rect class="zone" x="262" y="14" width="700" height="512" rx="16"/><text class="zl" x="282" y="40">GOOGLE CLOUD PROJECT ของบริษัท</text>
+<!-- services -->
+<rect class="bx" x="290" y="60" width="250" height="86" rx="12" style="stroke:#2459d6"/><text class="tl" x="308" y="90">Gateway</text><text class="ds" x="308" y="112">เสิร์ฟ app ที่ apps… / apps-staging…</text><text class="ds" x="308" y="132">อ่านอย่างเดียว · ตรวจสิทธิ์ทุกครั้ง</text>
+<rect class="bx" x="290" y="196" width="250" height="86" rx="12" style="stroke:#2459d6"/><text class="tl" x="308" y="226">Console</text><text class="ds" x="308" y="248">หน้า Store + Console ที่ appstore…</text><text class="ds" x="308" y="268">service เดียวที่เขียนข้อมูลได้</text>
+<rect class="bx" x="290" y="332" width="250" height="74" rx="12"/><text class="tl" x="308" y="362">Executor (sandbox)</text><text class="ds" x="308" y="384">รัน backend code ของ app · ไม่มีสิทธิ์ใด ๆ</text>
+<rect class="bx" x="290" y="436" width="250" height="70" rx="12"/><text class="tl" x="308" y="464">Code scanner</text><text class="ds" x="308" y="486">ตรวจ code ก่อนขึ้น Staging</text>
+<!-- stores -->
+<rect class="bx" x="640" y="60" width="300" height="78" rx="12" style="fill:#fdf3e1;stroke:#e6c48a"/><text class="tl" x="658" y="90">Firestore · NoSQL</text><text class="ds" x="658" y="114">ข้อมูลของ store: app, สมาชิก, ตั้งค่า</text>
+<rect class="bx" x="640" y="166" width="300" height="78" rx="12" style="fill:#eaf0fd;stroke:#a9bfee"/><text class="tl" x="658" y="196">Cloud SQL · PostgreSQL</text><text class="ds" x="658" y="220">ข้อมูลที่ app บันทึก · 1 database ต่อ app</text>
+<rect class="bx" x="640" y="272" width="300" height="78" rx="12" style="fill:#e7f4ec;stroke:#9fd0b4"/><text class="tl" x="658" y="302">Cloud Storage (bucket)</text><text class="ds" x="658" y="326">ไฟล์ของแต่ละ version + ไฟล์ที่ผู้ใช้อัปโหลด</text>
+<rect class="bx" x="640" y="378" width="300" height="78" rx="12" style="fill:#f1ecfb;stroke:#c7b4ea"/><text class="tl" x="658" y="408">GitLab · ประวัติ code</text><text class="ds" x="658" y="432">ทุก version ของทุก app (ผ่าน git-store)</text>
+<!-- arrows people -> services -->
+<path class="ln" d="M210 77 H290" marker-end="url(#ar)"/>
+<path class="ln" d="M210 187 C250 187 250 239 290 239" marker-end="url(#ar)"/>
+<path class="ln" d="M210 297 C250 297 250 239 290 239" marker-end="url(#ar)"/>
+<!-- gateway -> console -->
+<path class="ln" d="M415 146 V196" marker-end="url(#ar)"/><text class="ds" x="424" y="176">ส่งต่อคำขอข้อมูล</text>
+<!-- console -> executor -->
+<path class="ln" d="M415 282 V332" marker-end="url(#ar)"/>
+<path class="ln" d="M540 455 C580 455 580 260 540 260" marker-end="url(#ar)"/><text class="ds" x="586" y="372">ส่งผลตรวจ</text>
+<!-- reads/writes -->
+<path class="ln" d="M540 90 H640" marker-end="url(#ar)" stroke-dasharray="4 4"/><text class="mn" x="560" y="82">อ่าน</text>
+<path class="ln" d="M540 120 C600 120 600 300 640 305" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+<path class="ln" d="M540 225 C590 225 590 110 640 105" marker-end="url(#ar)"/>
+<path class="ln" d="M540 240 H640 " marker-end="url(#ar)" transform="translate(0,-35)"/>
+<path class="ln" d="M540 255 C590 255 590 315 640 315" marker-end="url(#ar)"/>
+<path class="ln" d="M540 270 C600 270 600 418 640 418" marker-end="url(#ar)"/>
+</svg>
+  </div>
+  <p class="cap">เส้นทึบ = อ่านและเขียน · เส้นประ = อ่านอย่างเดียว · Gateway ไม่เขียนอะไรเลย ทุกการเขียนผ่าน Console</p>
+</section>
+
+<section id="storage">
+  <h2><span class="n">2</span>ข้อมูลเก็บที่ไหน (SQL หรือ NoSQL)</h2>
+  <p class="sub">ระบบใช้ที่เก็บ 4 แบบ แต่ละแบบเก็บข้อมูลคนละชนิด</p>
+  <div class="tw"><table>
+    <thead><tr><th>ที่เก็บ</th><th>ชนิด</th><th>เก็บอะไร</th><th>ทำไมเลือกแบบนี้</th></tr></thead>
+    <tbody>
+      <tr><td><b>Firestore</b></td><td><span class="tag t-nosql">NoSQL · document</span></td>
+        <td>ข้อมูลของ store: รายการ app และสถานะ, ใครเป็น builder, ใครเปิด app ได้ (สิทธิ์), สมาชิก, admin, team, การตั้งค่า store, ตัวนับการใช้งาน, ประวัติ Store Activity, secret ของ app (เข้ารหัส)</td>
+        <td>ข้อมูลแต่ละ app เป็นเอกสารหนึ่งชิ้นที่อ่านบ่อยมาก ทุกการเปิด app ต้องเช็กสิทธิ์จากที่นี่ จึงต้องเร็วและไม่ต้องดูแล server</td></tr>
+      <tr><td><b>Cloud SQL</b></td><td><span class="tag t-sql">SQL · PostgreSQL</span></td>
+        <td>ข้อมูลที่ app บันทึก เช่น รายการยืมของ ใบลา คะแนนโหวต แต่ละ app ได้ <b>database ของตัวเอง</b> แยก Live กับ Staging เป็นคนละ schema</td>
+        <td>ข้อมูลของ app เป็นตาราง (แถว/คอลัมน์) ต้องค้นหา กรอง และแก้ไขพร้อมกันหลายคนได้ถูกต้อง แยก database ต่อ app ทำให้ app หนึ่งอ่านข้อมูลอีก app ไม่ได้</td></tr>
+      <tr><td><b>Cloud Storage</b></td><td><span class="tag t-file">ไฟล์ · bucket</span></td>
+        <td>ไฟล์ของ app แต่ละ version (HTML, JS, CSS, รูป) และไฟล์ที่ผู้ใช้อัปโหลดผ่าน app แยก Live / Staging</td>
+        <td>ไฟล์เว็บถูกส่งให้ browser ตรง ๆ แต่ละ version เก็บแยกโฟลเดอร์และไม่ถูกแก้ ย้อนกลับ version ได้ทันที</td></tr>
+      <tr><td><b>GitLab</b></td><td><span class="tag t-git">Git</span></td>
+        <td>code ของทุก app พร้อมประวัติทุกครั้งที่ส่ง: branch Staging กับ Production หนึ่ง repo ต่อ app</td>
+        <td>เป็นต้นฉบับของ code ดูได้ว่าแต่ละ version เปลี่ยนอะไร ตัว scanner อ่าน code จากที่นี่</td></tr>
+      <tr><td><b>เครื่องของ builder</b></td><td><span class="tag t-local">browser</span></td>
+        <td>ข้อมูลทดลองตอนเปิด app บนเครื่องตัวเอง (IndexedDB ของ browser)</td>
+        <td>ทดลองได้โดยไม่แตะข้อมูลจริงของบริษัทเลย</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">สรุปสั้น: <b>ข้อมูลของ store = NoSQL (Firestore)</b> · <b>ข้อมูลของ app = SQL (PostgreSQL, 1 database ต่อ app)</b> · <b>ไฟล์ = Cloud Storage</b> · <b>code = GitLab</b></div>
+</section>
+
+<section id="lifecycle">
+  <h2><span class="n">3</span>สร้าง app หนึ่งตัว แล้วมันไปอยู่ที่ไหน</h2>
+  <p class="sub">ทุกขั้นตอนตั้งแต่กดสร้างจนเปิดใช้จริง พร้อมสิ่งที่ถูกเขียนลงแต่ละที่</p>
+  <ol class="steps">
+    <li><div><h3>สร้าง app ใน Console</h3><p>ตั้งชื่อ, short name (กลายเป็น URL) และ team</p></div>
+      <div class="where"><div><span class="tag t-nosql">Firestore</span> เอกสาร app ใหม่ สถานะ Draft</div></div></li>
+    <li><div><h3>Builder ให้ AI agent เขียน app บนเครื่อง</h3><p>โหลด Builder Kit แล้วเปิด preview บนเครื่องตัวเอง ยังไม่มีอะไรขึ้น cloud</p></div>
+      <div class="where"><div><span class="tag t-local">เครื่อง builder</span> ไฟล์ app + ข้อมูลทดลองใน browser</div></div></li>
+    <li><div><h3>ส่งขึ้น store (Submit)</h3><p>Kit ตรวจไฟล์ก่อน แล้วส่ง code พร้อมบันทึกว่าเปลี่ยนอะไร</p></div>
+      <div class="where"><div><span class="tag t-git">GitLab</span> commit ลง branch Staging</div><div><span class="tag t-file">Storage</span> โฟลเดอร์ version ใหม่ (แก้ไม่ได้)</div><div><span class="tag t-nosql">Firestore</span> สถานะ Checking + ประวัติ version</div></div></li>
+    <li><div><h3>ตรวจ code อัตโนมัติ</h3><p>ตรวจความปลอดภัย library ที่มีช่องโหว่ และ code ที่อาจค้าง ไม่ผ่าน = ส่งกลับพร้อมเหตุผล</p></div>
+      <div class="where"><div><span class="tag t-git">GitLab</span> ผลตรวจเก็บคู่กับ code</div></div></li>
+    <li><div><h3>ขึ้น Staging (ทดสอบ)</h3><p>เปิดได้ที่ apps-staging… เฉพาะ builder, tester และ admin</p></div>
+      <div class="where"><div><span class="tag t-sql">Cloud SQL</span> สร้าง database ของ app + schema staging (ว่าง)</div><div><span class="tag t-nosql">Firestore</span> ชี้ stagingVersion ไปที่ version นี้</div></div></li>
+    <li><div><h3>ขอ go-live → admin อนุมัติ</h3><p>admin ดู version บน Staging และบันทึกการเปลี่ยนแปลงก่อนกดอนุมัติ</p></div>
+      <div class="where"><div><span class="tag t-nosql">Firestore</span> คำขอ + ผู้อนุมัติ + Store Activity</div></div></li>
+    <li><div><h3>Live (ใช้งานจริง)</h3><p>เปิดได้ที่ apps… ตามสิทธิ์ที่ตั้งไว้ ไม่มีการคัดลอกไฟล์ แค่ย้าย "ตัวชี้" ไปที่ version นี้</p></div>
+      <div class="where"><div><span class="tag t-git">GitLab</span> commit ลง branch Production</div><div><span class="tag t-sql">Cloud SQL</span> schema live ครั้งแรก (ว่าง, ข้อมูลจริงเริ่มที่นี่)</div><div><span class="tag t-nosql">Firestore</span> liveVersion = version นี้</div></div></li>
+  </ol>
+  <div class="grid2" style="margin-top:6px">
+    <div class="card"><h3>แก้ app ต่อ</h3><p>ส่ง version ใหม่ = ทำขั้น 3–6 ซ้ำ version ที่ Live ยังใช้งานได้ตามปกติจนกว่า version ใหม่จะได้รับอนุมัติ</p></div>
+    <div class="card"><h3>ย้อน version / ลบ app</h3><p>ย้อนกลับ = ย้ายตัวชี้ไป version เก่า (ทันที) · ลบ app = เข้าถังขยะ 7 วัน admin กู้คืนได้ หลังจากนั้นลบไฟล์และ database ของ app ถาวร</p></div>
+  </div>
+</section>
+
+<section id="appdata">
+  <h2><span class="n">4</span>ข้อมูลของ app ทำงานอย่างไร</h2>
+  <p class="sub">app เรียกข้อมูลผ่าน store เสมอ ไม่มีรหัสผ่าน database หรือ key ใด ๆ อยู่ใน app</p>
+  <div class="fig">
+<svg viewBox="0 0 980 250" role="img" aria-label="ลำดับการอ่านเขียนข้อมูล: app ใน browser ไปที่ gateway ตรวจสิทธิ์ ส่งต่อ console แล้วอ่านเขียน PostgreSQL ของ app นั้น">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a8190"/></marker>
+<style>.bx{fill:#fff;stroke:#c9ced8;stroke-width:1.2}.tl{font:600 14px "IBM Plex Sans Thai",sans-serif;fill:#16181d}.ds{font:12.5px "IBM Plex Sans Thai",sans-serif;fill:#4a505c}.ln{stroke:#9aa1ad;stroke-width:1.4;fill:none}</style></defs>
+<rect class="bx" x="10" y="40" width="190" height="96" rx="12"/><text class="tl" x="28" y="72">App ใน browser</text><text class="ds" x="28" y="96">บันทึก "ยืมโน้ตบุ๊ก"</text><text class="ds" x="28" y="116">เรียก ./__data/Loans</text>
+<rect class="bx" x="262" y="40" width="200" height="96" rx="12" style="stroke:#2459d6"/><text class="tl" x="280" y="72">Gateway</text><text class="ds" x="280" y="96">sign in แล้วหรือยัง?</text><text class="ds" x="280" y="116">มีสิทธิ์เปิด app นี้ไหม?</text>
+<rect class="bx" x="524" y="40" width="200" height="96" rx="12" style="stroke:#2459d6"/><text class="tl" x="542" y="72">Console</text><text class="ds" x="542" y="96">เลือก database ของ app</text><text class="ds" x="542" y="116">Live หรือ Staging ตามที่อยู่</text>
+<rect class="bx" x="786" y="20" width="184" height="136" rx="12" style="fill:#eaf0fd;stroke:#a9bfee"/><text class="tl" x="804" y="50">PostgreSQL</text><text class="ds" x="804" y="74">database: equipment-loans</text><text class="ds" x="816" y="98">• schema live</text><text class="ds" x="816" y="120">• schema staging</text><text class="ds" x="804" y="144">คอลัมน์ลับ = เข้ารหัส</text>
+<path class="ln" d="M200 88 H262" marker-end="url(#ar2)"/><path class="ln" d="M462 88 H524" marker-end="url(#ar2)"/><path class="ln" d="M724 88 H786" marker-end="url(#ar2)"/>
+<text class="ds" x="10" y="200">ไม่ผ่านการตรวจสิทธิ์ → ปฏิเสธที่ Gateway ข้อมูลไม่ถูกแตะ</text>
+<text class="ds" x="10" y="226">บนเครื่อง builder ข้อมูลอยู่ใน browser (IndexedDB) แทน code ชุดเดียวกันใช้ได้ทุกที่</text>
+</svg>
+  </div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><h3>แยก Live / Staging</h3><p>ข้อมูลทดสอบกับข้อมูลจริงอยู่คนละ schema ทดสอบบน Staging ไม่กระทบข้อมูลจริง คัดลอกได้ทางเดียวคือ Live → Staging (ตัวอย่างบางส่วน)</p></div>
+    <div class="card"><h3>โครงสร้างตาราง</h3><p>builder ประกาศตารางและคอลัมน์ไว้ใน app store สร้างตารางให้เองตอนส่งขึ้น เพิ่มคอลัมน์ได้ ไม่ลบข้อมูลเดิม</p></div>
+    <div class="card"><h3>คอลัมน์ข้อมูลส่วนบุคคล</h3><p>คอลัมน์อย่างเลขบัตรประชาชนหรือเลขบัญชี ตั้งให้เข้ารหัสได้ เก็บใน database เป็นข้อความเข้ารหัส key แยกต่อ app</p></div>
+  </div>
+</section>
+
+<section id="services">
+  <h2><span class="n">5</span>service ในระบบ</h2>
+  <p class="sub">ทุก service รันบน Cloud Run (container ที่ขยายและหดตามการใช้งาน)</p>
+  <div class="tw"><table>
+    <thead><tr><th>Service</th><th>หน้าที่</th><th>เข้าถึงอะไรได้</th></tr></thead>
+    <tbody>
+      <tr><td><b>Gateway</b></td><td>เสิร์ฟ app ที่ Live และ Staging ตรวจ sign in และสิทธิ์ทุกคำขอ</td><td>อ่าน Firestore และ bucket เท่านั้น</td></tr>
+      <tr><td><b>Console</b></td><td>หน้า Store และ Console, API ทั้งหมด, สร้าง/ส่ง/อนุมัติ app</td><td>เขียนได้ทุกที่ (service เดียวที่เขียนได้)</td></tr>
+      <tr><td><b>App runtime</b></td><td>Console ชุดที่สอง รับงานจาก app (ข้อมูล, AI, ไฟล์) ให้หน้า Console ไม่ช้าลง</td><td>เท่ากับ Console</td></tr>
+      <tr><td><b>Executor</b> ×3</td><td>รัน backend code ของ app ใน sandbox แยกงานปกติ งานตั้งเวลา และ webhook</td><td>ไม่มีสิทธิ์เข้าถึง database หรือไฟล์ ต้องขอผ่าน Console ทุกครั้ง</td></tr>
+      <tr><td><b>Git-store</b></td><td>ส่ง code เข้า/ออก GitLab</td><td>ถือ token ของ GitLab แทน Console</td></tr>
+      <tr><td><b>Code scanner</b></td><td>ตรวจ code ทุกครั้งที่ส่งขึ้น</td><td>อ่าน code ผ่าน git-store ส่งผลกลับให้ Console</td></tr>
+      <tr><td><b>App Patches</b></td><td>ช่วย admin สแกนทุก app เมื่อมีเหตุด้านความปลอดภัย</td><td>ขอข้อมูลผ่าน Console เท่านั้น</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h3>บริการภายนอกที่ store เรียกแทน app</h3><ul><li>AI (Claude, OpenAI, Gemini) ด้วย key ที่ admin ตั้ง เก็บแบบเข้ารหัส</li><li>OCR อ่านตัวหนังสือจากรูป (Google Cloud Vision)</li><li>ส่ง email, Google Workspace, Microsoft 365, extension</li></ul></div>
+    <div class="card"><h3>ที่อยู่เว็บ 3 แห่ง</h3><ul><li><code>appstore.&lt;บริษัท&gt;</code> → Console (Store + Console)</li><li><code>apps.&lt;บริษัท&gt;</code> → Gateway, app ที่ Live</li><li><code>apps-staging.&lt;บริษัท&gt;</code> → Gateway, app ที่ทดสอบ</li></ul></div>
+  </div>
+</section>
+
+<section id="security">
+  <h2><span class="n">6</span>หลักความปลอดภัย</h2>
+  <div class="grid3">
+    <div class="card"><h3>เขียนได้ที่เดียว</h3><p>Gateway ที่ทุกคนเข้าถึงอ่านได้อย่างเดียว ถ้ามีปัญหาที่ Gateway ก็แก้ข้อมูลหรือ version ไม่ได้</p></div>
+    <div class="card"><h3>app ไม่ถือ key</h3><p>รหัส database, AI key, secret อยู่ฝั่ง store ทั้งหมด app ขอผ่าน store และถูกนับโควตาทุกครั้ง</p></div>
+    <div class="card"><h3>แยกข้อมูลต่อ app</h3><p>1 database ต่อ app การดึงข้อมูลข้าม app ต้องขอและให้ builder ของ app เจ้าของข้อมูลอนุมัติ</p></div>
+    <div class="card"><h3>backend ไม่มีสิทธิ์</h3><p>code ฝั่ง server ของ app รันใน sandbox ไม่มี credential และเรียกได้เฉพาะเว็บที่ประกาศไว้และผ่านการอนุมัติ</p></div>
+    <div class="card"><h3>ตรวจก่อนใช้จริง</h3><p>ทุก version ผ่านการตรวจ code อัตโนมัติ แล้ว admin อนุมัติก่อนขึ้น Live</p></div>
+    <div class="card"><h3>ฐานข้อมูลปิดจากภายนอก</h3><p>Firestore และ bucket ปฏิเสธการเข้าถึงตรงจาก browser ทั้งหมด เข้าได้เฉพาะผ่าน service ของ store</p></div>
+  </div>
+</section>
+
+<section id="backup">
+  <h2><span class="n">7</span>Backup และที่ตั้ง</h2>
+  <div class="tw"><table>
+    <thead><tr><th>ที่เก็บ</th><th>Backup</th></tr></thead>
+    <tbody>
+      <tr><td><b>Firestore</b></td><td>ย้อนเวลาได้ 7 วัน (point-in-time) · backup รายวันเก็บ 14 วัน · รายสัปดาห์เก็บ 14 สัปดาห์ · กันการลบทั้ง database</td></tr>
+      <tr><td><b>Cloud SQL (PostgreSQL)</b></td><td>ย้อนเวลาได้ 7 วัน (point-in-time) · backup รายวัน</td></tr>
+      <tr><td><b>Cloud Storage</b></td><td>ไฟล์แต่ละ version ไม่ถูกแก้ไข เก็บ 20 version ล่าสุดของแต่ละ app (บวก version ที่ Live และ Staging อยู่)</td></tr>
+      <tr><td><b>GitLab</b></td><td>ประวัติ code ทุก version</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">ทุกส่วนอยู่ใน region เดียวกันของ Google Cloud (asia-southeast1, สิงคโปร์) ตามที่ตั้งไว้ตอนติดตั้ง store</p>
+</section>
+
+</main>
+<footer><div class="wrap">AEGIS Store · เอกสารสถาปัตยกรรมระบบ · ธันวาคม 2026 · รายละเอียดการตั้งค่าของแต่ละบริษัท (ที่อยู่เว็บ, วิธี sign in, ขนาด database) ดูได้จากเอกสารส่งมอบ store</div></footer>
+</body>
+</html>

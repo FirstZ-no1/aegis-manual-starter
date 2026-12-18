@@ -1,0 +1,37 @@
+// Who can see it on a live app (okr-board): handpick people -> request -> withdraw; unpublish confirm.
+import { open, go, shot, highlight, clear, bb, around } from "./common.mjs";
+const C = "app-page";
+const s = await open(); const p = s.page;
+await go(s, "/console/app/okr-board");
+const BOX = ".box:has(h3:text-is('Who can see it'))";
+let b = await bb(p, BOX);
+await highlight(p, [{ sel: BOX + " .seg button:has-text('Handpicked')", n: 1 }], { dim: true });
+await shot(s, C, "access-01-handpicked", { clip: { ...around(b), h: 260 } });
+await clear(p);
+await p.click(BOX + " .seg button:has-text('Handpicked')"); await p.waitForTimeout(400);
+const inp = p.locator(BOX + " input").first();
+await inp.click(); await inp.type("anong", { delay: 60 }); await p.waitForTimeout(900);
+b = await bb(p, BOX);
+await highlight(p, [{ box: await inp.boundingBox().then((r) => ({ x: r.x, y: r.y + (p.viewportSize() ? 0 : 0), w: r.width, h: r.height })), n: 1 }]);
+await shot(s, C, "access-02-search", { clip: { ...around(b), h: 330 } });
+await clear(p);
+await p.getByText("anong@company.co.th").first().click(); await p.waitForTimeout(600);
+b = await bb(p, BOX);
+await highlight(p, [{ sel: BOX + " button:has-text('Send for approval')", n: 1 }], { dim: true });
+await shot(s, C, "access-03-save", { clip: around(b) });
+await clear(p);
+await p.click(BOX + " button:has-text('Send for approval')"); await p.waitForTimeout(2500);
+b = await bb(p, BOX);
+await highlight(p, [{ sel: BOX + " button:has-text('Withdraw request')", n: 1, pos: "r" }]);
+await shot(s, C, "access-04-waiting", { clip: { ...around(b), h: 300 } });
+await clear(p);
+await p.click(BOX + " button:has-text('Withdraw request')"); await p.waitForTimeout(2000);
+// unpublish confirm
+await go(s, "/console/app/okr-board");
+const sw = p.locator(BOX + " .toggle:has-text('Published in store') button.sw").first();
+await sw.click({ force: true }); await p.waitForTimeout(300);
+await p.click(BOX + " button:has-text('Save changes')"); await p.waitForTimeout(700);
+b = await bb(p, ".modal");
+await shot(s, C, "access-05-unpublish", { clip: around(b, { padX: 20, padY: 20 }) });
+await p.click(".modal-actions button:has-text('Cancel')");
+await s.close();

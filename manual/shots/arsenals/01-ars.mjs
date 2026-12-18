@@ -1,0 +1,27 @@
+import { open, go, highlight, clear, shot, rect, around } from "../integrations/h.mjs";
+setTimeout(() => { console.log("TIMEOUT"); process.exit(2); }, 280000);
+const s = await open("picha@company.co.th", 1100); const p = s.page;
+const pageBottom = async () => p.evaluate(() => { const sec = [...document.querySelectorAll('h1')].pop().closest('section'); return Math.round(sec.getBoundingClientRect().bottom); });
+const full = async (name, maxH = 1000) => { const b = await pageBottom(); await shot(p, name, { x: 300, y: 64, w: 940, h: Math.min(maxH, b - 64 + 10) }); };
+const modal = async (name) => shot(p, name, around([await rect(p, ".modal")], { l: 12, t: 12, r: 12, b: 12, top: 0 }));
+const step = async (label, fn) => { try { await fn(); } catch (e) { console.log("FAIL", label, e.message.split("\n")[0]); await clear(p).catch(()=>{}); } };
+const tab = async (t) => { await p.click(`[role=tab]:has-text('${t}')`); await p.waitForTimeout(1200); };
+await go(s, "/console/arsenals");
+await step("nav+list", async () => {
+  await highlight(p, [{ sel: "button.nav:has-text('Arsenal')", n: 1, pos: "r" }, { sel: "button:text-is('Import arsenal')", n: 2, pos: "tl" }, { sel: "button:text-is('Create arsenal')", n: 3, pos: "tl" }, { sel: ".box:has-text('LINE Notify')", n: 4, pos: "tl" }]);
+  const b = await pageBottom(); await shot(p, "arsenals/01-list", { x: 0, y: 0, w: 1280, h: Math.min(700, b + 10) }); await clear(p); });
+await step("import", async () => { await p.click("button:text-is('Import arsenal')"); await p.waitForTimeout(1000); if (await p.locator(".modal").count()) { await modal("arsenals/02-import"); await p.locator(".modal button:text-is('Cancel')").click().catch(() => p.keyboard.press("Escape")); } else { await full("arsenals/02-import"); await go(s, "/console/arsenals"); } });
+await step("create", async () => { await go(s, "/console/arsenals"); await p.click("button:text-is('Create arsenal')"); await p.waitForTimeout(1200);
+  const inputs = p.locator("section input.inp"); console.log("inputs", await inputs.count());
+  await inputs.first().fill("SMS Gateway"); await p.waitForTimeout(1500);
+  await full("arsenals/03-create"); });
+await go(s, "/console/arsenals/line-notify");
+await step("overview", async () => { await full("arsenals/04-overview", 1400); });
+await step("apps", async () => { await tab("Apps"); await full("arsenals/05-apps", 1300); });
+await step("secrets", async () => { await tab("Secrets"); await full("arsenals/06-secrets"); });
+await step("usage", async () => { await tab("Usage"); await full("arsenals/07-usage"); });
+await step("quotas", async () => { await tab("Quotas"); await full("arsenals/08-quotas", 1300); });
+await step("play", async () => { await tab("Playground"); await full("arsenals/09-playground"); });
+await step("conn", async () => { await tab("Connections"); await full("arsenals/10-connections"); });
+await step("ver", async () => { await tab("Version history"); await full("arsenals/11-versions"); });
+await s.close(); process.exit(0);

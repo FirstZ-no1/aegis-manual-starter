@@ -1,0 +1,8 @@
+node_modules/
+stacks/
+manual/site/
+manual/app/
+manual/workshop/
+reference-axons/
+.DS_Store
+*.log

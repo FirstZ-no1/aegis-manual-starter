@@ -1,0 +1,185 @@
+<article class="page" data-page="admin-apps" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Admin</span></nav><h1 tabindex="-1">จัดการ app</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="admin-apps-find">หา app ที่จะจัดการ</h2>
+<div class="tags"><span class="path">Console <i>›</i> App Settings</span><span class="role a">admin</span><span class="role s">super admin</span></div>
+<p class="lede">บทนี้สำหรับ admin ที่ดูแล app ของคนอื่น: ใครเปิด app ได้, หน้าตาใน Store, builder, quota, ประวัติ version, ปิดบริการของ app, ปิด server code, ลบและกู้คืน app งานทั้งหมดอยู่ใน <span class="ui">App Settings</span> และบางส่วนในหน้า app</p>
+<p>มีสองทางเข้า: menu <span class="ui">App Settings</span> (หน้าการตั้งค่าของ admin) หรือ <span class="ui">My Apps</span> → <span class="ui">All apps</span> (หน้า app แบบที่ builder เห็น)</p>
+
+<h3 id="admin-apps-myapps">My Apps ของ admin</h3>
+<p>Admin เห็นปุ่มสลับ <span class="ui">Mine</span> / <span class="ui">All apps</span> ที่มุมขวาบนของ <span class="ui">My Apps</span>: <span class="ui">Mine</span> = app ที่คุณเป็น builder, <span class="ui">All apps</span> = ทุก app ใน store (หรือทุก app ใน team ที่ role ของคุณดูแล) กด app เพื่อเปิดหน้า app</p>
+<figure class="shot"><img src="img/admin-apps/myapps-scope.webp" width="960" height="292" alt="หัวหน้า My Apps ของ admin กรอบ 1 ล้อมปุ่มสลับ Mine และ All apps" loading="lazy">
+  <figcaption><span class="n">1</span> Mine / All apps</figcaption></figure>
+
+<h3 id="admin-apps-list">รายการใน App Settings</h3>
+<figure class="shot"><img src="img/admin-apps/list.webp" width="972" height="536" alt="หน้า App Settings กรอบ 1 ปุ่ม Live และ All apps กรอบ 2 ช่องค้นหา กรอบ 3 ตัวเลือก team กรอบ 4 ตัวกรองตาม feature กรอบ 5 การ์ดของ Expense Tracker" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">Live</span> / <span class="ui">All apps</span></b>: ค่าเริ่มต้นแสดงเฉพาะ app ที่ live <span class="ui">All apps</span> รวม draft และ app ที่อยู่บน Staging ใช้ตั้ง quota ให้ app ก่อน go-live</li>
+  <li><span class="n">2</span> <b>ค้นหา</b> ด้วยชื่อ app, คำอธิบาย, owner หรือ category</li>
+  <li><span class="n">3</span> <b>Team</b>: ดูเฉพาะ app ของ team หนึ่ง</li>
+  <li><span class="n">4</span> <b>ตัวกรองตาม feature</b>: <span class="ui">T1</span> (app ไม่มีฐานข้อมูล), <span class="ui">T2</span> (data app มีฐานข้อมูล), Storage, AI, Email, Server, Scheduled, Webhooks, Shared data, OCR, Audio, Google, Microsoft</li>
+  <li><span class="n">5</span> <b>การ์ด app</b>: ชื่อ, ป้าย T1/T2 และ feature ที่ใช้, คำอธิบาย, แถวล่างบอกผู้เห็น (<span class="ui">Everyone</span> หรือจำนวน handpicked), category, <span class="ui">★ Featured</span>, <span class="ui">Unlisted</span> และ team ถ้า app ยังไม่ live จะมีสถานะสีส้ม เช่น <span class="ui">Draft</span>, <span class="ui">On staging</span>, <span class="ui">Go-live requested</span>, <span class="ui">Unpublished</span> กดการ์ดเพื่อเปิดการตั้งค่า</li>
+</ol>
+<p>Role ที่มีเพียง <span class="perm">Change an app's quotas</span> หรือ <span class="perm">Change an app's builders</span> จะเห็นเฉพาะ tab ที่เกี่ยวข้อง และเห็นเฉพาะ app ใน team ที่ role ดูแล</p>
+
+<h2 id="admin-apps-form">หน้าการตั้งค่าของ app</h2>
+<figure class="shot"><img src="img/admin-apps/form-tabs.webp" width="972" height="346" alt="หัวหน้าการตั้งค่าของ Expense Tracker กรอบ 1 ลิงก์ All apps กรอบ 2 แถบ tab Settings, Preview &amp; data, Storage, Quota, Connections, History, Activity กรอบ 3 ป้ายสถานะ Live" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">← All apps</span></b> กลับไปที่รายการ</li>
+  <li><span class="n">2</span> <b>Tab</b> ของการตั้งค่า ตารางด้านล่างบอกว่าแต่ละ tab ทำอะไร</li>
+  <li><span class="n">3</span> <b>สถานะ</b> ของ app และใต้ชื่อบอก team ที่ app อยู่</li>
+</ol>
+<div class="tw"><table>
+  <thead><tr><th>Tab</th><th>ใช้ทำอะไร</th><th>แสดงเมื่อ</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#admin-apps.admin-apps-settings"><span class="ui">Settings</span></a></td><td>ผู้เห็น, เผยแพร่, หน้าตาใน Store, team, category, builder</td><td>มี <span class="perm">Change an app's settings</span></td></tr>
+    <tr><td><a href="#admin-apps.admin-apps-data"><span class="ui">Preview &amp; data</span></a></td><td>เปิด app บน Staging/Live, ฐานข้อมูล, ลบ app</td><td>มี <span class="perm">Change an app's settings</span></td></tr>
+    <tr><td><span class="ui">Builders</span></td><td>รายชื่อ builder</td><td>Role ที่มีเพียง <span class="perm">Change an app's builders</span> (คนอื่นแก้ builder ใน Settings)</td></tr>
+    <tr><td><a href="#admin-apps.admin-apps-storage"><span class="ui">Storage</span></a></td><td>File storage, ฐานข้อมูล, จำนวนครั้งต่อนาที</td><td>มี settings หรือ quotas</td></tr>
+    <tr><td><a href="#admin-apps.admin-apps-quota"><span class="ui">Quota</span></a></td><td>AI, server code, OCR, การถอดเสียง, email</td><td>มี settings หรือ quotas</td></tr>
+    <tr><td><a href="#admin-apps.admin-apps-connections"><span class="ui">Connections</span></a></td><td>App นี้ใช้อะไร และอะไรใช้ app นี้</td><td>App มีการเชื่อมต่ออย่างน้อยหนึ่งอย่าง</td></tr>
+    <tr><td><a href="#admin-apps.admin-apps-assistant"><span class="ui">Assistant actions</span></a></td><td>สิ่งที่ AI assistant ของ member ทำใน app ได้</td><td>Version ที่ส่งมามี assistant action</td></tr>
+    <tr><td><span class="ui">API</span></td><td>API ที่ app เปิดให้ระบบภายนอกเรียก</td><td>Version ที่ส่งมาประกาศ API (ไม่มีในข้อมูลตัวอย่าง ดู <a href="#integrations">Integrations</a>)</td></tr>
+    <tr><td><a href="#admin-apps.admin-apps-history"><span class="ui">History</span></a></td><td>ทุก version ที่ส่งมา และย้อน version</td><td>ทุก app</td></tr>
+    <tr><td><a href="#admin-apps.admin-apps-activity"><span class="ui">Activity</span></a></td><td>การใช้เครื่องมือของ builder</td><td>มี settings</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="admin-apps-settings">Tab Settings: ใครเห็น app</h3>
+<figure class="shot"><img src="img/admin-apps/who.webp" width="940" height="496" alt="กล่อง Who can see it มีปุ่ม Everyone และ Handpicked, ช่องติ๊ก Public — no sign-in, สวิตช์ Published in store และ Unlisted" loading="lazy"></figure>
+<ul>
+  <li><span class="ui">Everyone</span>: ทุกคนใน team ของ app รวม team ที่อยู่เหนือและใต้ (ไม่ใช่ทั้ง store)</li>
+  <li><span class="ui">Handpicked</span>: เลือกคนหรือ member group ในช่อง <span class="ui">Search a colleague, a group, or type an email…</span> คนที่เลือกต้องอยู่ใน team ของ app</li>
+  <li><span class="ui">Allow external users</span> (มีเมื่อ store เปิดให้ external user): ปิดอยู่เป็นค่าเริ่มต้น เปิดแล้วจึงใส่ชื่อ external user ได้ ปิดอีกครั้งรายชื่อยังอยู่แต่ external user เปิด app ไม่ได้ ดู <a href="#members">Members</a></li>
+  <li><span class="ui">Public — no sign-in</span> (super admin เท่านั้น, app ต้อง live): ใครก็เปิด app ได้โดยไม่ต้อง sign in ทำได้เฉพาะสิ่งที่ app ประกาศไว้สำหรับผู้เยี่ยมชม ติ๊กแล้วกด <span class="ui">Make public</span> ในหน้าต่างยืนยัน เอาติ๊กออกแล้วกด <span class="ui">Make private</span> เพื่อกลับไปต้อง sign in</li>
+  <li><span class="ui">Published in store</span>: ปิด = เอา app ออกจาก Store (unpublish) โดยไม่ลบอะไร ระบบถามยืนยันก่อน</li>
+  <li><span class="ui">Unlisted</span>: ซ่อนจากหน้า Store แต่ยังเปิดได้ด้วย link (กฎผู้เห็นยังใช้)</li>
+</ul>
+<p>การเปลี่ยนผู้เห็นมีผลภายในหนึ่งนาที ทุกอย่างใน tab นี้ (ยกเว้น Public และ Code check ที่บันทึกทันที) บันทึกด้วยปุ่ม <span class="ui">Save changes</span> ท้าย tab</p>
+
+<h3 id="admin-apps-codecheck">Code check (super admin)</h3>
+<figure class="shot"><img src="img/admin-apps/codecheck.webp" width="940" height="164" alt="กล่อง Code check มีสวิตช์ AI code review ที่เปิดอยู่" loading="lazy"></figure>
+<p>สวิตช์ <span class="ui">AI code review</span> ปิดการตรวจ code ด้วย AI ของ app นี้ได้ เมื่อปิด แต่ละครั้งที่ส่ง version จะตรวจเฉพาะ library ที่มีช่องโหว่ที่รู้จัก และบันทึกว่าไม่ได้ผ่านการ review ระบบถามยืนยันทั้งตอนปิดและเปิด ถ้าการตรวจของทั้ง store ปิดอยู่ (<a href="#settings">Store Settings</a> → <span class="ui">Scan Prompts</span>) สวิตช์นี้ไม่มีผล และจะมีข้อความสีส้มบอกไว้ใต้สวิตช์</p>
+
+<h3 id="admin-apps-storefront">Storefront และ Builders</h3>
+<figure class="shot"><img src="img/admin-apps/storefront.webp" width="940" height="631" alt="กล่อง Storefront มีช่อง Store name, Description, ตัวเลือก Teams, ปุ่ม category Budgeting และ Payroll และข้อความ Featured in the store" loading="lazy"></figure>
+<ul>
+  <li><span class="ui">Store name</span>: ชื่อที่แสดงใน Store เว้นว่าง = ใช้ชื่อเดิม (web address ของ app ไม่เปลี่ยน)</li>
+  <li><span class="ui">Description</span>: ข้อความบนการ์ดของ app</li>
+  <li><span class="ui">Teams</span>: team ที่ app อยู่ อย่างน้อยหนึ่ง team app แสดงใน Store ของแต่ละ team และคนใน team ใต้ team ที่ติ๊กเปิดได้</li>
+  <li><span class="ui">Categories</span>: กดเพื่อเลือกหนึ่งหรือหลาย category</li>
+  <li>App ที่อยู่ในแถว Featured มีข้อความ <span class="ui">★ Featured in the store.</span> การเพิ่มหรือเอาออกจากแถว Featured ทำที่ <a href="#settings">Store Settings</a> → <span class="ui">Featured</span></li>
+</ul>
+<figure class="shot"><img src="img/admin-apps/builders.webp" width="940" height="203" alt="กล่อง Builders บอก owner ของ app และรายชื่อ builder" loading="lazy"></figure>
+<p><span class="ui">Builders</span> คือคนที่สร้างและส่ง version ของ app ได้ เพิ่มหรือลบชื่อได้ ต้องเหลืออย่างน้อยหนึ่งคน ไม่มีปุ่มโอนความเป็นเจ้าของ: ถ้าจะให้คนอื่นดูแลต่อ ให้เพิ่มเขาเป็น builder แล้วลบคนเดิมออก (owner ที่แสดงคือคนที่สร้าง app) App ที่ builder ทุกคนออกจาก store ไปแล้ว จัดการได้ที่ <a href="#members">Members</a></p>
+<ol class="steps">
+  <li><b>แก้ค่าที่ต้องการใน tab Settings</b></li>
+  <li><b>กด <span class="ui">Save changes</span></b> ท้าย tab จะขึ้นข้อความ <span class="ui">Saved</span></li>
+</ol>
+
+<h3 id="admin-apps-data">Tab Preview &amp; data</h3>
+<figure class="shot"><img src="img/admin-apps/data.webp" width="960" height="660" alt="Tab Preview &amp; data มีกล่อง Open the app ปุ่ม Staging app และ Live app, กล่อง Data storage พร้อม Database activity และปุ่ม Check now, และกล่อง Danger zone ปุ่ม Delete this app" loading="lazy"></figure>
+<ul>
+  <li><span class="ui">Open the app</span>: <span class="ui">Staging app ↗</span> และ <span class="ui">Live app ↗</span> เปิด app ใน tab ใหม่</li>
+  <li><span class="ui">Data storage</span> (data app): ฐานข้อมูลดูแลโดย store ไม่มีใครเข้าถึงตรง ข้อมูลผ่าน app เท่านั้น <span class="ui">Database activity</span> สุ่มเก็บทุกชั่วโมง กด <span class="ui">Check now</span> เพื่อดูตอนนี้</li>
+  <li><span class="ui">Danger zone</span>: ลบ app (<a href="#admin-apps.admin-apps-delete">ดูด้านล่าง</a>)</li>
+</ul>
+
+<h3 id="admin-apps-storage">Tab Storage</h3>
+<figure class="shot"><img src="img/admin-apps/storage-files.webp" width="940" height="601" alt="กล่อง File storage แสดงการใช้ของ Production และ Staging แยก App files และ Uploads ช่อง Max file size และ Quota ของแต่ละสภาพแวดล้อม และปุ่ม Save limits" loading="lazy"></figure>
+<ul>
+  <li><span class="ui">File storage</span>: การใช้ของ Production และ Staging (file ของ app + file ที่ผู้ใช้ upload) ตั้ง <span class="ui">Max file size (MB)</span> และ <span class="ui">Quota (GB)</span> ของแต่ละสภาพแวดล้อม เว้นว่าง = ค่าเริ่มต้นที่แสดงในช่อง กด <span class="ui">Save limits</span> ถ้าตัวเลขดูไม่ตรง กด <span class="ui">Recount usage</span></li>
+  <li><span class="ui">Database</span> (data app): ขนาดฐานข้อมูล Production / Staging ตั้ง <span class="ui">Production quota (GB)</span> และ <span class="ui">Staging quota (GB)</span> แล้วกด <span class="ui">Save DB limits</span></li>
+  <li><span class="ui">Database calls per minute</span>: จำนวนครั้งที่ app อ่าน/เขียนฐานข้อมูลได้ต่อนาที (ค่าเริ่มต้น 240 สูงสุด 2,400) เพิ่มเฉพาะ app ที่จำเป็นจริง เพราะ app ใช้ database server ร่วมกัน</li>
+</ul>
+
+<h3 id="admin-apps-quota">Tab Quota: ปรับหรือปิดบริการของ app</h3>
+<p>แต่ละบริการมีกล่องของตัวเอง ใส่ค่าใหม่แล้วกด <span class="ui">Save</span> ของกล่องนั้น เว้นว่าง = ค่าเริ่มต้นของ store ปุ่ม <span class="ui">Disable …</span> ปิดบริการนั้นของ app ทันที (กดอีกครั้งเป็น <span class="ui">Enable …</span>)</p>
+<div class="shots2">
+<figure class="shot"><img src="img/admin-apps/quota-ai.webp" width="940" height="272" alt="กล่อง AI มีช่อง Budget / month (credits) ปุ่ม Save และ Disable AI" loading="lazy"><figcaption>AI: budget ต่อเดือนเป็น credits</figcaption></figure>
+<figure class="shot"><img src="img/admin-apps/quota-ocr.webp" width="940" height="241" alt="กล่อง OCR บอกการใช้เดือนนี้ ช่อง Monthly cap override ปุ่ม Save และ Disable OCR" loading="lazy"><figcaption>OCR: จำนวนครั้งต่อเดือน</figcaption></figure>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>กล่อง</th><th>ตั้งอะไรได้</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">AI</span></td><td><span class="ui">Budget / month (credits)</span> ใช้ร่วมกันทั้ง production, staging และการทดสอบบนเครื่อง เริ่มใหม่วันที่ 1 ปุ่ม <span class="ui">Disable AI</span> แสดงเฉพาะ app ที่ได้รับอนุมัติ AI แล้ว การอนุมัติหรือเพิกถอนทำที่ <a href="#reviews">AI Access</a></td></tr>
+    <tr><td><span class="ui">Server code invocations</span>, <span class="ui">Invocation quota</span>, <span class="ui">Calls per minute</span></td><td>(app ที่มี backend) จำนวนครั้งที่เรียก backend ต่อเดือน (ค่าเริ่มต้น 50,000) และต่อนาที (ค่าเริ่มต้น 60)</td></tr>
+    <tr><td><span class="ui">OCR</span></td><td>จำนวนครั้งที่อ่านข้อความจากภาพต่อเดือน (ไม่มีค่าใช้จ่าย)</td></tr>
+    <tr><td><span class="ui">Audio transcription</span></td><td>จำนวนนาทีที่ถอดเสียงได้ต่อเดือน</td></tr>
+    <tr><td><span class="ui">Email</span></td><td>จำนวน email ที่ app ส่งได้ต่อเดือน</td></tr>
+  </tbody>
+</table></div>
+<figure class="shot"><img src="img/admin-apps/quota-server.webp" width="940" height="221" alt="กล่อง Invocation quota บอกการใช้เดือนนี้ ช่อง Monthly cap override และปุ่ม Save" loading="lazy"><figcaption>Invocation quota ของ app ที่มี backend</figcaption></figure>
+
+<h3 id="admin-apps-connections">Tab Connections</h3>
+<figure class="shot"><img src="img/admin-apps/connections.webp" width="960" height="520" alt="ภาพการเชื่อมต่อของ Expense Tracker: LINE Notify (Arsenal) และ Contoso CRM (Extension) มีลูกศรชี้เข้า Expense Tracker พร้อมปุ่ม Direct only, Whole chain และ Full screen" loading="lazy"></figure>
+<p>ภาพแสดงสิ่งที่ app ใช้ (ด้านซ้าย: ข้อมูลของ app อื่น, arsenal, extension, dataset) และสิ่งที่ใช้ app นี้ (ด้านขวา) ลูกศรชี้จากสิ่งที่ถูกใช้ไปหาผู้ใช้ กด <span class="ui">Direct only</span> / <span class="ui">Whole chain</span> เพื่อดูเฉพาะที่เชื่อมตรงหรือทั้งสาย กด <span class="ui">Full screen</span> เพื่อขยาย และกดกล่องใดก็ได้เพื่อดูรายละเอียดด้านล่าง</p>
+
+<h3 id="admin-apps-assistant">Tab Assistant actions</h3>
+<figure class="shot"><img src="img/admin-apps/assistant.webp" width="960" height="700" alt="Tab Assistant actions ของ OKR Board มีสวิตช์ Block assistant actions for this app และรายการ 4 actions แต่ละตัวมีป้าย Read only หรือ Changes data, On by builders หรือ Off by builders, Blocked by admin และปุ่ม Block หรือ Unblock" loading="lazy"></figure>
+<p>Assistant action คือสิ่งที่ AI assistant ของ member (เช่น Claude) ทำใน app แทนเขาได้ โดยใช้สิทธิ์ของคนนั้น ทุก action ปิดอยู่จนกว่า builder จะเปิด admin มีสิทธิ์ที่เหนือกว่า:</p>
+<ul>
+  <li><span class="ui">Block assistant actions for this app</span>: ปิดทุก action ของ app นี้ เปิดสวิตช์กลับไม่ได้เปิด action ใดให้เอง</li>
+  <li><span class="ui">Block</span> / <span class="ui">Unblock</span> ราย action ป้าย <span class="ui">Blocked by admin</span> แสดง action ที่ถูกปิด</li>
+  <li>ป้าย <span class="ui">Read only</span> = อ่านอย่างเดียว, <span class="ui">Changes data</span> = แก้ข้อมูลได้ action ที่ version ใหม่เปลี่ยนการทำงานจะถูกปิดจนกว่า builder ตรวจและเปิดอีกครั้ง</li>
+</ul>
+
+<h3 id="admin-apps-history">Tab History</h3>
+<figure class="shot"><img src="img/admin-apps/history.webp" width="940" height="237" alt="กล่อง Version history แสดง version ที่ live และข้อความว่าย้อน version ได้สำหรับ app T1" loading="lazy"></figure>
+<p>ทุก version ที่ส่งมา ล่าสุดอยู่บน พร้อมสรุปการเปลี่ยนแปลงที่ builder เขียน การเปลี่ยนระหว่าง T1 และ T2 ถูกบันทึกให้อัตโนมัติ</p>
+<ul>
+  <li><b>App T1 (ไม่มีฐานข้อมูล)</b>: กด <span class="ui">Make this live</span> ที่ version เก่าที่ยังเก็บไว้ แล้วกด <span class="ui">Make live</span> ในหน้าต่างยืนยัน version นั้นจะ live ทันทีสำหรับทุกคน (เปลี่ยนเฉพาะ code)</li>
+  <li><b>Data app (T2)</b>: ย้อน version ไม่ได้ เพราะ version เก่าอาจอ่านฐานข้อมูลปัจจุบันผิด ให้ builder ส่ง version ใหม่ที่แก้ปัญหาแทน</li>
+</ul>
+
+<h3 id="admin-apps-activity">Tab Activity</h3>
+<figure class="shot"><img src="img/admin-apps/activity.webp" width="960" height="700" alt="Tab Activity แสดงจำนวน submits ok, submits failed, self-reviewed submits, fixes before upload, builders และตาราง Commands, Top validation failures, Kit versions, Builders" loading="lazy"></figure>
+<p>การใช้เครื่องมือสร้าง app ของ builder (เฉพาะ admin เห็น): จำนวนครั้งที่ส่งสำเร็จและไม่สำเร็จ, คำสั่งที่ใช้บ่อย, เหตุผลที่การตรวจก่อนส่งไม่ผ่านบ่อยที่สุด, version ของ Builder Kit และ builder แต่ละคน ใช้ดูว่า builder ติดปัญหาตรงไหน</p>
+
+<h2 id="admin-apps-apppage">งาน admin ในหน้า app</h2>
+<div class="tags"><span class="path">Console <i>›</i> My Apps <i>›</i> All apps <i>›</i> app</span><span class="role a">admin</span></div>
+<p>หน้า app ของ admin เหมือนที่ builder เห็น (ดู <a href="#app-page">หน้า app</a>) บวกปุ่มของ admin</p>
+<ol class="steps">
+  <li><b>กด <span class="ui">App Settings →</span></b> ที่มุมขวาบน เพื่อไปหน้าการตั้งค่าของ app นี้
+    <figure class="shot"><img src="img/admin-apps/apppage-settings-btn.webp" width="960" height="436" alt="หน้า app ของ OKR Board กรอบ 1 ล้อมปุ่ม App Settings ที่มุมขวาบน" loading="lazy">
+      <figcaption><span class="n">1</span> ปุ่ม App Settings →</figcaption></figure></li>
+</ol>
+
+<h3 id="admin-apps-block">ปิด server code ของ app</h3>
+<p>ใช้เมื่อ backend ของ app ทำงานผิดปกติ เช่น เรียกระบบภายนอกถี่เกินไป</p>
+<ol class="steps">
+  <li><b>เปิด tab <span class="ui">Server code</span></b> ของหน้า app แล้วกด <span class="ui">Block server code</span>
+    <figure class="shot"><img src="img/admin-apps/server-block.webp" width="960" height="480" alt="Tab Server code ของ OKR Board แสดงสถานะ approved จำนวนครั้งที่เรียก APIs Egress และสถิติ Live กับ Staging กรอบ 1 ล้อมปุ่ม Block server code" loading="lazy">
+      <figcaption><span class="n">1</span> ปุ่ม Block server code</figcaption></figure></li>
+  <li><b>ใส่เหตุผล</b> (ส่ง email ถึง builder ของ app) แล้วกด <span class="ui">Block &amp; unpublish</span> backend หยุดทำงานและ app ถูกเอาออกจาก Store</li>
+  <li><b>เมื่อแก้แล้ว</b> กด <span class="ui">Unblock server code</span> ในที่เดียวกัน</li>
+</ol>
+<p>App ที่ถูกปิด server code มีป้าย <span class="ui">blocked</span> (หรือ <span class="ui">auto-blocked</span> ถ้าระบบปิดเอง) ใน <a href="#admin-overview.admin-overview-attention">Overview</a></p>
+
+<h3 id="admin-apps-docs">สร้างเอกสารของ app ด้วย AI</h3>
+<div class="tags"><span class="role a">admin ที่มี App documentation</span></div>
+<p>Tab <span class="ui">Documentation</span> (มีเมื่อ app live แล้ว): AI ของ store อ่าน code ของ version ที่ live แล้วเขียนเอกสารสำหรับ audit ว่า app ทำอะไร ทำงานอย่างไร เรียกบริการภายนอกอะไร และเก็บอะไร AI ไม่อ่านข้อมูลของ app</p>
+<figure class="shot"><img src="img/admin-apps/docs.webp" width="960" height="420" alt="Tab Documentation มีกล่อง Generate documentation ตัวเลือก model ปุ่ม Generate ช่องติ๊ก Automatically document each new live version และกล่อง Documents ที่ยังว่าง" loading="lazy"></figure>
+<ol class="steps">
+  <li><b>เลือก model</b> แล้วกด <span class="ui">Generate</span> และยืนยันใน <span class="ui">Generate documentation?</span></li>
+  <li><b>ออกจากหน้าได้</b> เอกสารจะขึ้นในรายการ <span class="ui">Documents</span> เมื่อเสร็จ กด <span class="ui">View</span> เพื่ออ่าน หรือ <span class="ui">Download</span></li>
+  <li><b>ติ๊ก <span class="ui">Automatically document each new live version</span></b> ถ้าต้องการให้เขียนเอกสารใหม่ทุกครั้งที่มี version live</li>
+</ol>
+
+<h2 id="admin-apps-delete">ลบและกู้คืน app</h2>
+<div class="tags"><span class="role s">super admin</span><span class="role a">admin ที่มี Delete any app</span></div>
+<p>ถ้าแค่ต้องการเอา app ออกจาก Store ชั่วคราว ให้ปิด <span class="ui">Published in store</span> แทน การลบเอา app ออกจากทุกคนทันที เก็บไว้ 7 วันให้กู้คืนได้ หลังจากนั้น file, ฐานข้อมูล และ code ถูกลบถาวร</p>
+<ol class="steps">
+  <li><b>เปิด tab <span class="ui">Preview &amp; data</span></b> ของ app ใน App Settings แล้วกด <span class="ui">Delete this app…</span>
+    <figure class="shot"><img src="img/admin-apps/delete-01.webp" width="960" height="220" alt="กล่อง Danger zone กรอบ 1 ล้อมปุ่ม Delete this app" loading="lazy">
+      <figcaption><span class="n">1</span> ปุ่ม Delete this app…</figcaption></figure></li>
+  <li><b>พิมพ์ชื่อย่อของ app</b> ตามที่หน้าต่างบอก แล้วกด <span class="ui">Delete</span> จะขึ้นข้อความว่ากู้คืนได้ที่ Overview → Deleted apps ภายใน 7 วัน
+    <figure class="shot"><img src="img/admin-apps/delete-02-confirm.webp" width="472" height="343" alt="หน้าต่าง Delete Time Tracker? มีช่องที่พิมพ์ time-tracker แล้ว ปุ่ม Cancel และ Delete" loading="lazy"></figure></li>
+  <li><b>กู้คืน</b>: ไปที่ <span class="ui">Overview</span> → tab <span class="ui">Deleted apps</span> ตารางบอกวันที่ลบ ใครลบ และวันที่จะลบถาวร กด <span class="ui">Restore</span>
+    <figure class="shot"><img src="img/admin-apps/deleted-tab.webp" width="960" height="480" alt="Tab Deleted apps ในหน้า Overview มีแถว Time Tracker วันที่ลบ ผู้ลบ และวันที่ลบถาวร กรอบ 1 ล้อมปุ่ม Restore" loading="lazy">
+      <figcaption><span class="n">1</span> ปุ่ม Restore</figcaption></figure></li>
+  <li><b>กด <span class="ui">Restore</span> ในหน้าต่างยืนยัน</b> app กลับมาเหมือนเดิมทุกอย่าง (live ถ้าเคย live, file ข้อมูล และผู้เห็นเหมือนเดิม)
+    <figure class="shot"><img src="img/admin-apps/restore-confirm.webp" width="472" height="221" alt="หน้าต่าง Restore Time Tracker? บอกว่า app จะกลับมาเหมือนเดิม ปุ่ม Cancel และ Restore" loading="lazy"></figure></li>
+</ol>
+<p>Builder ลบ app ของตัวเองได้เฉพาะ app ที่ยังไม่เคย live ส่วน admin ที่มี permission <span class="perm">Delete any app</span> ลบ app ที่ live ได้ ระหว่างรอลบ app ยังนับรวมในพื้นที่ storage และฐานข้อมูลของ store</p>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#admin-overview"><small>← ก่อนหน้า</small>Admin overview</a><a class="nx" href="#insights"><small>ถัดไป →</small>Insights</a></nav></article>

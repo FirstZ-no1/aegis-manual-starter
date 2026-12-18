@@ -1,0 +1,124 @@
+<article class="page" data-page="assistant" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>ใช้งาน Store</span></nav><h1 tabindex="-1">AI assistant (MCP)</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="assistant-overview">AI assistant ทำอะไรใน store ได้</h2>
+<div class="tags"><span class="path">menu user <i>›</i> My Account <i>›</i> AI assistant</span><span class="role u">user</span><span class="role b">builder</span></div>
+<p class="lede">เชื่อม AI assistant ที่รองรับ MCP connector (เช่น Claude) เข้ากับ AEGIS Store แล้วสั่งงานด้วยการพิมพ์คุย: ถามว่า app ของคุณเป็นอย่างไร ใช้ app ที่คุณเปิดได้ สร้างหรือแก้ app แล้วส่งขึ้นทดสอบ และขอ go-live assistant ทำงาน<b>ในนามของคุณ</b> เห็นเฉพาะสิ่งที่คุณเห็น</p>
+<div class="tw"><table>
+  <thead><tr><th>ทำได้</th><th>ทำไม่ได้</th></tr></thead>
+  <tbody>
+    <tr><td>บอกสถานะ app ที่คุณ build ผลตรวจ code และสิ่งที่รอคุณ</td><td>อนุมัติ ปฏิเสธ หรือลบสิ่งใด</td></tr>
+    <tr><td>ใช้ app ที่ live และคุณเปิดได้ ผ่าน action ที่ builder ของ app เปิดไว้</td><td>อ่านหรือเขียนข้อมูลของ app โดยตรง นอกเหนือ action ที่เปิดไว้</td></tr>
+    <tr><td>สร้าง app ในชื่อคุณ download working copy แล้วส่ง version ใหม่ขึ้นทดสอบ</td><td>เปลี่ยนว่าใครเห็น app, builder ของ app หรือดูค่า secret</td></tr>
+    <tr><td>ขอ go-live (admin ยังเป็นคนอนุมัติ) และยกเลิกคำขอ</td><td>ดู address ของ webhook</td></tr>
+    <tr><td>ยื่นคำขอสิ่งที่ app ต้องใช้ (เช่น AI, server code) และรายงานปัญหาของ store</td><td>ตัดสินคำขอใด ๆ</td></tr>
+    <tr><td>ดูการใช้ quota, scheduled job, webhook และประวัติ version ของ app ที่คุณ build และลอง action บน version ทดสอบ</td><td>สั่ง job ที่หยุดให้ทำงานต่อ หรือเอา version เก่ากลับขึ้น live</td></tr>
+  </tbody>
+</table></div>
+<p>ถ้าคุณเป็น admin assistant อ่านรายการที่รอ review การใช้งานของ store สถานะ service และ Store Activity ได้ด้วย แต่ทำงาน admin ใด ๆ ไม่ได้ การตัดสินทำใน console เท่านั้น</p>
+<div class="note"><b>ใครใช้ได้</b>พนักงานทุกคนเห็นกล่อง <span class="ui">AI assistant</span> ในหน้า <a href="#account">My Account</a> ผู้ใช้ภายนอก (guest) ไม่มี connector นี้ admin เปิดหรือปิด connector ของทั้ง store ที่ Integrations (ดู<a href="#integrations">Integrations</a>)</div>
+
+<h2 id="assistant-box">กล่อง AI assistant</h2>
+<p>เปิด <a href="#account">My Account</a> แล้วเลื่อนลงไปที่กล่อง <span class="ui">AI assistant</span></p>
+<figure class="shot"><img width="968" height="314" src="img/assistant/box-tour.webp" alt="กล่อง AI assistant กรอบหมายเลข 1 ล้อมป้าย Not connected หมายเลข 2 ล้อมช่อง Connector address ที่แสดง https://appstore.company.co.th/mcp หมายเลข 3 ล้อมปุ่ม Copy หมายเลข 4 ล้อมปุ่ม How to connect" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>สถานะ</b>: <span class="st info">Not connected</span> ยังไม่ได้เชื่อม, <span class="st ok">Connected</span> เชื่อมแล้ว, <span class="ui">Turned off</span> admin ปิด connector อยู่</li>
+  <li><span class="n">2</span> <b><span class="ui">Connector address</span></b>: address ที่ใส่ใน assistant ของ AEGIS Store คือ <code>https://appstore.company.co.th/mcp</code></li>
+  <li><span class="n">3</span> <b><span class="ui">Copy</span></b>: copy address แล้วขึ้นข้อความ <span class="ui">Address copied</span></li>
+  <li><span class="n">4</span> <b><span class="ui">How to connect</span></b>: เปิดคำแนะนำการเชื่อม</li>
+</ol>
+<p>ถ้ากล่องเป็นสีเทาและมีป้าย <span class="ui">Turned off</span> แปลว่า admin ปิด connector ของ store อยู่ (<span class="ui">A store admin has turned this off. Ask them if you would like to use it.</span>) ให้ติดต่อ admin</p>
+<figure class="shot"><img width="968" height="265" src="img/assistant/turned-off.webp" alt="กล่อง AI assistant เป็นสีเทา มีป้าย Turned off ข้อความ A store admin has turned this off และปุ่ม How to connect กดไม่ได้" loading="lazy">
+  <figcaption>เมื่อ admin ปิด connector</figcaption></figure>
+
+<h2 id="assistant-connect">เชื่อม AI assistant</h2>
+<p>assistant แต่ละตัวมีที่เพิ่ม connector ต่างกัน (อาจเรียกว่า connector, integration หรือ MCP server) ทำตามคู่มือของ assistant ตัวนั้นสำหรับ "remote MCP connector" ส่วนที่เหมือนกันทุกตัวคือ address, ไม่ต้องใช้ key และกด <span class="ui">Allow</span> ใน store</p>
+<ol class="steps">
+  <li><b>กด <span class="ui">How to connect</span></b> ในกล่อง <span class="ui">AI assistant</span>
+    <figure class="shot"><img width="700" height="190" src="img/assistant/guide-01-open.webp" alt="ส่วนล่างของกล่อง AI assistant กรอบหมายเลข 1 ล้อมปุ่ม How to connect ส่วนอื่นถูกหรี่" loading="lazy">
+      <figcaption><span class="n">1</span> ปุ่ม How to connect</figcaption></figure></li>
+  <li><b>อ่านหน้าต่าง <span class="ui">Connect an AI assistant</span></b> แล้วกด <span class="ui">Copy</span> ข้าง address
+    <figure class="shot"><img width="780" height="762" src="img/assistant/guide-02-modal.webp" alt="หน้าต่าง Connect an AI assistant กรอบหมายเลข 1 ล้อมขั้นตอน 4 ข้อ พร้อมช่อง address และปุ่ม Copy หมายเลข 2 ล้อมรายการ What it can do for you หมายเลข 3 ล้อมรายการ What it cannot do" loading="lazy"></figure>
+    <ol class="callouts">
+      <li><span class="n">1</span> <b>ขั้นตอน 4 ข้อ</b>: เพิ่ม remote MCP connector, ใส่ address (และชื่อ <span class="ui">AEGIS Store</span> ถ้า assistant ถามชื่อ), sign in แล้วกด <span class="ui">Allow</span>, กลับไปถามใน assistant</li>
+      <li><span class="n">2</span> <b><span class="ui">What it can do for you</span></b></li>
+      <li><span class="n">3</span> <b><span class="ui">What it cannot do</span></b></li>
+    </ol></li>
+  <li><b>ใน assistant ของคุณ เพิ่ม connector ใหม่</b> วาง address <code>https://appstore.company.co.th/mcp</code> ตั้งชื่อ <code>AEGIS Store</code> ไม่ต้องใส่ key หรือ token</li>
+  <li><b>Sign in กับ store</b> assistant เปิดหน้าของ AEGIS Store ให้ ถ้ายังไม่ได้ sign in ให้ sign in ด้วยบัญชี Google <code>@company.co.th</code> ตามปกติ (ดู<a href="#signin.signin-google">Sign in ด้วย Google</a>)</li>
+  <li><b>ตรวจว่าเป็นบัญชีของคุณ แล้วกด <span class="ui">Allow</span></b> หน้า <span class="ui">Connect an assistant to this store?</span> บอกชื่อ assistant, email ของคุณ, สิ่งที่ assistant จะทำได้และทำไม่ได้ ถ้า email ไม่ใช่ของคุณ ให้ sign out แล้ว sign in ด้วยบัญชีที่ถูกก่อน
+    <figure class="shot"><img width="600" height="707" src="img/assistant/allow-page.webp" alt="หน้า Connect an assistant to this store? ข้อความ Claude is asking to act for you here, as somchai@company.co.th รายการ It will be able to และ It will not be able to กรอบหมายเลข 1 ล้อมปุ่ม Allow หมายเลข 2 ล้อมปุ่ม Cancel" loading="lazy">
+      <figcaption><span class="n">1</span> Allow <span class="n">2</span> Cancel</figcaption></figure></li>
+  <li><b>กลับไปที่ assistant</b> หลังกด <span class="ui">Allow</span> browser พากลับไปที่ assistant (หน้านี้บอกปลายทาง เช่น <span class="ui">claude.ai</span>) แล้วลองถาม เช่น <i>"What needs my attention in AEGIS Store?"</i></li>
+  <li><b>ตรวจใน My Account</b> กล่อง <span class="ui">AI assistant</span> ขึ้นป้าย <span class="ui">Connected</span> และเวลาที่เชื่อม (<span class="ui">Connected since …</span>)
+    <figure class="shot"><img width="968" height="346" src="img/assistant/connected.webp" alt="กล่อง AI assistant กรอบหมายเลข 1 ล้อมป้าย Connected หมายเลข 2 ล้อมข้อความ Connected since พร้อมวันเวลา หมายเลข 3 ล้อมปุ่ม Disconnect" loading="lazy">
+      <figcaption><span class="n">1</span> Connected <span class="n">2</span> เชื่อมตั้งแต่เมื่อไร <span class="n">3</span> Disconnect</figcaption></figure></li>
+</ol>
+<p>ถ้ากด <span class="ui">Cancel</span> แทน หน้าขึ้น <span class="ui">Not connected</span> (<span class="ui">Nothing was shared. You can close this tab.</span>) ไม่มีอะไรถูกแชร์</p>
+<div class="shots2">
+  <figure class="shot"><img width="600" height="139" src="img/assistant/declined.webp" alt="หน้า Not connected ข้อความ Nothing was shared. You can close this tab." loading="lazy"><figcaption>กด Cancel</figcaption></figure>
+  <figure class="shot"><img width="600" height="139" src="img/assistant/expired.webp" alt="หน้า This connection can't be completed ข้อความ This connection request has expired. Start again from your assistant." loading="lazy"><figcaption>คำขอหมดอายุ</figcaption></figure>
+</div>
+<p>หน้า <span class="ui">This connection can't be completed</span> แปลว่าคำขอเชื่อมหมดอายุ (หน้า Allow ใช้ได้ 15 นาที) ให้เริ่มเชื่อมใหม่จาก assistant</p>
+
+<h3 id="assistant-duration">การเชื่อมอยู่ได้นานเท่าไร</h3>
+<ul>
+  <li>การเชื่อมหนึ่งครั้งอยู่ได้ 30 วันนับจากที่ sign in จากนั้น assistant ขอให้ sign in และกด <span class="ui">Allow</span> ใหม่</li>
+  <li>ถ้าคุณไม่ได้เป็น member ของ store แล้ว การเชื่อมหยุดทำงาน</li>
+  <li>ถ้าเครื่องมือที่ assistant เคยแสดงหายไป ให้ disconnect แล้วเชื่อมใหม่ assistant จำรายการเครื่องมือตั้งแต่ตอนเชื่อมครั้งแรก</li>
+</ul>
+
+<h2 id="assistant-disconnect">ยกเลิกการเชื่อม</h2>
+<ol class="steps">
+  <li><b>กด <span class="ui">Disconnect</span></b> ในกล่อง <span class="ui">AI assistant</span> ของ My Account (ปุ่มนี้แสดงเมื่อเชื่อมอยู่) ทุก assistant ที่คุณเชื่อมไว้หยุดทำงานทันที</li>
+  <li><b>เห็นข้อความ <span class="ui">Your assistants were disconnected from this store</span></b> และป้ายกลับเป็น <span class="ui">Not connected</span> เชื่อมใหม่ได้ทุกเมื่อ
+    <figure class="shot"><img width="968" height="547" src="img/assistant/disconnected.webp" alt="กล่อง AI assistant กลับเป็น Not connected และข้อความ Your assistants were disconnected from this store ที่ด้านล่าง" loading="lazy">
+      <figcaption>ยกเลิกแล้ว</figcaption></figure></li>
+</ol>
+<p>admin ยกเลิกการเชื่อมของคนใดคนหนึ่งหรือของทุกคนได้ที่ Integrations และถ้า admin ปิด connector ทุก assistant หยุดทำงานทันที</p>
+
+<h2 id="assistant-use">ตัวอย่างสิ่งที่ถาม</h2>
+<p>พิมพ์คุยกับ assistant เป็นภาษาไทยหรืออังกฤษได้ ตัวอย่าง:</p>
+<p><b>ดูสถานะ app</b></p>
+<div class="prompt">App ของฉันใน AEGIS Store มีอะไรต้องจัดการบ้าง</div>
+<div class="prompt">OKR Board ใช้ quota ไปเท่าไรแล้ว มี scheduled job ที่หยุดอยู่ไหม</div>
+<p><b>ใช้ app ผ่าน action</b></p>
+<div class="prompt">ใน AEGIS Store มี app อะไรบ้างที่ฉันใช้ผ่านแชตได้</div>
+<div class="prompt">ดึง objective ของฉันใน OKR Board ไตรมาสนี้มาให้ดู</div>
+<p><b>สร้างหรือแก้ app</b> (ต้องใช้ assistant ที่ run คำสั่งและจัดการ file ได้ ดู<a href="#assistant.assistant-build">หัวข้อถัดไป</a>)</p>
+<div class="prompt">สร้าง app ใหม่ใน AEGIS Store ชื่อ Leave Request ให้พนักงานยื่นใบลาและหัวหน้าอนุมัติ แล้วส่งขึ้นทดสอบ</div>
+<div class="prompt">เพิ่มปุ่ม export CSV ในหน้ารายงานของ Expense Tracker แล้วส่ง version ใหม่</div>
+<p><b>ขอ go-live</b></p>
+<div class="prompt">ฉันทดสอบ Leave Request บน Staging แล้ว ช่วย Request go-live ให้หน่อย</div>
+<p>ก่อน action ที่เปลี่ยนข้อมูล หรือก่อนขอ go-live assistant ควรถามยืนยันกับคุณก่อน การขอ go-live เป็นคำขอเท่านั้น admin ต้องอนุมัติใน console ก่อน app จะขึ้น Store (ดู<a href="#app-page">App page</a>)</p>
+
+<h2 id="assistant-build">สร้าง app ผ่าน assistant</h2>
+<p>assistant เป็นเหมือนแผงควบคุม ตัวงานสร้าง app ยังใช้ <a href="#kit-start">Builder Kit</a> เหมือนเดิม: assistant สร้าง app (ถ้าเป็น app ใหม่) ขอ working copy กับ ticket ของ Builder Kit แล้ว run Builder Kit บนเครื่องหรือ workspace ของมันเพื่อสร้างและส่ง version store ตรวจ code แบบเดียวกับการส่งจากเครื่องคุณทุกอย่าง</p>
+<ol>
+  <li><b>assistant ต้อง run คำสั่งได้</b> ต้องมีที่ run คำสั่งที่มี Node.js และเข้าถึง <code>appstore.company.co.th</code> ได้ เช่น code tool ของ assistant หรือ coding agent ที่ assistant ส่งงานต่อได้ ถ้า assistant ไม่มี จะใช้ app, ดูสถานะ และขอ go-live ได้ แต่สร้างหรือแก้ app ไม่ได้ ไม่มีทางส่ง app อื่นนอกจาก Builder Kit</li>
+  <li><b>ถ้า assistant บอกว่าเข้า address ของ store ไม่ได้</b> assistant ที่ run code บน cloud มักมีรายการ site ที่อนุญาต ให้เพิ่ม <code>appstore.company.co.th</code> ในการตั้งค่า network / allowed domains ของ assistant แล้วลองใหม่</li>
+  <li><b>Ticket ใช้ได้ 30 นาที</b> link download working copy ใช้ได้ 10 นาที assistant ขอใหม่ได้เอง</li>
+  <li><b>สิ่งที่ต้องขอ admin</b> ถ้า app ต้องใช้ server code, AI, audio transcription, extension, arsenal, Microsoft 365 หรือข้อมูลของ app อื่น assistant ยื่นคำขอในชื่อคุณ สิ่งนั้นใช้ได้หลัง admin (หรือ builder ของ app เจ้าของข้อมูล) อนุมัติ</li>
+  <li><b>ลอง action ก่อน go-live</b> builder ให้ assistant ลอง action บน version ทดสอบกับข้อมูลทดสอบได้ ไม่แตะข้อมูลจริง</li>
+</ol>
+<div class="note warn"><b>จำนวนครั้งต่อวัน</b>การส่ง version ทุกครั้งเริ่มการตรวจ code ที่ใช้ AI credits ของ store assistant ส่ง version ได้ไม่เกิน 20 ครั้งต่อ app ต่อวัน (ค่า default admin ปรับได้) การส่งจากเครื่องของคุณเองไม่นับ คำขอที่ assistant ยื่นได้ต่อ app ต่อวัน: server code 20, AI 5, audio 5, extension 10, arsenal 10, Microsoft 365 10, ข้อมูลของ app อื่น 10, รายงานปัญหา 5</div>
+
+<h2 id="assistant-actions">เปิด action ของ app ให้ assistant (builder)</h2>
+<div class="tags"><span class="path">My Apps <i>›</i> app <i>›</i> Assistant actions</span><span class="role b">builder</span></div>
+<p>action คือสิ่งที่ app อนุญาตให้ assistant ของคนอื่นทำแทนเขา เช่น ค้นข้อมูลหรือบันทึกรายการ AI agent ของคุณเขียน action ไว้ใน app แต่ทุก action <b>ปิดอยู่</b>จนกว่า builder เปิด tab <span class="ui">Assistant actions</span> แสดงเมื่อ version ที่ส่งแล้วมี action</p>
+<ol class="steps">
+  <li><b>เปิดหน้า app แล้วกด tab <span class="ui">Assistant actions</span></b> (ถ้าไม่เห็นใน tab bar ให้กด <span class="ui">More</span>)</li>
+  <li><b>กด switch ของ action ที่ต้องการ</b> หรือ <span class="ui">Turn all on</span> / <span class="ui">Turn all off</span> action ที่มีป้าย <span class="ui">Changes data</span> ขึ้นหน้าต่างยืนยันก่อนเปิด
+    <figure class="shot"><img width="968" height="610" src="img/assistant/actions-tab.webp" alt="tab Assistant actions ของ OKR Board หัวข้อ 4 actions in the live version ปุ่ม Turn all on และ Turn all off แต่ละแถวมีชื่อ action ป้าย Read only คำอธิบาย และ Takes กรอบหมายเลข 1 ล้อม switch ของ List my objectives ที่เปิดอยู่ แถว List my team's objectives มีป้าย Blocked by admin" loading="lazy">
+      <figcaption><span class="n">1</span> switch ของ action</figcaption></figure></li>
+</ol>
+<ul>
+  <li><span class="ui">Read only</span> = อ่านอย่างเดียว, <span class="ui">Changes data</span> = เปลี่ยนข้อมูลใน app</li>
+  <li><span class="ui">Takes</span> = ข้อมูลที่ action รับ (<span class="ui">(optional)</span> = ไม่ต้องใส่ก็ได้)</li>
+  <li><span class="ui">Blocked by admin</span> = admin block action นี้ไว้ builder เปิดไม่ได้ การ block ของ admin มาก่อนเสมอ</li>
+  <li>assistant เรียกได้เฉพาะ action ของ version ที่ <b>live</b> ถ้า app ยังไม่ live เปิดไว้ก่อนได้ แล้วใช้ได้เมื่อ go-live</li>
+  <li>เมื่อ version ใหม่เปลี่ยนสิ่งที่ action ทำ action นั้นปิดตัวเองจนกว่า builder ตรวจแล้วเปิดใหม่ การเปลี่ยนแค่ชื่อไม่ปิด</li>
+  <li>คนที่ใช้ action ได้คือคนที่เปิด app ได้ตามรายชื่อของ app และ builder ทุกครั้งที่ assistant เรียก action นับเป็นการเรียก server code ของ app 1 ครั้ง</li>
+</ul>
+<p>รายละเอียดอื่นของหน้า app ดูบท <a href="#app-page">App page</a></p>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#account"><small>← ก่อนหน้า</small>My Account</a><a class="nx" href="#build-start"><small>ถัดไป →</small>เริ่มสร้าง app</a></nav></article>

@@ -1,0 +1,12 @@
+{
+  "name": "aegis-manual",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 manual/build.py && python3 manual/qa.py",
+    "pdf": "node tools/make-pdf.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

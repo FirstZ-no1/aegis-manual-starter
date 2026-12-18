@@ -1,0 +1,14 @@
+import { open, go, highlight, clear, shot, rect, around } from "../integrations/h.mjs";
+setTimeout(() => { console.log("TIMEOUT"); process.exit(2); }, 150000);
+const s = await open("picha@company.co.th", 1600); const p = s.page;
+const tab = async (t) => { await p.click(`[role=tab]:has-text('${t}')`); await p.waitForTimeout(1200); };
+const fromTabs = async (name, lastSel, extra = 20) => { const t = await rect(p, "[role=tablist]"); const l = await rect(p, lastSel); await shot(p, name, { x: 300, y: Math.round(t.y - 16), w: 940, h: Math.round(l.y + l.height + extra - t.y + 16) }); };
+await go(s, "/console/arsenals/line-notify");
+await tab('Overview'); const bb = ".box:has(:text-is('Download arsenal kit'))";
+await highlight(p, [{ sel: ":text-is('Download arsenal kit')", n: 1, pos: "tl" }, { sel: ":text-is('Download working copy')", n: 2, pos: "tl" }, { sel: ":text-is('Export package')", n: 3, pos: "tl" }, { sel: ":text-is('Delete arsenal')", n: 4, pos: "r" }]);
+await shot(p, "arsenals/04b-build", around([await rect(p, bb)], { l: 20, t: 20, r: 40, b: 16, top: 0 })); await clear(p);
+await tab("Apps"); await fromTabs("arsenals/05c-apps-after", ".box >> nth=-1"); 
+await tab("Playground");
+await highlight(p, [{ sel: ".box textarea", n: 2, pos: "l" }, { sel: ".box button:text-is('Run')", n: 1, pos: "r" }]);
+await fromTabs("arsenals/09-playground", ".box >> nth=-1"); await clear(p);
+await s.close(); process.exit(0);

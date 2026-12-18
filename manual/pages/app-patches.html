@@ -1,0 +1,97 @@
+<article class="page" data-page="app-patches" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Admin</span></nav><h1 tabindex="-1">App Patches</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="app-patches-what">App Patches คืออะไร</h2>
+<div class="tags"><span class="path">Console <i>›</i> App Patches</span><span class="role a">admin</span><span class="perm">App Patches</span></div>
+<p class="lede">บทนี้สำหรับ admin ที่ต้องรับมือเหตุด้านความปลอดภัยที่กระทบหลาย app พร้อมกัน เช่น มีประกาศช่องโหว่ใน library ที่หลาย app ใช้ คุณเล่าเหตุการณ์และบอกว่าต้องหาอะไร AI ของ store อ่าน code ของทุก app ที่เผยแพร่แล้วและรายงานว่า app ไหนโดน จากนั้นคุณเลือกทีละ app ว่าจะทำอะไร store เป็นผู้ทำตามที่เลือก และส่ง email ถึงเจ้าของ app เสมอ</p>
+<div class="flow">
+  <div class="fs"><b>1. เล่าเหตุการณ์</b><br>New incident</div><span class="ar">→</span>
+  <div class="fs"><b>2. AI scan</b><br>ทุก app ที่เลือก</div><span class="ar">→</span>
+  <div class="fs"><b>3. อ่านรายงาน</b><br>app ที่โดน</div><span class="ar">→</span>
+  <div class="fs"><b>4. เลือก action</b><br>ราย app แล้ว Apply</div>
+</div>
+<div class="note"><b>AI แค่จัดกลุ่ม ไม่แก้ code</b><p>AI ตอบได้เพียงว่า app โดนหรือไม่โดน และระดับความรุนแรง ไม่แก้ code ของ app การ unpublish หรือแจ้งให้ update ทำโดย store หลังคุณกด Apply เท่านั้น ค่า AI ของการ scan ใช้ credits ของ store</p></div>
+
+<h2 id="app-patches-list">หน้ารายการ</h2>
+<figure class="shot"><img width="1280" height="560" src="img/app-patches/list-01.webp" alt="หน้า App Patches เมนู App Patches ทางซ้ายถูกกรอบหมายเลข 1 ปุ่ม Open the current incident ถูกกรอบหมายเลข 2 และกล่อง Recent runs ที่มี run สถานะ awaiting approval ถูกกรอบหมายเลข 3" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>App Patches</b> ในเมนู Admin ตัวเลขข้างเมนูคือจำนวน run ที่ยังเปิดอยู่</li>
+  <li><span class="n">2</span> <b>ปุ่มเริ่มหรือเปิดงาน</b> run ทำได้ทีละหนึ่ง ถ้ามี run ที่ยังไม่จบ ปุ่มคือ <span class="ui">Open the current incident →</span> ถ้าไม่มี ปุ่มคือ <span class="ui">+ New incident</span></li>
+  <li><span class="n">3</span> <b><span class="ui">Recent runs</span></b> run ล่าสุด 12 รายการ แต่ละแถวบอกวันที่ ผู้เริ่ม จำนวน app ที่โดน สัดส่วนที่ action แล้ว เวลา scan และ credits ที่ใช้ กด <span class="ui">Open</span> เพื่อเปิดรายงาน</li>
+</ol>
+<h3 id="app-patches-status">สถานะของ run</h3>
+<div class="tw"><table class="wide">
+  <thead><tr><th>สถานะ</th><th>ความหมาย</th></tr></thead>
+  <tbody>
+    <tr><td><span class="st info">scanning</span></td><td>AI กำลังอ่าน app ทีละตัว หน้า run แสดงความคืบหน้า <code>N / M</code> และรายการ app ที่ <span class="ui">scanned</span> / <span class="ui">pending</span> กด <span class="ui">Cancel scan</span> เพื่อหยุด</td></tr>
+    <tr><td><span class="st info">awaiting approval</span></td><td>scan เสร็จ รอคุณเลือก action</td></tr>
+    <tr><td><span class="st warn">paused quota</span></td><td>งบ AI ของ store หมดระหว่าง scan เพิ่มงบที่การตั้งค่า AI แล้วกด <span class="ui">Resume scan</span> หรือ action กับ app ที่พบแล้วไปก่อน</td></tr>
+    <tr><td><span class="st info">applying</span></td><td>store กำลังทำ action ที่เลือก</td></tr>
+    <tr><td><span class="st ok">done</span></td><td>ทุก app ที่โดนมีการตัดสินแล้ว</td></tr>
+    <tr><td><span class="st">cancelled</span></td><td>ยกเลิกระหว่าง scan หรือปิด run โดยไม่ action รายงานที่มียังเก็บไว้</td></tr>
+    <tr><td><span class="st bad">failed</span> / <span class="st bad">timed out</span></td><td>scan ทำงานไม่สำเร็จหรือเกินเวลา เริ่ม incident ใหม่</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="app-patches-new">เริ่ม incident ใหม่</h2>
+<ol class="steps">
+  <li><b>กด <span class="ui">+ New incident</span></b> (แสดงเมื่อไม่มี run ที่เปิดอยู่)
+    <figure class="shot"><img width="950" height="388" src="img/app-patches/list-02.webp" alt="หน้า App Patches ปุ่ม + New incident ถูกกรอบหมายเลข 1 และ run ใน Recent runs สถานะ done ถูกกรอบหมายเลข 2" loading="lazy"><figcaption><span class="n">1</span> ปุ่ม + New incident</figcaption></figure></li>
+  <li><b>กรอกฟอร์ม <span class="ui">New incident</span></b>
+    <figure class="shot"><img width="963" height="638" src="img/app-patches/new-01-form.webp" alt="ฟอร์ม New incident ช่อง Incident background ถูกกรอบหมายเลข 1 ช่อง What to look for ถูกกรอบหมายเลข 2 ตัวเลือก Apps to scan (9/9) ถูกกรอบหมายเลข 3 ช่อง AI model ถูกกรอบหมายเลข 4 และปุ่ม Start scan ถูกกรอบหมายเลข 5" loading="lazy"></figure>
+    <ol class="callouts">
+      <li><span class="n">1</span> <b><span class="ui">Incident background</span></b> เกิดอะไรขึ้น เช่น library ไหน version ไหนมีช่องโหว่</li>
+      <li><span class="n">2</span> <b><span class="ui">What to look for</span></b> app แบบไหนถือว่าโดน เช่น ใช้ library นั้น หรือเรียกฟังก์ชันที่มีปัญหา</li>
+      <li><span class="n">3</span> <b><span class="ui">Apps to scan</span></b> ค่าเริ่มต้นคือ <span class="ui">Every app</span> (ทุก app ที่เผยแพร่แล้วใน team ที่คุณดูแล) กดเพื่อเลือกเฉพาะบาง app</li>
+      <li><span class="n">4</span> <b><span class="ui">AI model</span></b> แต่ละตัวเลือกแสดงค่าประมาณเป็น credits ใต้ช่องบอกจำนวน app และค่า AI โดยประมาณ และงบ AI ที่เหลือของ store</li>
+      <li><span class="n">5</span> <b><span class="ui">Start scan</span></b></li>
+    </ol>
+    ต้องกรอกทั้งสองช่องและเลือกอย่างน้อยหนึ่ง app ถ้า store ยังใช้ AI ไม่ได้ (AI ปิด ไม่มี model ที่ใช้ได้ หรืองบหมด) ฟอร์มแสดงคำเตือน ⚠ และกด <span class="ui">Start scan</span> ไม่ได้</li>
+  <li><b>รอผล</b> ระบบแสดง <span class="ui">Scan started</span> และเปิดหน้า run ที่สถานะ <span class="st info">scanning</span> ปิดหน้าแล้วกลับมาทีหลังได้ งานทำต่อเบื้องหลัง</li>
+</ol>
+
+<h2 id="app-patches-report">อ่านรายงานและเลือก action</h2>
+<figure class="shot"><img width="908" height="485" src="img/app-patches/run-01-report.webp" alt="หน้า Incident scan สถานะ awaiting approval ถูกกรอบหมายเลข 1 บรรทัดสรุป 9 scanned · 2 affected ถูกกรอบหมายเลข 2 ป้าย high ถูกกรอบหมายเลข 3 ช่อง action ของ expense-tracker ถูกกรอบหมายเลข 4 และหัวข้อ Not affected (7) ถูกกรอบหมายเลข 5" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>สถานะของ run</b></li>
+  <li><span class="n">2</span> <b>บรรทัดสรุป</b> จำนวนที่ scan, จำนวนที่โดน และที่ action แล้ว ถ้ามีมากกว่า 8 app มีช่อง <span class="ui">Search scanned apps…</span></li>
+  <li><span class="n">3</span> <b>ความรุนแรง</b> <span class="st bad">high</span>, <span class="st warn">medium</span> หรือ low พร้อมเหตุผลใต้ชื่อ app</li>
+  <li><span class="n">4</span> <b>ช่อง action</b> ของแต่ละ app ที่โดน</li>
+  <li><span class="n">5</span> <b><span class="ui">Not affected</span></b> app ที่ไม่โดน ถ้า AI ตัดสิน app ใดไม่ได้ app นั้นอยู่ในรายการ <span class="ui">Not checked</span> แยกต่างหาก ให้ตรวจเอง</li>
+</ol>
+<ol class="steps">
+  <li><b>เลือก action ของแต่ละ app</b>
+    <figure class="shot"><img width="894" height="226" src="img/app-patches/run-02-actions.webp" alt="รายการ action ที่เปิดอยู่ Flag “Need Update”, Unpublish now, Leave as-is + note และ — decide later — ถูกกรอบหมายเลข 1" loading="lazy"></figure>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Action</th><th>สิ่งที่ store ทำ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ui">Flag “Need Update”</span> (ค่าเริ่มต้น)</td><td>แจ้งเจ้าของ app ให้ update ภายในจำนวนวันที่กำหนด ถ้าเลยกำหนด store unpublish app ให้อัตโนมัติ</td></tr>
+        <tr><td><span class="ui">Unpublish now</span></td><td>ปิด app ทันที (เปิดกลับได้)</td></tr>
+        <tr><td><span class="ui">Leave as-is + note</span></td><td>บันทึกโน้ตไว้เท่านั้น ไม่เปลี่ยนอะไรใน store และไม่ส่ง email</td></tr>
+        <tr><td><span class="ui">— decide later —</span></td><td>ยังไม่ตัดสิน run เปิดค้างไว้ให้กลับมาทำต่อ</td></tr>
+      </tbody>
+    </table></div></li>
+  <li><b>ใส่โน้ตและกำหนดวัน</b> ถ้าเลือก <span class="ui">Leave as-is + note</span> พิมพ์โน้ตในช่องที่ขึ้นมา ถ้ามี app ที่เลือก Flag ใส่จำนวนวันในช่อง <span class="ui">Deadline (days)</span> (1–365 ค่าเริ่มต้น 14) แล้วกด <span class="ui">Apply actions</span>
+    <figure class="shot"><img width="908" height="526" src="img/app-patches/run-03-apply.webp" alt="แถว lunch-vote เลือก Leave as-is + note พร้อมโน้ตภาษาไทยถูกกรอบหมายเลข 1 ช่อง Deadline (days) ค่า 7 ถูกกรอบหมายเลข 2 และปุ่ม Apply actions ถูกกรอบหมายเลข 3" loading="lazy"><figcaption><span class="n">1</span> โน้ต <span class="n">2</span> Deadline (days) <span class="n">3</span> ปุ่ม Apply actions</figcaption></figure></li>
+  <li><b>ยืนยัน</b> หน้าต่าง <span class="ui">Apply to N app(s)?</span> สรุปจำนวนที่ unpublish, flag และ left as-is แล้วกด <span class="ui">Apply</span>
+    <figure class="shot"><img width="520" height="265" src="img/app-patches/run-04-confirm.webp" alt="หน้าต่าง Apply to 2 app(s)? สรุป 1 flagged และ 1 left as-is ปุ่ม Apply ถูกกรอบหมายเลข 4" loading="lazy"><figcaption><span class="n">4</span> ปุ่ม Apply</figcaption></figure></li>
+  <li><b>ตรวจผล</b> ระบบแสดง <span class="ui">Done — N app(s)</span> แต่ละ app มีป้าย <span class="ui">flagged</span>, <span class="ui">unpublished</span> หรือ <span class="ui">left as-is</span> เมื่อทุก app ที่โดนมีการตัดสินแล้ว run เปลี่ยนเป็น <span class="st ok">done</span>
+    <figure class="shot"><img width="902" height="367" src="img/app-patches/run-05-done.webp" alt="run สถานะ done ถูกกรอบหมายเลข 1 expense-tracker มีป้าย flagged ถูกกรอบหมายเลข 2 และ lunch-vote มีป้าย left as-is พร้อมโน้ตถูกกรอบหมายเลข 3" loading="lazy"><figcaption><span class="n">1</span> done <span class="n">2</span> flagged <span class="n">3</span> left as-is</figcaption></figure></li>
+</ol>
+
+<h3 id="app-patches-owner">สิ่งที่เจ้าของ app เห็น</h3>
+<p>เจ้าของ app ที่ถูก flag ได้ email และเห็นกล่องนี้ที่หน้า app ของตัวเองใน console จนกว่าจะส่ง version ที่แก้แล้วและได้รับอนุมัติ</p>
+<figure class="shot"><img width="932" height="109" src="img/app-patches/owner-01-banner.webp" alt="กล่องสีส้ม Update needed — a security issue affects this app. Please update it by 24 Dec 2026, or the store will automatically unpublish it. ตามด้วยเหตุผล" loading="lazy"></figure>
+
+<h2 id="app-patches-close">ปิดหรือลบ run</h2>
+<p>ใต้รายงานมีสองปุ่มสำหรับ run ที่ไม่ต้อง action</p>
+<div class="shots2">
+  <figure class="shot"><img width="520" height="232" src="img/app-patches/run-06-close.webp" alt="หน้าต่าง Close this run without acting? อธิบายว่าไม่มี app ใดถูกเปลี่ยนและรายงานยังเก็บไว้ พร้อมปุ่ม Close run" loading="lazy"><figcaption><span class="ui">Close without acting</span></figcaption></figure>
+  <figure class="shot"><img width="520" height="243" src="img/app-patches/run-07-delete.webp" alt="หน้าต่าง Delete this run? อธิบายว่า run และรายงานถูกลบถาวร พร้อมปุ่ม Delete" loading="lazy"><figcaption><span class="ui">Delete run</span></figcaption></figure>
+</div>
+<ul>
+  <li><span class="ui">Close without acting</span> (เฉพาะ run ที่ <span class="st info">awaiting approval</span>): กด <span class="ui">Close run</span> ในหน้าต่าง app ที่ยังไม่ตัดสินไม่ถูกเปลี่ยนและไม่มี email app ที่ action ไปแล้วคงเดิม รายงานยังอยู่ใน history สถานะเป็น <span class="st">cancelled</span></li>
+  <li><span class="ui">Delete run</span> (เฉพาะ run ที่ยังไม่ได้ action กับ app ใดเลย): กด <span class="ui">Delete</span> run และรายงานถูกลบถาวร run ที่เคย unpublish หรือ flag app แล้วลบไม่ได้ เพราะเป็นหลักฐานเดียวของเหตุผล</li>
+  <li><span class="ui">Cancel scan</span> ระหว่าง scan: หยุดทันที ไม่มีรายงาน และ credits ที่ใช้ไปแล้วไม่คืน</li>
+</ul>
+<p>ทุกขั้นของ App Patches (เริ่ม, apply, ปิด, ลบ) ถูกบันทึกใน <a href="#activity">Store Activity</a> แถบ <span class="ui">App patches</span></p>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#settings"><small>← ก่อนหน้า</small>Store Settings</a><a class="nx" href="#activity"><small>ถัดไป →</small>Store Activity และ Privacy</a></nav></article>

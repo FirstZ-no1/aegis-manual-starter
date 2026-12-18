@@ -1,0 +1,128 @@
+<article class="page" data-page="reference" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Reference</span></nav><h1 tabindex="-1">Limit, FAQ, Glossary</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="reference-limits">Default และ limit</h2>
+<p class="lede">ค่ามาตรฐานของ AEGIS Store ช่อง "admin ปรับได้" บอกว่า admin เปลี่ยนค่านั้นให้ทั้ง store หรือเป็นราย app ได้หรือไม่ ค่าที่ app ของคุณใช้จริงดูได้ที่ tab <span class="ui">Usage &amp; quota</span> ในหน้า app store เตือนเมื่อใช้ถึง 80%</p>
+
+<h3 id="reference-limits-apps">App และการส่ง version</h3>
+<div class="tw"><table class="wide">
+  <thead><tr><th>เรื่อง</th><th>Default / limit</th><th>admin ปรับได้</th></tr></thead>
+  <tbody>
+    <tr><td>ขนาด app ที่ส่ง</td><td>รวมไม่เกิน 40 MB, file ละไม่เกิน 10 MB (app ที่เกิน 20 MB Builder Kit ส่งเป็นหลายส่วนให้เอง)</td><td>ไม่ได้</td></tr>
+    <tr><td>Icon ของ app</td><td>แนะนำสี่เหลี่ยมจัตุรัส 512 × 512 px; เล็กกว่า 128 px หรือใหญ่กว่า 512 KB ขึ้นคำเตือน; PNG, JPG, WebP, SVG หรือ GIF</td><td>ไม่ได้</td></tr>
+    <tr><td>คำอธิบาย app บน Store</td><td>ไม่เกิน 500 ตัวอักษร</td><td>ไม่ได้</td></tr>
+    <tr><td>ชื่อ app ใน address (slug)</td><td>3–40 ตัว: a–z, 0–9 และ <code>-</code> ห้ามขึ้นต้นหรือลงท้ายด้วย <code>-</code></td><td>ไม่ได้</td></tr>
+    <tr><td>Change notes ต่อ version</td><td>เก็บได้ไม่เกิน 20,000 ตัวอักษร</td><td>ไม่ได้</td></tr>
+    <tr><td>ประวัติ version</td><td>แสดง 50 รายการล่าสุด, เก็บสำเนา code 20 version ล่าสุด</td><td>ไม่ได้</td></tr>
+    <tr><td>Team ต่อ app</td><td>ไม่เกิน 5 team</td><td>ไม่ได้</td></tr>
+    <tr><td>กลุ่มในรายชื่อผู้เปิด app</td><td>ไม่เกิน 20 กลุ่ม (รายชื่อผู้เปิดและ Testers นับแยกกัน)</td><td>ไม่ได้</td></tr>
+    <tr><td>App ร่างที่ไม่เคยส่ง</td><td>ลบอัตโนมัติเมื่อไม่มีความเคลื่อนไหว 60 วัน</td><td>ไม่ได้</td></tr>
+    <tr><td>App ที่ถูกลบ</td><td>อยู่ในถังขยะ 7 วัน admin กู้คืนได้ในช่วงนี้ แล้วลบถาวร</td><td>ไม่ได้</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="reference-limits-services">Service ที่ app ใช้</h3>
+<div class="tw"><table class="wide">
+  <thead><tr><th>เรื่อง</th><th>Default / limit</th><th>admin ปรับได้</th></tr></thead>
+  <tbody>
+    <tr><td>พื้นที่ file ต่อ app</td><td>Live 500 MB, Staging 100 MB; file ที่ผู้ใช้ upload ละไม่เกิน 10 MB</td><td>ได้ (ทั้ง store และราย app)</td></tr>
+    <tr><td>Database ต่อ app</td><td>Live 500 MB, Staging 100 MB; เขียนครั้งละไม่เกิน 1,000 แถวหรือ 1 MB; 240 ครั้งต่อนาที</td><td>ได้ (ขนาด)</td></tr>
+    <tr><td>AI ต่อ app</td><td>budget 500 credits ต่อเดือน, 30 ครั้งต่อนาที, คำตอบยาวไม่เกิน 20,000 token ต่อครั้ง; สร้างภาพได้ครั้งละไม่เกิน 4 ภาพ</td><td>ได้ (budget)</td></tr>
+    <tr><td>อ่านข้อความจากภาพ (OCR)</td><td>200 ครั้งต่อเดือน, 30 ครั้งต่อนาที, ภาพละไม่เกิน 20 MB</td><td>ได้ (ต่อเดือน)</td></tr>
+    <tr><td>Audio transcription</td><td>20 ชั่วโมง (1,200 นาที) ต่อเดือน, ครั้งละไม่เกิน 10 นาทีและ 20 MB, 10 ครั้งต่อนาที</td><td>ได้ (ต่อเดือน)</td></tr>
+    <tr><td>Email ที่ app ส่ง</td><td>1,000 ฉบับต่อเดือน, 30 ฉบับต่อนาที, ผู้รับไม่เกิน 50 ต่อฉบับ, attachment ไม่เกิน 10 file รวม 10 MB</td><td>ได้ (ต่อเดือน)</td></tr>
+    <tr><td>Server code</td><td>50,000 ครั้งต่อเดือน, 60 ครั้งต่อนาที, ครั้งละไม่เกิน 10 วินาที (scheduled job 15 วินาที), memory 128 MB, คำตอบไม่เกิน 1 MB, secret ไม่เกิน 20 ค่า, host ภายนอกไม่เกิน 20</td><td>ได้ (ต่อเดือน, ต่อนาทีสูงสุด 600)</td></tr>
+    <tr><td>Scheduled job</td><td>5 งานต่อ app (สูงสุด 20), รอบทุก 15 นาที ถึง 24 ชั่วโมง, หยุดเองเมื่อล้มเหลวติดกัน 5 ครั้ง</td><td>ได้ (จำนวนงาน)</td></tr>
+    <tr><td>Webhook</td><td>10 route ต่อ app, ข้อมูลครั้งละไม่เกิน 256 KB, 60 ครั้งต่อนาทีต่อ route, หยุดเองเมื่อล้มเหลวติดกัน 5 ครั้ง</td><td>ไม่ได้</td></tr>
+    <tr><td>Extension</td><td>10,000 ครั้งต่อเดือนต่อ app, 60 ครั้งต่อนาที, รอคำตอบ 10 วินาที (สูงสุด 20), คำตอบไม่เกิน 1 MB</td><td>ได้ (ต่อเดือน)</td></tr>
+    <tr><td>Dataset</td><td>ชุดละไม่เกิน 5,000 แถว, คำตอบจาก API ต้นทางไม่เกิน 4 MB, อ่านต้นทางใหม่ทุก 5 นาที</td><td>ไม่ได้</td></tr>
+    <tr><td>Google Workspace</td><td>Sheet / folder / calendar ที่ app เข้าถึงได้ไม่เกิน 50 รายการต่อ app; อ่านครั้งละไม่เกิน 10 MB; แต่ละคนเชื่อม file ของตัวเองเข้า app ได้ไม่เกิน 10 รายการ</td><td>ไม่ได้</td></tr>
+    <tr><td>Microsoft 365</td><td>upload file ละไม่เกิน 4 MB, download ครั้งละไม่เกิน 25 MB</td><td>ไม่ได้</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="reference-limits-assistant">AI assistant (MCP)</h3>
+<div class="tw"><table class="wide">
+  <thead><tr><th>เรื่อง</th><th>Default / limit</th><th>admin ปรับได้</th></tr></thead>
+  <tbody>
+    <tr><td>การเชื่อมหนึ่งครั้ง</td><td>30 วันนับจาก sign in</td><td>ไม่ได้</td></tr>
+    <tr><td>Ticket ของ Builder Kit / link download working copy</td><td>30 นาที / 10 นาที</td><td>ไม่ได้</td></tr>
+    <tr><td>การส่ง version โดย assistant</td><td>20 ครั้งต่อ app ต่อวัน (สูงสุด 200)</td><td>ได้</td></tr>
+    <tr><td>คำขอที่ assistant ยื่นต่อ app ต่อวัน</td><td>server code 20, AI 5, audio 5, extension 10, arsenal 10, Microsoft 365 10, ข้อมูลของ app อื่น 10, รายงานปัญหา 5</td><td>ไม่ได้</td></tr>
+    <tr><td>การเรียก action ของ app</td><td>60 ครั้งต่อนาทีต่อคน, คำตอบไม่เกิน 200,000 ตัวอักษร</td><td>ไม่ได้</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="reference-limits-store">Store</h3>
+<div class="tw"><table class="wide">
+  <thead><tr><th>เรื่อง</th><th>Default / limit</th><th>admin ปรับได้</th></tr></thead>
+  <tbody>
+    <tr><td>การ sign in ค้าง</td><td>14 วัน แล้วต้อง sign in ใหม่</td><td>ไม่ได้</td></tr>
+    <tr><td>ประวัติ Store Activity</td><td>เก็บ 730 วัน (2 ปี)</td><td>ไม่ได้</td></tr>
+    <tr><td>Builder Kit Rules</td><td>50 ข้อ, ข้อละไม่เกิน 2,000 ตัวอักษร</td><td>—</td></tr>
+    <tr><td>Scan prompt ของ store</td><td>ไม่เกิน 4,000 ตัวอักษร</td><td>—</td></tr>
+    <tr><td>รายงานปัญหา (bug report)</td><td>หัวข้อไม่เกิน 160 ตัวอักษร, เนื้อหาไม่เกิน 8,000 ตัวอักษร</td><td>ไม่ได้</td></tr>
+    <tr><td>Team ใน store</td><td>30 team (รวม team หลัก), ซ้อนลึกไม่เกิน 4 ชั้น</td><td>ไม่ได้</td></tr>
+    <tr><td>Member group</td><td>100 กลุ่ม, กลุ่มละไม่เกิน 10,000 คน, rule ไม่เกิน 10 ข้อ</td><td>ไม่ได้</td></tr>
+    <tr><td>ผู้ใช้ภายนอก (guest)</td><td>ไม่เกิน 5,000 คน</td><td>ไม่ได้</td></tr>
+    <tr><td>Admin role</td><td>ไม่เกิน 50 role</td><td>ไม่ได้</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="faq">FAQ</h2>
+<h3 id="reference-faq-user">User</h3>
+<dl class="gl">
+  <dt>Sign in ด้วย Google ได้ แต่ขึ้นหน้า <span class="ui">No access</span></dt><dd>บัญชีนี้ไม่อยู่ในรายชื่อ member ของ store (<span class="ui">You're signed in, but your account isn't a member of this store.</span>) ตรวจว่าใช้บัญชี <code>@company.co.th</code> ถ้าใช่ ให้แจ้ง admin กด <span class="ui">Sign in as someone else</span> เพื่อเปลี่ยนบัญชี (ดู<a href="#signin.signin-noaccess">เข้า store ไม่ได้</a>)</dd>
+  <dt>ผู้ใช้ภายนอกลืม password</dt><dd>ที่หน้า sign in ใช้ link ลืม password แล้วทำตาม email ที่ได้รับ (ดู<a href="#signin.signin-external">Sign in สำหรับผู้ใช้ภายนอก</a>)</dd>
+  <dt>เพื่อนเห็น app แต่ฉันไม่เห็น</dt><dd>app เปิดให้เฉพาะบางคน บาง team หรือบางกลุ่มได้ ขอให้เจ้าของ app เพิ่มชื่อคุณ</dd>
+  <dt>ไม่อยากได้ email แจ้งเตือนบางเรื่อง</dt><dd>ปิดหัวข้อนั้นที่ <a href="#account.email-prefs">My Account → Email Preferences</a> email เรื่อง sign in และ password ปิดไม่ได้</dd>
+  <dt>เชื่อม AI assistant แล้ว assistant บอกว่าไม่มีสิทธิ์</dt><dd>assistant เห็นเฉพาะสิ่งที่คุณเห็น และใช้ app ได้เฉพาะ action ที่ builder ของ app เปิดไว้ ถ้ากล่อง AI assistant ขึ้น <span class="ui">Turned off</span> admin ปิด connector อยู่ (ดู<a href="#assistant">AI assistant (MCP)</a>)</dd>
+  <dt>Console ไม่มี feature ที่เพิ่งประกาศ</dt><dd>refresh หน้าเพื่อ load version ล่าสุด</dd>
+</dl>
+
+<h3 id="reference-faq-builder">Builder</h3>
+<dl class="gl">
+  <dt>ส่งแล้ว app ยังไม่ขึ้น Store</dt><dd>version ที่ส่งไปที่ Staging (หลังผ่านการตรวจ code) ทดสอบแล้วกด Request go-live แล้วรอ admin อนุมัติ (ดู<a href="#app-page">App page</a>)</dd>
+  <dt>ส่งไม่ได้เพราะ app ใหญ่เกิน</dt><dd>รวมทุก file ต้องไม่เกิน 40 MB และ file ละไม่เกิน 10 MB ให้ AI agent ย่อภาพหรือลบ file ที่ไม่ใช้ แล้วส่งใหม่</dd>
+  <dt>การตรวจ code ไม่ผ่าน</dt><dd>email <span class="ui">Code check failures</span> และหน้า app บอกสิ่งที่ต้องแก้ ให้ AI agent แก้ตามนั้นแล้วส่ง version ใหม่ (ดู<a href="#kit-workflow">ส่ง version</a>)</dd>
+  <dt>AI ใน app ใช้ไม่ได้</dt><dd>app ต้องได้รับอนุมัติให้ใช้ AI และ budget credits ของเดือนยังเหลือ ดู tab <span class="ui">Usage &amp; quota</span> ในหน้า app</dd>
+  <dt>Scheduled job ไม่ run</dt><dd>job หยุดเองหลังล้มเหลวติดกัน 5 ครั้ง ดูสถานะและสาเหตุที่ tab <span class="ui">Server code</span> ในหน้า app</dd>
+  <dt>App ร่างหายไป</dt><dd>app ที่ไม่เคยส่งและไม่มีความเคลื่อนไหว 60 วันถูกลบอัตโนมัติ หน้า app เตือนล่วงหน้าว่าจะถูกลบในกี่วัน</dd>
+  <dt>ลบ app ไปโดยไม่ตั้งใจ</dt><dd>app ที่ถูกลบอยู่ในถังขยะ 7 วัน ให้ admin กู้คืนภายในช่วงนี้</dd>
+  <dt>AI assistant สร้าง app ให้ไม่ได้</dt><dd>assistant ต้อง run คำสั่งได้และเข้าถึง <code>appstore.company.co.th</code> ได้ (ดู<a href="#assistant.assistant-build">สร้าง app ผ่าน assistant</a>)</dd>
+</dl>
+
+<h3 id="reference-faq-admin">Admin</h3>
+<dl class="gl">
+  <dt>ไม่มีใครได้รับ email จาก store</dt><dd>ตรวจการตั้งค่าบัญชีส่ง email ใน <a href="#settings">Store Settings</a></dd>
+  <dt>อยากรับหรือเลิกรับ email แจ้งเตือนเรื่องคำขอ</dt><dd>แต่ละ admin ตั้งเองที่ <a href="#account.email-prefs">My Account → Email Preferences</a> กลุ่ม <span class="ui">Reviews &amp; requests</span> เปิดอยู่เป็นค่าเริ่มต้น</dd>
+  <dt>ไม่เห็น menu บางอย่างใน console</dt><dd>ถ้าคุณได้รับ Admin role จะเห็นเฉพาะ menu ที่ role นั้นให้ ขอ super admin ปรับ role (ดู<a href="#members">Members</a>)</dd>
+  <dt>ต้องการหยุด AI assistant ของทุกคนทันที</dt><dd>ปิด connector หรือกด Disconnect all ที่ <a href="#integrations">Integrations</a></dd>
+</dl>
+
+<h2 id="glossary">Glossary</h2>
+<dl class="gl">
+  <dt>Admin role</dt><dd>ชุดสิทธิ์ที่จำกัดว่า admin คนหนึ่งทำงานใดได้บ้าง admin ที่ไม่มี role คือ super admin ทำได้ทุกอย่าง</dd>
+  <dt>Arsenal</dt><dd>app แบบ backend ที่ app อื่นเรียกใช้ได้เมื่อได้รับอนุมัติ</dd>
+  <dt>Assistant action</dt><dd>สิ่งที่ app อนุญาตให้ AI assistant ของคนอื่นทำแทนเขา ปิดอยู่จนกว่า builder เปิด</dd>
+  <dt>Assistant connector (MCP)</dt><dd>ช่องทางเชื่อม AI assistant เช่น Claude เข้ากับ store assistant ทำงานในนามของคนที่เชื่อม</dd>
+  <dt>Builder</dt><dd>ผู้มีสิทธิ์สร้างและส่ง version ของ app รวมเจ้าของ app</dd>
+  <dt>Builder Kit</dt><dd>ชุดเครื่องมือที่ store เตรียมให้ AI agent ใช้สร้าง ตรวจ และส่ง app</dd>
+  <dt>Builder Kit Rules</dt><dd>rule ประจำ store ที่ AI agent ของ builder ทุกคนทำตาม</dd>
+  <dt>Code check</dt><dd>การตรวจ code อัตโนมัติทุกครั้งที่ส่ง version ก่อนขึ้น Staging</dd>
+  <dt>Credits</dt><dd>หน่วยนับค่าใช้ AI ใน store ใช้กับ budget ของ app และของ store</dd>
+  <dt>Dataset</dt><dd>ข้อมูลอ้างอิงแบบอ่านอย่างเดียวที่ admin ตั้งไว้ให้ app ค้นได้ เช่น รายชื่อสาขา</dd>
+  <dt>Extension</dt><dd>connection กับ service ภายนอกที่ admin ติดตั้ง แล้ว app ขอใช้ได้</dd>
+  <dt>Go-live</dt><dd>การเผยแพร่ version จาก Staging ขึ้น Store ต้องให้ admin อนุมัติ</dd>
+  <dt>Guest (ผู้ใช้ภายนอก)</dt><dd>คนนอกบริษัท ที่ admin เชิญ sign in ด้วย email + password เปิดได้เฉพาะ app ที่ได้รับ ไม่มี Console และ My Account</dd>
+  <dt>Live</dt><dd>version ที่ใช้งานจริงบน Store</dd>
+  <dt>Member group</dt><dd>กลุ่มของ member ที่ admin สร้าง (เลือกรายคนหรือตาม rule) ใช้กำหนดผู้เปิด app</dd>
+  <dt>OCR</dt><dd>การอ่านข้อความจากภาพ</dd>
+  <dt>Secret</dt><dd>ค่าลับของ app เช่น API key เขียนได้ อ่านกลับไม่ได้</dd>
+  <dt>Staging</dt><dd>environment ทดสอบ ข้อมูลแยกจาก Live</dd>
+  <dt>Super admin</dt><dd>admin ที่ไม่มี Admin role ทำได้ทุกอย่างใน console</dd>
+  <dt>Team</dt><dd>กลุ่มในโครงสร้างของ store เช่น Finance, Operations ใช้กำหนดว่าใครเห็น app ใด และแต่ละ team มีหมวดของตัวเอง</dd>
+  <dt>Testers</dt><dd>คนที่ builder เชิญให้เปิด version บน Staging</dd>
+  <dt>Webhook</dt><dd>address ให้ระบบภายนอกส่งเหตุการณ์เข้า app</dd>
+</dl>
+<p class="foot">คู่มือนี้อ้างอิง AEGIS 22.14.0 · Builder Kit 25.5.0</p>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#arsenals"><small>← ก่อนหน้า</small>Arsenals</a></nav></article>

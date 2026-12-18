@@ -1,0 +1,259 @@
+<article class="page" data-page="members" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Admin</span></nav><h1 tabindex="-1">Members</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<p class="lede">หน้า <span class="ui">Members</span> ตอบสามคำถาม: ใครเข้า store ได้บ้าง, แบ่งกลุ่มกันอย่างไร และใครเป็น admin ทุกอย่างอยู่ในห้าแท็บ: <span class="ui">Members</span>, <span class="ui">Groups</span>, <span class="ui">Teams</span>, <span class="ui">Admins</span> และ <span class="ui">Roles</span></p>
+<div class="tags"><span class="path">Console <i>›</i> Members</span><span class="role a">admin ที่มีสิทธิ์ Manage members, Manage external users หรือ Manage member groups</span><span class="role s">super admin สำหรับ Teams, Admins และ Roles</span></div>
+
+<h2 id="members-tour">ภาพรวมหน้า</h2>
+<figure class="shot"><img src="img/members/tour.webp" width="900" height="250" alt="เมนู Members ใน sidebar และแถบแท็บห้าแท็บ" loading="lazy"><figcaption><span class="n">1</span> เมนู Members ใน sidebar <span class="n">2</span> แท็บ Members, Groups, Teams, Admins และ Roles</figcaption></figure>
+<div class="tw"><table><thead><tr><th>แท็บ</th><th>ใช้ทำอะไร</th><th>ใครเปิดได้</th></tr></thead><tbody>
+<tr><td><span class="ui">Members</span></td><td>รายชื่อคนที่ sign in เข้า store ได้ ทั้งที่เพิ่มเอง ที่มาจาก data source และ external users</td><td>Manage members / Manage external users</td></tr>
+<tr><td><span class="ui">Groups</span></td><td>Member groups สำหรับให้สิทธิ์เปิด app และเป็น testers</td><td>Manage member groups</td></tr>
+<tr><td><span class="ui">Teams</span></td><td>โครงสร้าง team แบบต้นไม้ และ app ไหนอยู่ team ไหน</td><td>super admin (ดู member ได้ถ้ามี Manage members)</td></tr>
+<tr><td><span class="ui">Admins</span></td><td>รายชื่อ admin และสรุปว่าใครทำอะไรได้</td><td>super admin</td></tr>
+<tr><td><span class="ui">Roles</span></td><td>Admin roles ที่จำกัดสิทธิ์ของ admin</td><td>super admin</td></tr>
+</tbody></table></div>
+<div class="note tip"><b>เห็นแท็บไม่ครบ?</b> console ซ่อนแท็บที่ role ของคุณไม่มีสิทธิ์ และเปิดหน้ามาที่แท็บแรกที่คุณใช้ได้ ถ้าต้องใช้แท็บอื่น ให้ super admin เพิ่มสิทธิ์ใน role</div>
+
+<h2 id="members-concepts">แนวคิดหลัก: roster, team, group และ admin</h2>
+<div class="flow"><div class="fs"><b>Roster</b><br>คนที่ sign in ได้</div><span class="ar">→</span><div class="fs"><b>Team</b><br>เลนที่คนและ app อยู่</div><span class="ar">→</span><div class="fs"><b>Group</b><br>ชุดคนสำหรับให้สิทธิ์ app</div><span class="ar">→</span><div class="fs"><b>App access</b><br>ใครเปิด app ได้</div></div>
+<ul>
+<li><b>Roster (รายชื่อสมาชิก)</b> คือประตูแรก คนที่ไม่อยู่ใน roster sign in ไม่ได้ ไม่ว่าจะถูกใส่ชื่อไว้ใน app หรือ group ใดก็ตาม admin ทุกคนอยู่ใน roster โดยอัตโนมัติ</li>
+<li><b>Team</b> คือเลนภายใน store มี categories และหน้าร้านของตัวเอง team ซ้อนกันได้สูงสุด 4 ชั้น team บนสุดคือ <span class="ui">Global</span> ซึ่งรวมทุกคน</li>
+<li><b>Member group</b> คือชุดรายชื่อที่ตั้งชื่อไว้ ใช้ใส่ใน "ใครเห็น app นี้" และ testers ได้ทีเดียว คนเข้า-ออก group แล้วสิทธิ์ใน app ตามไปเอง</li>
+<li><b>Admin</b> คือคนดูแล store ถ้าไม่มี role เลยคือ super admin ทำได้ทุกอย่าง ถ้ามี role จะทำได้เฉพาะที่ role อนุญาต</li>
+</ul>
+
+<h3 id="members-tree">Team tree: สิทธิ์ไหลอย่างไร</h3>
+<svg viewBox="0 0 640 230" role="img" aria-label="แผนภาพ team tree: Global อยู่บนสุด ใต้ลงมาคือ Finance กับ Operations, Payroll อยู่ใต้ Finance, Facilities อยู่ใต้ Operations และ Bangkok Office อยู่ใต้ Facilities" style="max-width:640px;width:100%;height:auto;font:14px system-ui">
+<g fill="none" stroke="var(--line, #ccc)" stroke-width="2"><path d="M320 46 V70 H160 V92 M320 70 H480 V92 M160 130 V160 M480 130 V160 M480 182 V196"/></g>
+<g fill="var(--card, #fff)" stroke="var(--accent, #0a6cff)" stroke-width="2"><rect x="250" y="12" width="140" height="34" rx="10"/><rect x="95" y="92" width="130" height="38" rx="10"/><rect x="415" y="92" width="130" height="38" rx="10"/><rect x="95" y="160" width="130" height="34" rx="10"/><rect x="415" y="160" width="130" height="22" rx="8"/><rect x="415" y="196" width="130" height="26" rx="8"/></g>
+<g fill="currentColor" text-anchor="middle"><text x="320" y="34">Global (ทุกคน)</text><text x="160" y="116">Finance</text><text x="480" y="116">Operations</text><text x="160" y="182">Payroll</text><text x="480" y="176">Facilities</text><text x="480" y="214">Bangkok Office</text></g>
+</svg>
+<ul>
+<li><b>สิทธิ์เปิด app วิ่งตามกิ่งทั้งขึ้นและลง</b> คนใน Finance เปิด app ของ Finance, ของ Payroll (ใต้ลงไป) และของ Global (ด้านบน) ได้ แต่ไม่เห็น app ของกิ่ง Operations</li>
+<li><b>สมาชิกของ sub-team นับเป็นสมาชิกของ team ด้านบนด้วย</b> คนใน Payroll จึงอยู่ใน Finance ด้วย</li>
+<li><b>เลนสำคัญกว่ารายชื่อ</b> ถ้า app อยู่ใน Payroll คนนอกกิ่งนั้นเปิดไม่ได้ ถึงจะมีชื่ออยู่ใน "ใครเห็น app นี้" ก็ตาม ชื่อนั้นถูกเก็บไว้แต่ไม่มีผล ถ้าอยากแชร์กว้างขึ้น ให้เพิ่ม app เข้า team อื่น หรือเพิ่มคนนั้นเข้า team</li>
+<li>คนที่ไม่ได้อยู่ team ไหนเลยจะอยู่ใน <span class="ui">Global</span> เปิดได้ทุก app ใน store (ยกเว้น external user ที่อยู่ใน Global อย่างเดียว ซึ่งเปิดได้เฉพาะ app ที่ได้รับสิทธิ์)</li>
+</ul>
+<div class="note"><b>ชื่อ "Team" และ "Global"</b> store ของคุณอาจใช้คำอื่นแทน Team (ตั้งไว้ตอนติดตั้ง store) ส่วนชื่อ Global เปลี่ยนได้ที่ปุ่ม <span class="ui">Edit</span> ของแถวนั้น</div>
+
+<h2 id="members-list">แท็บ Members: รายชื่อสมาชิก</h2>
+<p>กล่อง <span class="ui">Store membership</span> แสดงจำนวนสมาชิกทั้งหมด (<span class="ui">N total members</span>) นับคนที่อยู่หลายแหล่งเพียงครั้งเดียว</p>
+<figure class="shot"><img src="img/members/list-tour.webp" width="932" height="640" alt="กล่อง Store membership พร้อมแถบแหล่งที่มา ตัวกรอง team ช่องค้นหา และปุ่ม Import Export Add member" loading="lazy"><figcaption><span class="n">1</span> แหล่งที่มาของรายชื่อ <span class="n">2</span> กรองตาม team <span class="n">3</span> ค้นหาจาก email หรือชื่อ <span class="n">4</span> Import <span class="n">5</span> Export <span class="n">6</span> เพิ่มสมาชิก <span class="n">7</span> team ที่คนนั้นอยู่ (กรอบเส้น) <span class="n">8</span> group (พื้นสี) <span class="n">9</span> แก้ไข</figcaption></figure>
+<ol class="callouts">
+<li><b>แหล่งที่มา</b> <span class="ui">Self-managed</span> คือคนที่ admin เพิ่มเอง, <span class="ui">From connected source</span> คือคนที่ sync มาจาก Google Sheet หรือ directory group, <span class="ui">External</span> คือคนนอกบริษัท (แท็บนี้ขึ้นเมื่อ store เปิดใช้ external users)</li>
+<li><b><span class="ui">Every team</span></b> เลือก team เพื่อดูเฉพาะคนใน team นั้น</li>
+<li><b>ค้นหา</b> พิมพ์บางส่วนของ email หรือชื่อ ตัวเลขด้านข้างบอกว่าเจอกี่คน</li>
+<li><b>Import / Export</b> ดู<a href="#members-import">นำเข้าและส่งออก</a></li>
+</ol>
+<p>ชิป group ที่ได้มาจากกฎจะแสดงเป็น "ชื่อ · rule" เช่น <span class="ui">Finance team · rule</span> ส่วนคนที่อยู่ทั้งใน source และเพิ่มเองจะมีป้าย <span class="ui">also self-managed</span></p>
+
+<h3 id="members-add">เพิ่มสมาชิก</h3>
+<ol class="steps">
+<li><b>กด <span class="ui">+ Add member</span></b> มุมขวาของกล่อง
+<figure class="shot"><img src="img/members/add-01-button.webp" width="830" height="110" alt="ปุ่ม + Add member ข้างปุ่ม Import และ Export" loading="lazy"><figcaption><span class="n">1</span> ปุ่ม + Add member</figcaption></figure></li>
+<li><b>กรอก <span class="ui">Email *</span> และ <span class="ui">Display name</span></b> ใส่ <span class="ui">First name</span> / <span class="ui">Last name</span> ได้ถ้าต้องการ ถ้าไม่ใส่ชื่อเลย ระบบแสดง email แทน และ Display name ชนะชื่อ-นามสกุลเสมอ
+<figure class="shot"><img src="img/members/add-02-form.webp" width="736" height="720" alt="ฟอร์ม Add member ที่กรอก email และ Display name แล้ว" loading="lazy"><figcaption><span class="n">1</span> Email <span class="n">2</span> Display name</figcaption></figure></li>
+<li><b>กดช่อง <span class="ui">Teams</span> แล้วติ๊ก team</b> แล้วกด <span class="ui">Done</span> ถ้าติ๊ก <span class="ui">Global</span> ระบบจะเอา team อื่นออกทั้งหมด และถ้าเอา team สุดท้ายออก คนนั้นจะกลับไปอยู่ Global
+<figure class="shot"><img src="img/members/add-03-teams.webp" width="456" height="347" alt="หน้าต่างเลือก team ที่ติ๊ก Operations ไว้" loading="lazy"><figcaption><span class="n">1</span> ติ๊ก team <span class="n">2</span> Done</figcaption></figure></li>
+<li><b>กดชิปใน <span class="ui">Member groups</span></b> เพื่อใส่ group (ถ้าต้องการ) แล้วกด <span class="ui">Add member</span>
+<figure class="shot"><img src="img/members/add-04-ready.webp" width="736" height="720" alt="ฟอร์มที่เลือก team Operations และ group App pilots แล้ว" loading="lazy"><figcaption><span class="n">1</span> team ที่เลือก <span class="n">2</span> group ที่เลือก <span class="n">3</span> Add member</figcaption></figure></li>
+<li><b>ตรวจผล</b> คนใหม่ขึ้นในรายชื่อพร้อม team และ group ทันที
+<figure class="shot"><img src="img/members/add-05-done.webp" width="932" height="200" alt="แถว Mali K. ที่เพิ่งเพิ่มเข้า roster" loading="lazy"><figcaption><span class="n">1</span> สมาชิกใหม่</figcaption></figure></li>
+</ol>
+<div class="note tip"><b>เพิ่มหลายคนต่อกัน</b> ติ๊ก <span class="ui">Keep adding</span> ก่อนกด <span class="ui">Add member</span> ฟอร์มจะว่างรอคนถัดไป</div>
+<div class="note warn"><b>Email ที่ใช้ไม่ได้</b> ระบบไม่รับ email แบบ plus (เช่น name+test@…) และขึ้น "That email is already a member." ถ้ามีคนนี้อยู่แล้ว</div>
+
+<h3 id="members-edit">แก้ไขสมาชิก</h3>
+<p>กด <span class="ui">Edit</span> ท้ายแถว จะเปิดฟอร์ม <span class="ui">Edit member</span> ชุดเดียวกับตอนเพิ่ม แก้ชื่อ team หรือ group แล้วกด <span class="ui">Save</span> (email แก้ไม่ได้ ถ้าผิดให้ลบแล้วเพิ่มใหม่)</p>
+<figure class="shot"><img src="img/members/edit-form.webp" width="736" height="791" alt="ฟอร์ม Edit member ของ Anong T." loading="lazy"></figure>
+<p>คนที่ sync มาจาก data source แก้ชื่อไม่ได้ (ชื่อตามแหล่งข้อมูล) แต่ปุ่ม <span class="ui">Teams</span> ท้ายแถวเปิดหน้าต่างให้กำหนด team ของคนนั้นได้ การตั้ง team แบบนี้ไม่หายเมื่อ source sync รอบถัดไป</p>
+<figure class="shot"><img src="img/members/source-teams.webp" width="736" height="484" alt="หน้าต่าง Teams ของคนที่มาจาก connected source" loading="lazy"></figure>
+
+<h3 id="members-remove">ลบสมาชิก</h3>
+<ol class="steps">
+<li><b>ติ๊กแถวที่ต้องการ</b> หรือติ๊ก <span class="ui">Select all</span> (เมื่อค้นหาอยู่จะเป็น <span class="ui">Select all matches</span>) แล้วกด <span class="ui">Delete selected (n)</span>
+<figure class="shot"><img src="img/members/remove-01-select.webp" width="932" height="260" alt="ติ๊ก Select all matches แล้วปุ่ม Delete selected (2) ขึ้น" loading="lazy"><figcaption><span class="n">1</span> เลือกทั้งหมด <span class="n">2</span> Delete selected</figcaption></figure></li>
+<li><b>อ่านหน้ายืนยันแล้วกด <span class="ui">Remove members</span></b> คนที่ถูกลบหลุดออกจาก store ทันที (เว้นแต่เป็น admin หรือยังอยู่ใน connected source)
+<figure class="shot"><img src="img/members/remove-02-confirm.webp" width="456" height="388" alt="หน้ายืนยัน Remove 2 members from the store?" loading="lazy"></figure></li>
+</ol>
+<div class="note"><b>ชื่อที่ค้างอยู่</b> คนที่ถูกลบยังมีชื่อค้างใน group, team หรือ app ได้ ชื่อนั้นไม่ให้สิทธิ์อะไร และ super admin เก็บกวาดได้ที่<a href="#members-cleanup">People who have left</a></div>
+
+<h3 id="members-import">นำเข้าและส่งออก (CSV)</h3>
+<div class="shots2">
+<figure class="shot"><img src="img/members/import.webp" width="456" height="388" alt="หน้าต่าง Import members" loading="lazy"></figure>
+<figure class="shot"><img src="img/members/export.webp" width="456" height="271" alt="หน้าต่าง Export members" loading="lazy"></figure>
+</div>
+<ul>
+<li><b><span class="ui">Import</span></b> นำเข้าครั้งเดียวจากไฟล์ CSV ที่มีคอลัมน์ email (เพิ่ม displayName, firstName, lastName ได้) เลือก <span class="ui">Mode</span> เป็น <span class="ui">Add & update</span> (เพิ่มและแก้ไข) หรือ <span class="ui">Replace all</span> (แทนที่ทั้งรายการ) กด <span class="ui">Choose CSV file</span> ดูตัวอย่างว่ามีกี่คนถูกเพิ่ม/แก้/ข้าม/ลบ แล้วกด <span class="ui">Import</span></li>
+<li><b><span class="ui">Export</span></b> ดาวน์โหลดรายชื่อ self-managed (email และชื่อ) ไม่รวมคนจาก connected source</li>
+</ul>
+
+<h3 id="members-sources">Connected data sources</h3>
+<p>บนแท็บ <span class="ui">From connected source</span> มีส่วน <span class="ui">Connected data sources</span> ใช้เชื่อมรายชื่อที่ทีมดูแลอยู่แล้ว เมื่อคนถูกเพิ่มหรือลบที่ต้นทาง store จะตามโดยอัตโนมัติ (เป็นการเชื่อมต่อสด ไม่ใช่การคัดลอกครั้งเดียว)</p>
+<figure class="shot"><img src="img/members/sources.webp" width="901" height="262" alt="การ์ด Google Sheet ที่เชื่อมอยู่ พร้อมปุ่ม Pause Edit Remove และ + Connect a data source" loading="lazy"><figcaption><span class="n">1</span> Pause หยุด sync ชั่วคราว <span class="n">2</span> Edit <span class="n">3</span> Remove <span class="n">4</span> เชื่อมแหล่งใหม่</figcaption></figure>
+<ol class="steps">
+<li><b>กด <span class="ui">+ Connect a data source</span></b> แล้วเลือกชนิด
+<figure class="shot"><img src="img/members/sources-menu.webp" width="640" height="262" alt="เมนูชนิด data source สามแบบ" loading="lazy"></figure>
+<ul><li><span class="ui">Google Sheet</span> sync จาก sheet ที่แชร์ไว้ กด <span class="ui">Load columns</span> แล้วจับคู่คอลัมน์ email และชื่อ</li>
+<li><span class="ui">Microsoft Entra group</span> sync สมาชิกจาก directory group</li>
+<li><span class="ui">Google Workspace group</span> sync สมาชิกจาก Google Group</li></ul></li>
+<li><b>กด <span class="ui">Verify</span></b> เพื่อทดลองอ่านก่อนบันทึก แล้วบันทึก</li>
+</ol>
+<p>การ์ดแต่ละใบมีป้าย <span class="ui">connected</span> หรือ <span class="ui">paused</span> เชื่อม source ได้เฉพาะ admin ที่ดูแลทั้ง store (admin ที่ role จำกัด team ทำไม่ได้)</p>
+
+<h2 id="members-external">External users (คนนอกบริษัท)</h2>
+<p>External users คือคนนอกบริษัทที่ admin เชิญเข้ามา เปิดได้เฉพาะ app ที่ได้รับสิทธิ์ สร้าง app ไม่ได้ และเป็น builder หรือ tester ไม่ได้ app จะเข้าถึงพวกเขาได้ก็ต่อเมื่อ admin เปิด external access ของ app นั้น พวกเขา sign in ด้วย email + password (อาจมีรหัส 6 หลักทาง email) ดู<a href="#signin-external">การ sign in ของ external user</a></p>
+<figure class="shot"><img src="img/members/ext-tour.webp" width="932" height="310" alt="แท็บ External พร้อมตัวกรองสถานะการเชิญและปุ่มของแต่ละแถว" loading="lazy"><figcaption><span class="n">1</span> กรองตามสถานะ <span class="n">2</span> สถานะการเชิญ <span class="n">3</span> Resend <span class="n">4</span> Copy link <span class="n">5</span> Apps</figcaption></figure>
+<ul>
+<li>ตัวกรอง <span class="ui">All</span>, <span class="ui">Not invited</span>, <span class="ui">Invited</span>, <span class="ui">Active</span> แยกคนตามสถานะ บนตัวกรอง Invited มีปุ่ม <span class="ui">Remove everyone who hasn't signed up</span></li>
+<li>ป้ายบนแถวบอกสถานะ: <span class="ui">Not invited</span>, <span class="ui">Invited</span> + วันที่ หรือ <span class="ui">Invitation expired</span></li>
+<li><span class="ui">Invite</span> / <span class="ui">Resend</span> ส่ง email เชิญ (ต้องตั้ง email ของ store ไว้), <span class="ui">Copy link</span> สร้างลิงก์เชิญให้ส่งเอง</li>
+<li>ติ๊กหลายคนแล้วกด <span class="ui">Send invitations (n)</span> เพื่อเชิญพร้อมกัน</li>
+</ul>
+
+<h3 id="members-ext-add">เพิ่ม external user</h3>
+<ol class="steps">
+<li><b>เปิดแท็บ <span class="ui">External</span> แล้วกด <span class="ui">+ Add external user</span></b></li>
+<li><b>กรอก email และชื่อ เลือก team</b> ติ๊ก <span class="ui">Send invitation now</span> ถ้าต้องการส่ง email เชิญทันที แล้วกด <span class="ui">Add member</span>
+<figure class="shot"><img src="img/members/ext-add.webp" width="736" height="660" alt="ฟอร์มเพิ่ม external user พร้อมช่อง Send invitation now" loading="lazy"><figcaption><span class="n">1</span> Add member</figcaption></figure></li>
+</ol>
+
+<h3 id="members-ext-link">ส่งลิงก์เชิญเอง</h3>
+<p>กด <span class="ui">Copy link</span> จะเปิดหน้าต่าง <span class="ui">Invitation link</span> คัดลอกลิงก์ด้วยปุ่มข้างช่อง แล้วส่งให้คนนั้นทางแชต ลิงก์ใช้ตั้ง password ได้ครั้งเดียวและหมดอายุใน 7 วัน กด <span class="ui">Done</span> เมื่อเสร็จ</p>
+<figure class="shot"><img src="img/members/ext-link.webp" width="736" height="341" alt="หน้าต่าง Invitation link พร้อมลิงก์และวันหมดอายุ" loading="lazy"></figure>
+<div class="note warn"><b>ดูแลลิงก์เหมือน password</b> ใครเปิดลิงก์ก่อนจะตั้งบัญชีนี้ได้ ส่งให้เจ้าตัวเท่านั้น</div>
+
+<h3 id="members-ext-apps">ให้ external user เปิด app</h3>
+<ol class="steps">
+<li><b>กด <span class="ui">Apps</span> ในแถวของคนนั้น</b> หน้าต่าง <span class="ui">Apps for …</span> แสดง <span class="ui">Can open now (N)</span>, <span class="ui">Set up but can't open (N)</span> และส่วน <span class="ui">Give access to more apps</span>
+<figure class="shot"><img src="img/members/ext-apps.webp" width="656" height="370" alt="หน้าต่าง Apps for kim@vendorco.com" loading="lazy"></figure></li>
+<li><b>กดช่อง <span class="ui">Apps</span> แล้วเลือก app</b> จากนั้นกด <span class="ui">Give access</span> ระบบจะเปิด external access ของ app ให้, ใส่คนนี้ใน external users ของ app และเพิ่มเข้า team ของ app ถ้ายังไม่อยู่ (staff ที่เห็น app อยู่เดิมไม่เปลี่ยน)</li>
+</ol>
+
+<h2 id="members-groups">แท็บ Groups: Member groups</h2>
+<p>Member group คือชุดรายชื่อที่ใช้ใน "ใครเห็น app นี้" และ testers group ไม่ได้ให้ใครเข้า store เอง คนต้องอยู่ใน roster ก่อนเสมอ</p>
+<figure class="shot"><img src="img/members/groups-list.webp" width="932" height="358" alt="รายการ Member groups สอง group พร้อมปุ่มของแต่ละ group" loading="lazy"><figcaption><span class="n">1</span> View members <span class="n">2</span> Edit <span class="n">3</span> Delete <span class="n">4</span> Add group</figcaption></figure>
+<h3 id="members-group-add">สร้าง group</h3>
+<ol class="steps">
+<li><b>กด <span class="ui">Add group</span></b></li>
+<li><b>เลือก <span class="ui">Who is this group for?</span></b> <span class="ui">Staff</span> หรือ <span class="ui">External users</span> (เปลี่ยนภายหลังไม่ได้)</li>
+<li><b>กรอก <span class="ui">Name</span> และ <span class="ui">Description</span></b> แล้วเลือก <span class="ui">Offered to teams</span> ถ้าอยากให้ใช้ได้เฉพาะ app ของบาง team (ว่างไว้ = ทุก team)</li>
+<li><b>ใส่ <span class="ui">Members</span></b> ค้นหาและเลือกทีละคน หรือกด <span class="ui">Add rule</span> เพื่อดึงคนจาก connected source ตามค่าคอลัมน์ เช่น department = Finance แล้วกด <span class="ui">Create group</span>
+<figure class="shot"><img src="img/members/groups-new.webp" width="976" height="704" alt="ฟอร์ม New group ที่ตั้งชื่อ Sales pilots" loading="lazy"></figure></li>
+</ol>
+<p>group ที่ใช้กฎจะแสดงจำนวนคนที่กฎจับได้ (<span class="ui">Rules currently match N people.</span>) และสมาชิกที่มาจากกฎแก้รายคนไม่ได้ ให้แก้กฎแทน</p>
+<figure class="shot"><img src="img/members/groups-rule.webp" width="976" height="904" alt="ฟอร์ม Edit Finance team ที่มีกฎ department = Finance" loading="lazy"></figure>
+<h3 id="members-group-view">ดูสมาชิกของ group</h3>
+<p>กด <span class="ui">View members</span> จะเห็นรายชื่อจริงของ group พร้อมป้าย <span class="ui">hand-picked</span>, <span class="ui">via rule</span> หรือ <span class="ui">no store access</span> (คนที่ออกจาก store ไปแล้ว)</p>
+<figure class="shot"><img src="img/members/groups-view.webp" width="736" height="490" alt="รายชื่อสมาชิก App pilots ห้าคน หนึ่งคนมีป้าย no store access" loading="lazy"></figure>
+<p>การลบ group ต้องยืนยันใน <span class="ui">Delete the group “…”?</span> และลบไม่ได้ถ้ายังมี app ใช้ group นั้นอยู่</p>
+
+<h2 id="members-teams">แท็บ Teams</h2>
+<figure class="shot"><img src="img/members/teams-list.webp" width="930" height="731" alt="รายการ team แบบต้นไม้ พร้อมปุ่ม Edit View members Edit members Delete" loading="lazy"><figcaption><span class="n">1</span> สลับเป็น App map <span class="n">2</span> Add team <span class="n">3</span> View members <span class="n">4</span> Edit members</figcaption></figure>
+<ul>
+<li>แถว <span class="ui">Global</span> มีป้าย <span class="ui">everyone on the roster</span> และ <span class="ui">built-in</span> แก้ชื่อได้ ลบไม่ได้</li>
+<li>แต่ละ team แสดง <span class="ui">N members · M by rule</span> (M คือคนที่ได้มาจากกฎ)</li>
+<li>สร้าง แก้ และลบ team ได้เฉพาะ super admin ส่วนการแก้สมาชิกทำได้ถ้ามีสิทธิ์ Manage members ใน team นั้น</li>
+</ul>
+<h3 id="members-team-add">สร้าง team</h3>
+<ol class="steps">
+<li><b>กด <span class="ui">Add team</span></b> กรอก <span class="ui">Name</span> และ <span class="ui">Description</span></li>
+<li><b>เลือก <span class="ui">Under</span></b> ว่าอยู่ใต้ team ไหน (<span class="ui">Global (top level)</span> คือชั้นบนสุด) ซ้อนได้สูงสุด 4 ชั้น แล้วกด <span class="ui">Create</span>
+<figure class="shot"><img src="img/members/teams-new.webp" width="456" height="486" alt="ฟอร์ม New team" loading="lazy"></figure></li>
+</ol>
+<h3 id="members-team-members">กำหนดสมาชิกของ team</h3>
+<p>กด <span class="ui">Edit members</span> เลือกคนที่ต้องการ (ต้องเป็นสมาชิก store อยู่แล้ว) และ/หรือกด <span class="ui">Add rule</span> เพื่อดึงคนจาก connected source แล้วกด <span class="ui">Save members</span> ระบบคำนวณกฎทันที</p>
+<figure class="shot"><img src="img/members/teams-members.webp" width="736" height="563" alt="หน้าต่าง Members of Finance พร้อมคนที่เลือกเองและกฎ department" loading="lazy"></figure>
+<h3 id="members-appmap">App map: app ไหนอยู่ team ไหน</h3>
+<p>กด <span class="ui">App map</span> เพื่อดูทุก team กับ app ในนั้น (<span class="ui">N apps · M sub-teams</span>) กดชื่อ team เพื่อพับ กดชื่อ app เพื่อเปลี่ยน team ของ app นั้น</p>
+<figure class="shot"><img src="img/members/teams-appmap.webp" width="930" height="640" alt="มุมมอง App map แสดง app ใต้แต่ละ team" loading="lazy"></figure>
+<ol class="steps">
+<li><b>กดชื่อ app</b> หน้าต่าง <span class="ui">Teams for “…”</span> เปิดขึ้น</li>
+<li><b>ติ๊ก team</b> อย่างน้อย 1 สูงสุด 5 team (ติ๊ก team แม่จะครอบ sub-team ให้) แล้วกด <span class="ui">Apply</span> category ที่ team ใหม่ไม่มีจะหลุดออก
+<figure class="shot"><img src="img/members/teams-appmap-app.webp" width="456" height="401" alt="หน้าต่าง Teams for Expense Tracker" loading="lazy"></figure></li>
+</ol>
+<p>ลบ team ด้วยปุ่ม <span class="ui">Delete</span> แล้วกด <span class="ui">Delete team</span> ลบไม่ได้ถ้ายังมี app, sub-team, role หรือ category อ้างถึง</p>
+
+<h2 id="members-admins">แท็บ Admins</h2>
+<figure class="shot"><img src="img/members/admins.webp" width="932" height="516" alt="กล่อง Admin emails และ Who can do what" loading="lazy"></figure>
+<ol class="steps">
+<li><b>ค้นหาเพื่อนร่วมงานในช่อง <span class="ui">Search a colleague or type an email…</span></b> แล้วเลือก</li>
+<li><b>กด <span class="ui">Save admins</span></b> ระบบเพิ่มคนนั้นเข้า roster ให้ด้วย ถ้ายังไม่อยู่</li>
+</ol>
+<p>กล่อง <span class="ui">Who can do what</span> สรุปว่า admin แต่ละคนถือ role อะไร คนที่ไม่มี role แสดง <span class="ui">Super admin — full access</span> ถ้ามี admin ที่ไม่ได้อยู่ใน roster ใดเลย จะขึ้นกล่อง <span class="ui">Admins who are not members</span> พร้อมปุ่ม <span class="ui">Remove as admin</span></p>
+<figure class="shot"><img src="img/members/admins-who.webp" width="932" height="289" alt="กล่อง Who can do what หลังกำหนด role ให้ kasidid" loading="lazy"></figure>
+<div class="note"><b>Email แจ้งเตือนของ admin</b> แต่ละคนเลือกเองว่าจะรับ email แบบไหนที่ <a href="#email-prefs">Email Preferences</a> ใน My Account</div>
+<div class="note warn"><b>ต้องเหลือ super admin อย่างน้อย 1 คน</b> ระบบไม่ยอมบันทึกถ้าการเปลี่ยนแปลงทำให้ไม่มี admin ที่ไม่มี role เหลือเลย</div>
+
+<h2 id="members-roles">แท็บ Roles: Admin roles</h2>
+<p>Role ใช้จำกัด admin ไม่ใช่ให้สิทธิ์เพิ่ม admin ที่ถือ role ทำได้เฉพาะสิทธิ์ที่รวมกันจากทุก role ที่ถือ คนที่ไม่มี role คือ super admin สร้าง แก้ และกำหนด role ได้เฉพาะ super admin</p>
+<h3 id="members-role-add">สร้าง role</h3>
+<ol class="steps">
+<li><b>กด <span class="ui">Add role</span></b> กรอก <span class="ui">Name</span> และ <span class="ui">Description</span></li>
+<li><b>เลือก <span class="ui">Teams</span></b> ว่าสิทธิ์ราย app ของ role นี้ใช้ใน team ไหน ติ๊ก team แม่ครอบทุก sub-team ไม่ติ๊กเลย = <span class="ui">Every team</span>
+<figure class="shot"><img src="img/members/roles-teams.webp" width="456" height="347" alt="หน้าต่างเลือก team ของ role" loading="lazy"></figure></li>
+<li><b>ติ๊ก <span class="ui">Permissions</span></b> ที่ต้องการ สิทธิ์ที่ใช้กับ app รายตัวจะมีป้าย <span class="ui">every team</span> หรือ <span class="ui">Teams: …</span> บอกขอบเขต แล้วกด <span class="ui">Save role</span> (กดได้เมื่อมีชื่อและสิทธิ์อย่างน้อย 1 ข้อ)
+<figure class="shot"><img src="img/members/roles-new.webp" width="736" height="820" alt="ฟอร์ม New role ชื่อ Finance reviewer ที่ติ๊ก Approve apps to go live และ Approve AI access" loading="lazy"></figure></li>
+</ol>
+<h3 id="members-role-assign">กำหนด role ให้ admin</h3>
+<ol class="steps">
+<li><b>กด <span class="ui">Assign admins</span></b> ในแถวของ role</li>
+<li><b>ค้นหา admin</b> ในช่อง <span class="ui">Search a store admin…</span> แล้วกด <span class="ui">Save</span>
+<figure class="shot"><img src="img/members/roles-assign.webp" width="736" height="273" alt="หน้าต่าง Who holds Finance reviewer" loading="lazy"></figure></li>
+</ol>
+<figure class="shot"><img src="img/members/roles-list.webp" width="932" height="295" alt="แถว role Finance reviewer: 3 permissions, held by kasidid, teams Finance" loading="lazy"></figure>
+<p>ลบ role ต้องพิมพ์ Delete เพื่อยืนยัน และลบไม่ได้ถ้ายังมีคนถือ ถ้ามี role ที่ค้างกับคนที่ไม่ใช่ admin แล้ว จะมีปุ่ม <span class="ui">Remove leftover assignments</span></p>
+<h3 id="members-permissions">รายการสิทธิ์</h3>
+<div class="tw"><table><thead><tr><th>กลุ่ม</th><th>สิทธิ์</th><th>ทำอะไรได้</th></tr></thead><tbody>
+<tr><td rowspan="5">Reviews &amp; requests</td><td>Approve apps to go live</td><td>อนุมัติ ปฏิเสธ และ roll back การเผยแพร่ app</td></tr>
+<tr><td>Approve AI access</td><td>อนุมัติ ปฏิเสธ และถอนการใช้ AI ของ app</td></tr>
+<tr><td>Approve server code</td><td>ตรวจ server code แล้วอนุมัติ ปฏิเสธ หรือถอน</td></tr>
+<tr><td>Oversee cross-app data</td><td>ดูคำขอแชร์ข้อมูลข้าม app ทั้งหมดและถอน grant</td></tr>
+<tr><td>Handle bug reports</td><td>อ่าน dismiss และ restore รายงาน bug</td></tr>
+<tr><td rowspan="6">Apps</td><td>See store overview &amp; usage</td><td>หน้า overview การใช้งาน store และ server monitor</td></tr>
+<tr><td>Change an app's settings</td><td>การแสดงผล external access สวิตช์เปิดปิดบริการ schedules webhooks และ extension grants (ไม่รวม quota)</td></tr>
+<tr><td>Change an app's quotas</td><td>เพิ่มหรือลด allowance ของ app เช่น storage database AI budget backend calls</td></tr>
+<tr><td>Change an app's builders</td><td>เพิ่มหรือลบ builder ของ app</td></tr>
+<tr><td>App documentation</td><td>สร้างเอกสาร app ด้วย AI สำหรับ audit</td></tr>
+<tr><td>Delete any app</td><td>ลบ app รวมถึง app ที่ live อยู่</td></tr>
+<tr><td rowspan="3">People</td><td>Manage members</td><td>roster connected sources และการเชิญ</td></tr>
+<tr><td>Manage external users</td><td>รายชื่อ external users และการเชิญ</td></tr>
+<tr><td>Manage member groups</td><td>สร้างและแก้ member groups และกฎ</td></tr>
+<tr><td rowspan="10">Store settings</td><td>Store settings</td><td>branding time zone categories maintenance และสวิตช์การสร้าง app</td></tr>
+<tr><td>Email configuration</td><td>credential email ของ store และบริการ email ของ app</td></tr>
+<tr><td>Integrations</td><td>การตั้งค่า Google Microsoft file picker และค่าเริ่มต้นของ storage/database</td></tr>
+<tr><td>AI &amp; OCR settings</td><td>models provider keys และ OCR</td></tr>
+<tr><td>Builder kit rules</td><td>กฎของ store ที่ส่งให้ assistant ของ builder</td></tr>
+<tr><td>Scan prompts</td><td>คำสั่งเพิ่มเติมของ code review หลังทุก submit</td></tr>
+<tr><td>Data integrations</td><td>datasets อ้างอิงที่ app อ่านได้</td></tr>
+<tr><td>Extensions</td><td>ติดตั้ง ตั้งค่า และลบ extension</td></tr>
+<tr><td>Grant extension access</td><td>กำหนดว่า app ไหนใช้ extension ได้และ limit</td></tr>
+<tr><td>Grant Microsoft 365 access</td><td>อนุมัติการเชื่อม Microsoft 365 ของ app</td></tr>
+<tr><td rowspan="2">Arsenals</td><td>Manage arsenals</td><td>ดูแล arsenal</td></tr>
+<tr><td>Grant arsenal access</td><td>อนุมัติให้ app เรียก arsenal</td></tr>
+<tr><td rowspan="4">Watching &amp; operations</td><td>Insights</td><td>หน้า <a href="#insights">Insights</a></td></tr>
+<tr><td>Store activity</td><td>หน้า Store Activity</td></tr>
+<tr><td>App Patches</td><td>หน้า App Patches</td></tr>
+<tr><td>Privacy</td><td>หน้า Privacy</td></tr>
+</tbody></table></div>
+<div class="note"><b>สิทธิ์ที่ super admin เท่านั้นทำได้</b> แก้รายชื่อ admin, สร้าง/แก้/กำหนด role และสร้าง/แก้/ลบ team ไม่มี role ไหนให้สิทธิ์เหล่านี้ได้ เพื่อกันไม่ให้ใครยกระดับสิทธิ์ตัวเอง สิทธิ์ที่ store ไม่ได้เปิดฟีเจอร์ไว้จะติ๊กไม่ได้</div>
+
+<h2 id="members-scoped">Admin ที่ role จำกัด team</h2>
+<ul>
+<li>เห็นและแก้ได้เฉพาะคนที่อยู่ใน team ของตัวเอง แถวอื่นเป็นแบบอ่านอย่างเดียว</li>
+<li>คนที่เพิ่มใหม่ต้องเลือก team ของตัวเองอย่างน้อย 1 team (ปุ่ม Add กดได้เมื่อเลือกแล้ว)</li>
+<li>เอา team สุดท้ายของใครออกไม่ได้ เพราะคนนั้นจะไปอยู่ Global และเปิดได้ทั้ง store</li>
+<li>เชื่อม data source ไม่ได้ และ Import ได้แบบ <span class="ui">Add & update</span> เท่านั้น</li>
+</ul>
+
+<h2 id="members-cleanup">People who have left: เก็บกวาดชื่อค้าง</h2>
+<p>เมื่อมีคนออกจาก store แล้วชื่อยังค้างใน app, group หรือ team จะมีแถบ "N person who has left the store is still named on apps, groups or teams." ด้านบนแท็บ Members (super admin เท่านั้น)</p>
+<ol class="steps">
+<li><b>กด <span class="ui">Review and clean up</span></b> เปิดหน้า <span class="ui">People who have left</span></li>
+<li><b>ติ๊กคนที่ต้องการ</b> แต่ละคนบอกว่าค้างอยู่ที่ไหน (เช่น In group: App pilots) แล้วกด <span class="ui">Remove N person</span>
+<figure class="shot"><img src="img/members/cleanup.webp" width="930" height="470" alt="หน้า People who have left พร้อม former@company.co.th ที่ค้างใน group App pilots" loading="lazy"></figure></li>
+</ol>
+<div class="note"><b>สิ่งที่ระบบไม่ลบให้</b> ถ้า app จะไม่เหลือ builder เลย ระบบถามหาคนแทนก่อน และถ้ารายชื่อ "ใครเห็น app" จะว่างเปล่า ระบบปล่อยไว้ให้คุณตัดสินเอง ส่วน admin และ role มีปุ่มจัดการของตัวเองในแท็บ Admins และ Roles</div>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#insights"><small>← ก่อนหน้า</small>Insights</a><a class="nx" href="#reviews"><small>ถัดไป →</small>Review queue</a></nav></article>

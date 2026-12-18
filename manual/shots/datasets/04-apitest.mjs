@@ -1,0 +1,12 @@
+import { open, go, highlight, clear, shot, rect, around, toTop } from "../integrations/h.mjs";
+setTimeout(() => { console.log("TIMEOUT"); process.exit(2); }, 100000);
+const s = await open("picha@company.co.th", 1100); const p = s.page;
+await go(s, "/console/refdata");
+await p.locator(".rows > .row:has(.tier:text-is('products')) button:text-is('Edit')").click(); await p.waitForTimeout(1500);
+await p.click("button:text-is('Test request')"); await p.waitForTimeout(3000);
+const box = p.locator(".lbl:text-is('Lists found in the response')").locator("xpath=..");
+const btn = p.locator("button:text-is('Test request')");
+await toTop(p, btn, 80);
+await highlight(p, [{ sel: "button:text-is('Test request')", n: 1, pos: "r" }, { sel: ".chips .chip:has-text('data.items')", n: 2, pos: "r" }, { sel: "table.ver", n: 3, pos: "l" }]);
+await shot(p, "datasets/08-api-test", around([await rect(p, btn), await rect(p, box)], { l: 50, t: 16, r: 30, b: 16, minW: 900, top: 60 }));
+await s.close(); process.exit(0);

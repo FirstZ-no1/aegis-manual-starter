@@ -1,0 +1,107 @@
+<article class="page" data-page="arsenals" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Admin</span></nav><h1 tabindex="-1">Arsenals</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+<h2 id="arsenals-overview">Arsenal คืออะไร</h2>
+<div class="tags"><span class="path">Console <i>›</i> Arsenal</span><span class="role a">admin</span><span class="perm">Manage arsenals</span><span class="perm">Grant arsenal access</span></div>
+<p class="lede">arsenal คือ service หลังบ้านที่ admin สร้างขึ้นเอง ไม่มีหน้าจอให้ user เปิด แต่ละ arsenal ห่อระบบภายนอกหนึ่งระบบ (เช่น API ของผู้ให้บริการ หรือ ERP) แล้วเปิด <b>route</b> ที่มีคำอธิบายให้ app อื่นเรียกใช้ credential ของระบบภายนอกเก็บไว้ที่ arsenal ที่เดียว app ที่เรียกไม่เคยเห็น</p>
+<div class="tw"><table>
+  <thead><tr><th></th><th>App</th><th>Arsenal</th></tr></thead>
+  <tbody>
+    <tr><td>ใครสร้าง</td><td>builder</td><td>admin ที่มี permission <span class="perm">Manage arsenals</span></td></tr>
+    <tr><td>หน้าจอ</td><td>มี</td><td>ไม่มี เป็น server code อย่างเดียว</td></tr>
+    <tr><td>ใช้งานอย่างไร</td><td>user เปิดใช้</td><td>app ที่ได้รับอนุมัติเรียก route</td></tr>
+    <tr><td>go live</td><td>admin อนุมัติ</td><td>live ทันทีเมื่อผ่านการตรวจ code ไม่มีคิว review</td></tr>
+  </tbody>
+</table></div>
+<p>arsenal ใช้ server code และ AI ได้ตั้งแต่สร้าง แต่ขอใช้ข้อมูลของ app อื่นและ extension ไม่ได้ เมนู <span class="ui">Arsenal</span> แสดงเมื่อคุณสร้าง arsenal ได้หรือเมื่อ store มี arsenal อยู่แล้ว ตัวเลขข้างเมนูคือ request ที่รอตัดสิน</p>
+
+<h2 id="arsenals-list">หน้า Arsenal</h2>
+<figure class="shot"><img width="956" height="396" src="img/arsenals/01-list.webp" alt="หน้า Arsenal ปุ่ม Import arsenal ถูกกรอบหมายเลข 1 ปุ่ม Create arsenal ถูกกรอบหมายเลข 2 และ card LINE Notify line-notify ป้าย Live และ 1 request waiting พร้อม 2 routes, 1 app granted, 0 / 50,000 calls this month ถูกกรอบหมายเลข 3" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">Import arsenal</span></b> นำเข้า arsenal ที่ export จาก store อื่น</li>
+  <li><span class="n">2</span> <b><span class="ui">Create arsenal</span></b> สร้าง arsenal ใหม่</li>
+  <li><span class="n">3</span> <b>card ของ arsenal</b> ชื่อ, slug, สถานะ (<span class="ui">Live</span> หรือ <span class="ui">Nothing live yet</span>), request ที่รออยู่, จำนวน route, app ที่ได้สิทธิ์ และการเรียกเดือนนี้ กดเพื่อเปิดหน้ารายละเอียด ใช้ช่อง <span class="ui">Search arsenals…</span> ค้นหา</li>
+</ol>
+
+<h2 id="arsenals-create">สร้าง arsenal</h2>
+<div class="tags"><span class="perm">Manage arsenals</span></div>
+<ol class="steps">
+  <li><b>กด <span class="ui">Create arsenal</span></b></li>
+  <li><b>ใส่ <span class="ui">Name</span></b> ระบบเสนอ <span class="ui">Slug</span> ให้ และบอก <span class="ui">Available.</span> ถ้ายังไม่มีใครใช้ slug นั้น slug เปลี่ยนภายหลังไม่ได้ เพราะ app เรียก arsenal ด้วย slug นี้</li>
+  <li><b>กด <span class="ui">Create</span></b> ระบบแสดง <span class="ui">Arsenal created</span> และเปิดหน้ารายละเอียด
+    <figure class="shot"><img width="940" height="503" src="img/arsenals/03-create.webp" alt="หน้า Create an arsenal ช่อง Name ใส่ SMS Gateway ถูกกรอบหมายเลข 1 ช่อง Slug sms-gateway พร้อมข้อความ Available. ถูกกรอบหมายเลข 2 และปุ่ม Create ถูกกรอบหมายเลข 3" loading="lazy"></figure></li>
+  <li><b>สร้าง code</b> กด <span class="ui">Download arsenal kit</span> ใน tab Overview แล้วให้ AI coding agent สร้าง arsenal เหมือนการสร้าง app (บท <a href="#kit-start">Builder Kit</a>) เมื่อ submit แล้วผ่านการตรวจ code arsenal live ทันที คำอธิบายที่ builder เห็นเขียนโดย kit ระหว่างสร้าง</li>
+</ol>
+
+<h3 id="arsenals-import">นำเข้า arsenal จาก store อื่น</h3>
+<p>กด <span class="ui">Import arsenal</span> แล้ววาง file <code>.arsenal.json</code> ที่ได้จาก <span class="ui">Export package</span> ของ store อื่น กด <span class="ui">Import</span> code ถูกตรวจเหมือนการ submit ปกติ arsenal ใหม่เริ่มแบบปิดอยู่และยังไม่มีค่า secret ให้ใส่ secret แล้วเปิด <span class="ui">Available to apps</span> เอง</p>
+<figure class="shot"><img width="744" height="334" src="img/arsenals/02-import.webp" alt="หน้าต่าง Import an arsenal ข้อความว่า arsenal ใหม่จะปิดอยู่และค่า secret ว่าง ช่อง Drop the .arsenal.json file, or click to choose และปุ่ม Cancel กับ Import" loading="lazy"></figure>
+
+<h2 id="arsenals-detail">หน้ารายละเอียด arsenal</h2>
+<p>หัวหน้าแสดงชื่อ, slug, คำอธิบาย, ผู้สร้าง และ version ที่กำลัง run tab ที่มี: <span class="ui">Overview</span>, <span class="ui">Apps</span>, <span class="ui">Secrets</span>, <span class="ui">Usage</span>, <span class="ui">Quotas</span>, <span class="ui">Playground</span>, <span class="ui">Connections</span> (ภาพรวมว่า arsenal เชื่อมกับ app ใด) และ <span class="ui">Version history</span> บาง tab แสดงเฉพาะเมื่อ arsenal ใช้ความสามารถนั้น เช่น <span class="ui">Scheduled jobs</span> และ <span class="ui">Webhooks</span></p>
+
+<h3 id="arsenals-overview-tab">Overview</h3>
+<figure class="shot"><img width="960" height="474" src="img/arsenals/04-overview.webp" alt="tab Overview ของ LINE Notify แถบ tab ถูกกรอบหมายเลข 1 switch Available to apps ถูกกรอบหมายเลข 2 และตาราง Exposed routes มี send กับ ping ถูกกรอบหมายเลข 3" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>tab</b> ของหน้ารายละเอียด</li>
+  <li><span class="n">2</span> <b><span class="ui">Available to apps</span></b> เปิด = app ที่ได้รับอนุมัติเรียกได้ การปิดถามยืนยันใน <span class="ui">Turn off “…”?</span> บรรทัดด้านล่างแสดงการเรียกและ AI credits ที่ใช้เดือนนี้</li>
+  <li><span class="n">3</span> <b><span class="ui">Exposed routes</span></b> route ทั้งหมดที่ app เรียกได้ และคำอธิบายของแต่ละ route</li>
+</ol>
+<p>ส่วน <span class="ui">Build</span> ท้าย tab:</p>
+<figure class="shot"><img width="960" height="194" src="img/arsenals/04b-build.webp" alt="ส่วน Build ปุ่ม Download arsenal kit ถูกกรอบหมายเลข 1 Download working copy ถูกกรอบหมายเลข 2 Export package ถูกกรอบหมายเลข 3 และ Delete arsenal ถูกกรอบหมายเลข 4" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">Download arsenal kit</span></b> kit สำหรับสร้าง arsenal ด้วย AI coding agent</li>
+  <li><span class="n">2</span> <b><span class="ui">Download working copy</span></b> code version ล่าสุด เพื่อแก้ต่อ</li>
+  <li><span class="n">3</span> <b><span class="ui">Export package</span></b> file สำหรับนำไป Import ใน store อื่น</li>
+  <li><span class="n">4</span> <b><span class="ui">Delete arsenal</span></b> ย้าย arsenal ไปถังขยะ 7 วัน ระหว่างนั้น app เรียกไม่ได้และกู้คืนได้ (เหมือนการลบ app ในบท <a href="#admin-apps">จัดการ app</a>)</li>
+</ol>
+<p>ส่วน <span class="ui">Code check</span> มี switch <span class="ui">AI code review</span> เปิด/ปิดการตรวจ code ด้วย AI สำหรับ arsenal นี้ (เฉพาะ super admin)</p>
+
+<h3 id="arsenals-apps">อนุมัติ app</h3>
+<div class="tags"><span class="perm">Grant arsenal access</span></div>
+<p>builder ขอใช้ arsenal ผ่าน AI agent ของตัวเอง request แสดงใน <span class="ui">Waiting for a decision</span> พร้อมเหตุผลและผู้ขอ</p>
+<figure class="shot"><img width="940" height="647" src="img/arsenals/05-apps.webp" alt="tab Apps ส่วน Waiting for a decision มี Meeting Rooms สถานะ Pending เหตุผล Remind attendees 10 minutes before a booking ปุ่ม Approve ถูกกรอบหมายเลข 1 และ Decline ถูกกรอบหมายเลข 2 ส่วน Apps with access มี Expense Tracker สถานะ Active ปุ่ม Routes ถูกกรอบหมายเลข 3 Pause ถูกกรอบหมายเลข 4 และ Revoke ถูกกรอบหมายเลข 5" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b><span class="ui">Approve</span></b> อนุญาตทันที app เรียกได้ทุก route รวมถึง route ที่เพิ่มในอนาคต</li>
+  <li><span class="n">2</span> <b><span class="ui">Decline</span></b> ปฏิเสธพร้อมหมายเหตุถึง builder</li>
+  <li><span class="n">3</span> <b><span class="ui">Routes</span></b> จำกัดให้ app เรียกเฉพาะบาง route แล้วบันทึก</li>
+  <li><span class="n">4</span> <b><span class="ui">Pause</span></b> หยุดชั่วคราว (สถานะ <span class="ui">Paused</span>) แล้ว <span class="ui">Resume</span> ได้</li>
+  <li><span class="n">5</span> <b><span class="ui">Revoke</span></b> ถอนสิทธิ์</li>
+</ol>
+<p>หลังอนุมัติ app ย้ายไปอยู่ใน <span class="ui">Apps with access</span> แสดงจำนวนการเรียกเดือนนี้และ route ที่ได้ ช่อง <span class="ui">Offered to teams</span> เลือก team ที่เห็น arsenal นี้ (team อื่นไม่เห็นเลย)</p>
+<figure class="shot"><img width="940" height="516" src="img/arsenals/05c-apps-after.webp" alt="tab Apps หลังอนุมัติ ส่วน Apps with access มี Expense Tracker และ Meeting Rooms สถานะ Active ทั้งคู่ Meeting Rooms 0 call(s) this month · all routes" loading="lazy"></figure>
+
+<h3 id="arsenals-secrets">Secrets</h3>
+<p>builder ของ arsenal ตั้งชื่อ secret ที่ต้องใช้ (เช่น <code>LINE_TOKEN</code>) คุณใส่ค่าที่นี่แยกตาม environment: <span class="ui">Staging</span> ควรเป็น credential ของระบบทดสอบ (sandbox) ของผู้ให้บริการ <span class="ui">Production</span> เป็นของจริง ค่าที่บันทึกแล้วไม่แสดงกลับ</p>
+<figure class="shot"><img width="940" height="389" src="img/arsenals/06-secrets.webp" alt="tab Secrets ส่วน Secrets — per environment secret LINE_TOKEN มีแถว Staging และ Production สถานะ Not set ช่อง Paste value… ถูกกรอบหมายเลข 1 และปุ่ม Save ถูกกรอบหมายเลข 2" loading="lazy"></figure>
+<ol class="steps">
+  <li><b>วางค่า</b> ในช่อง <span class="ui">Paste value…</span> ของ environment</li>
+  <li><b>กด <span class="ui">Save</span></b> ในแถวเดียวกัน ทำซ้ำสำหรับอีก environment</li>
+</ol>
+
+<h3 id="arsenals-usage">Usage และ Quotas</h3>
+<p>tab <span class="ui">Usage</span> แสดงการใช้เดือนนี้ (<span class="ui">Invocations</span>, <span class="ui">AI budget</span>) พื้นที่ database และ file แยก production/staging และ <span class="ui">Calls by consumer — this month</span> ว่า app ใดเรียกกี่ครั้ง ทุก app ที่เรียกใช้เพดานเดียวกันของ arsenal</p>
+<figure class="shot"><img width="940" height="726" src="img/arsenals/07-usage.webp" alt="tab Usage ส่วน This month: Invocations 0 / 50,000 และ AI budget 0.00 / 500.00 credits ส่วน Space: Database และ File storage แยก production กับ staging และส่วน Calls by consumer: Expense Tracker 42 call(s)" loading="lazy"></figure>
+<p>tab <span class="ui">Quotas</span> (permission <span class="perm">Manage arsenals</span>) ปรับเพดาน เว้นว่าง = ค่าเริ่มต้น แล้วกด <span class="ui">Save quotas</span></p>
+<figure class="shot"><img width="940" height="874" src="img/arsenals/08-quotas.webp" alt="tab Quotas ช่อง Database (MB) 50, File storage (MB) 50, Invocations / month 50000, AI budget (credits / month) 500, Database calls per minute 240, Shortest scheduled-job interval (minutes) 15 และปุ่ม Save quotas ถูกกรอบหมายเลข 1" loading="lazy"></figure>
+<dl class="gl">
+  <dt><span class="ui">Database (MB)</span>, <span class="ui">File storage (MB)</span></dt><dd>ค่าเริ่มต้น 50 MB ใช้ร่วมกันทั้งทดสอบและ live (code ของ arsenal นับรวมใน File storage)</dd>
+  <dt><span class="ui">Invocations / month</span>, <span class="ui">AI budget (credits / month)</span></dt><dd>ค่าเริ่มต้น 50,000 ครั้งและ 500 credits นับใหม่ทุกวันที่ 1</dd>
+  <dt><span class="ui">Database calls per minute</span></dt><dd>ค่าเริ่มต้น 240 สูงสุด 2,400 ทุก app ที่เรียก arsenal ใช้ร่วมกัน</dd>
+  <dt><span class="ui">Shortest scheduled-job interval (minutes)</span></dt><dd>ค่าเริ่มต้น 15 อย่างน้อย 5 เพิ่มเฉพาะ arsenal ที่ต้องใช้จริง</dd>
+</dl>
+
+<h3 id="arsenals-playground">Playground</h3>
+<p>ทดลองเรียก route จริงใน environment ที่เลือก ใช้ secret, database และการเชื่อมต่อของ environment นั้น การ run ใน Production ทำงานจริง (เช่น ส่งข้อความจริง)</p>
+<ol class="steps">
+  <li><b>เลือก route</b> และ environment (<span class="ui">Staging</span> หรือ <span class="ui">Production</span>)</li>
+  <li><b>แก้ <span class="ui">Args (JSON)</span></b> ระบบเติมตัวอย่างตามคำอธิบายของ route</li>
+  <li><b>กด <span class="ui">Run</span></b> ผลลัพธ์และการเรียกที่ run นี้ทำแสดงด้านล่าง
+    <figure class="shot"><img width="940" height="483" src="img/arsenals/09-playground.webp" alt="tab Playground เลือก route send และ Staging ปุ่ม Run ถูกกรอบหมายเลข 1 และช่อง Args (JSON) ที่มี to และ text ถูกกรอบหมายเลข 2" loading="lazy"></figure></li>
+</ol>
+
+<h2 id="arsenals-apps-use">app ใช้ arsenal อย่างไร</h2>
+<ul>
+  <li>builder ให้ AI agent ดู arsenal ที่ store มีและ route ของแต่ละตัว แล้วขอใช้ request เข้ามาที่ tab Apps และนับในตัวเลขของเมนู Arsenal</li>
+  <li>เมื่ออนุมัติแล้ว app เรียก route ด้วย slug ของ arsenal และชื่อ route route บอกในคำอธิบายว่าเรียกจากหน้าเว็บหรือ server code ได้</li>
+  <li>การเรียกทุกครั้งนับใน <span class="ui">Invocations / month</span> ของ arsenal เมื่อปิด <span class="ui">Available to apps</span>, Pause หรือ Revoke การเรียกได้ error</li>
+</ul>
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#extensions"><small>← ก่อนหน้า</small>Extensions</a><a class="nx" href="#reference"><small>ถัดไป →</small>Limit, FAQ, Glossary</a></nav></article>

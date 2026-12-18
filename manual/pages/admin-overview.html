@@ -1,0 +1,126 @@
+<article class="page" data-page="admin-overview" hidden><nav class="crumbs" aria-label="ตำแหน่ง"><span>Admin</span></nav><h1 tabindex="-1">Admin overview</h1><details class="mtoc" hidden><summary>ในหน้านี้</summary><nav></nav></details><div class="content">
+
+<h2 id="admin-overview-menus">Menu ของ admin</h2>
+<div class="tags"><span class="path">Console</span><span class="role a">admin</span><span class="role s">super admin</span></div>
+<p class="lede">บทนี้สำหรับ admin ของ AEGIS Store: menu admin มีอะไรบ้าง ใครเห็น menu ไหน และหน้า <span class="ui">Overview</span> ที่รวมสถานะของทุก app ไว้ในหน้าเดียว</p>
+<p>เมื่อ account ของคุณเป็น admin แถบด้านซ้ายของ <span class="ui">Console</span> จะมีกลุ่ม <span class="ui">Admin</span> และ <span class="ui">Reviews</span> เพิ่มขึ้น และมีป้าย <span class="ui">ADMIN</span> ข้างชื่อของคุณที่มุมขวาบน ตัวเลขสีส้มข้าง menu คือจำนวนเรื่องที่รอคุณอยู่</p>
+<figure class="shot"><img src="img/admin-overview/nav-admin.webp" width="330" height="864" alt="แถบด้านซ้ายของ console ของ super admin กรอบ 1 ล้อมกลุ่ม Build กรอบ 2 ล้อมกลุ่ม Admin กรอบ 3 ล้อมกลุ่ม Reviews กรอบ 4 ล้อม Integrations และ Arsenal" loading="lazy">
+  <figcaption><span class="n">1</span> Build <span class="n">2</span> Admin <span class="n">3</span> Reviews <span class="n">4</span> Integrations และ Arsenal</figcaption></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>Build</b>: <span class="ui">My Apps</span> และ <span class="ui">Create App</span> เหมือน builder ทุกคน (ดู <a href="#build-start">เริ่มสร้าง app</a>) ตัวเลขข้าง My Apps คือจำนวน app ของคุณที่มีเรื่องต้องทำ</li>
+  <li><span class="n">2</span> <b>Admin</b>: งานดูแล store ทั้งหมด (ตารางด้านล่าง)</li>
+  <li><span class="n">3</span> <b>Reviews</b>: คิวคำขอที่รอ admin ตัดสิน กดหัวข้อ <span class="ui">Reviews</span> เพื่อพับหรือกาง ตัวเลขข้างหัวข้อคือผลรวมของทุกคิว</li>
+  <li><span class="n">4</span> <b>Integrations</b> และ <b>Arsenal</b>: บริการที่ store ต่อไว้ให้ app ใช้ และ arsenal (มีเมื่อ store มี arsenal อย่างน้อยหนึ่งตัว)</li>
+</ol>
+
+<h3 id="admin-overview-perms">ใครเห็น menu ไหน</h3>
+<p>Admin ที่ไม่มี role (ไม่ได้ถูกกำหนด role ใดเลย) คือ <b>super admin</b> เห็นทุก menu admin ที่ถูกกำหนด role จะเห็นเฉพาะ menu ที่ role นั้นมี permission อย่างน้อยหนึ่งข้อในคอลัมน์ขวา (ตั้ง role ได้ที่ <a href="#members">Members</a>) ถ้าเปิด link ของหน้าที่ role ไม่ครอบคลุม จะเห็นข้อความ <span class="ui">Not part of your admin role</span> และถ้า account ไม่ใช่ admin จะเห็น <span class="ui">Admins only</span></p>
+<div class="tw"><table class="wide">
+  <thead><tr><th>Menu</th><th>ใช้ทำอะไร</th><th>Permission ที่เปิด menu นี้</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#admin-overview.admin-overview-apps"><span class="ui">Overview</span></a></td><td>สถานะและการใช้ทรัพยากรของทุก app, การใช้งานรวมของ store, app ที่ถูกลบ</td><td><span class="perm">See store overview &amp; usage</span></td></tr>
+    <tr><td><a href="#insights"><span class="ui">Insights</span></a></td><td>Dashboard ว่ามีคนใช้ app มากน้อยแค่ไหน</td><td><span class="perm">Insights</span></td></tr>
+    <tr><td><a href="#admin-apps"><span class="ui">App Settings</span></a></td><td>ตั้งค่าราย app: ใครเห็น, หน้าตาบน Store, builder, quota, ประวัติ version</td><td><span class="perm">Change an app's settings</span>, <span class="perm">Change an app's quotas</span>, <span class="perm">Change an app's builders</span></td></tr>
+    <tr><td><a href="#members"><span class="ui">Members</span></a></td><td>รายชื่อ member, external user, member group, team, admin และ role</td><td><span class="perm">Manage members</span>, <span class="perm">Manage external users</span>, <span class="perm">Manage member groups</span></td></tr>
+    <tr><td><a href="#settings"><span class="ui">Store Settings</span></a></td><td>ชื่อและหน้าตาของ store, category, Featured, Builder Kit Rules, Scan Prompts, email</td><td><span class="perm">Store settings</span>, <span class="perm">Builder kit rules</span>, <span class="perm">Scan prompts</span>, <span class="perm">Email configuration</span></td></tr>
+    <tr><td><a href="#app-patches"><span class="ui">App Patches</span></a></td><td>แก้ปัญหาเดียวกันในหลาย app พร้อมกัน</td><td><span class="perm">App Patches</span></td></tr>
+    <tr><td><a href="#activity"><span class="ui">Store Activity</span></a></td><td>บันทึกว่าใครทำอะไรใน store</td><td><span class="perm">Store activity</span></td></tr>
+    <tr><td><span class="ui">Privacy</span></td><td>ข้อมูลส่วนบุคคลที่แต่ละ app ประกาศว่าเก็บ</td><td><span class="perm">Privacy</span></td></tr>
+    <tr><td><a href="#reviews"><span class="ui">App Reviews</span></a></td><td>อนุมัติหรือส่งกลับคำขอ go-live</td><td><span class="perm">Approve apps to go live</span></td></tr>
+    <tr><td><a href="#reviews"><span class="ui">Server Access</span></a></td><td>คำขอใช้ server code</td><td><span class="perm">Approve server code</span></td></tr>
+    <tr><td><a href="#reviews"><span class="ui">AI Access</span></a></td><td>คำขอใช้ AI และการถอดเสียง</td><td><span class="perm">Approve AI access</span></td></tr>
+    <tr><td><a href="#reviews"><span class="ui">Data Access</span></a></td><td>การแชร์ข้อมูลระหว่าง app แสดงเฉพาะเมื่อเคยมีคำขออย่างน้อยหนึ่งรายการ</td><td><span class="perm">Oversee cross-app data</span></td></tr>
+    <tr><td><a href="#reviews"><span class="ui">Bug Reports</span></a></td><td>ปัญหาที่ builder รายงานถึง store</td><td><span class="perm">Handle bug reports</span></td></tr>
+    <tr><td><a href="#integrations"><span class="ui">Integrations</span></a></td><td>AI, OCR, email, storage, database, Google Workspace, Microsoft 365, Extension, Data Integrations</td><td><span class="perm">Integrations</span>, <span class="perm">AI &amp; OCR settings</span>, <span class="perm">Email configuration</span>, <span class="perm">Data integrations</span>, <span class="perm">Extensions</span></td></tr>
+    <tr><td><a href="#arsenals"><span class="ui">Arsenal</span></a></td><td>Arsenal ของ store และคำขอใช้</td><td><span class="perm">Manage arsenals</span>, <span class="perm">Grant arsenal access</span></td></tr>
+  </tbody>
+</table></div>
+<div class="note tip"><b>Role ที่จำกัดเฉพาะบาง team</b><p>ถ้า role ของคุณดูแลเฉพาะบาง team, Overview, App Settings และ Insights จะแสดงเฉพาะ app ของ team เหล่านั้น</p></div>
+
+<h2 id="admin-overview-apps">Overview: tab Apps</h2>
+<div class="tags"><span class="path">Console <i>›</i> Overview</span><span class="role a">admin</span></div>
+<p class="lede">หน้าแรกของ admin ทุกเช้า: ทุก app ใน store อยู่ในตารางเดียว app ที่มีปัญหาอยู่บนสุดพร้อมเหตุผล ตัวเลขข้าง menu <span class="ui">Overview</span> คือจำนวน app ที่ต้องดูแล</p>
+<figure class="shot"><img src="img/admin-overview/ov-tour.webp" width="972" height="458" alt="ส่วนบนของหน้า Overview กรอบ 1 tab Apps และ Store usage กรอบ 2 แถวการ์ดตัวเลข กรอบ 3 ตัวเลือก team กรอบ 4 ตัวกรอง กรอบ 5 ช่องค้นหา กรอบ 6 ปุ่ม Columns กรอบ 7 ปุ่ม Export" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>Tab</b>: <span class="ui">Apps</span> (หน้านี้) และ <span class="ui">Store usage</span> (<a href="#admin-overview.admin-overview-usage">ดูด้านล่าง</a>) ถ้ามี app ที่ถูกลบและยังกู้คืนได้ จะมี tab <span class="ui">Deleted apps</span> เพิ่ม</li>
+  <li><span class="n">2</span> <b>การ์ดตัวเลขของเดือนนี้</b>: <span class="ui">Apps</span> (จำนวน app, กี่ app live, กี่ app มี backend), <span class="ui">Opens (30d)</span> (จำนวนครั้งที่เปิด app ใน 30 วัน และกี่ app มีคนใช้), <span class="ui">AI spend</span> (credits ที่ใช้ไปเทียบกับ budget ที่อนุมัติรวม), <span class="ui">Blocked</span> (app ที่ server code ถูกปิด มีเฉพาะเมื่อมีอย่างน้อย 1), <span class="ui">Storage</span> และ <span class="ui">Database</span> รวมทุก app</li>
+  <li><span class="n">3</span> <b>Team</b>: ดูเฉพาะ app ของ team หนึ่ง</li>
+  <li><span class="n">4</span> <b>ตัวกรอง</b>: เลือกกลุ่ม app ที่จะดู</li>
+  <li><span class="n">5</span> <b>ค้นหา</b> ด้วยชื่อ app, ชื่อย่อ (slug) หรือ owner</li>
+  <li><span class="n">6</span> <b><span class="ui">Columns</span></b>: เลือกคอลัมน์ที่แสดง</li>
+  <li><span class="n">7</span> <b><span class="ui">Export</span></b>: ส่งออกเป็น CSV</li>
+</ol>
+<p>ตัวเลข Storage และ Database ในหน้านี้เป็นของ <b>production</b> เท่านั้น ตัวเลขของ Staging ดูได้ในหน้า app เอง (เอาเมาส์ชี้ที่ตัวเลขในตารางก็เห็นตัวเลข staging เช่นกัน)</p>
+
+<h3 id="admin-overview-attention">App ที่ต้องดูแล</h3>
+<p>App ที่ต้องดูแลมีเครื่องหมาย <span class="ui">!</span> ข้างชื่อ และอยู่บนสุดของตาราง ใต้ชื่อมีบรรทัดบอกเหตุผล สีแดง = มีบางอย่างพังอยู่แล้ว ต้องเปิดดูเลย สีส้ม = ใกล้เต็ม quota เตรียมจัดการ สีปกติ = มีคำขอรอคุณตัดสิน</p>
+<figure class="shot"><img src="img/admin-overview/ov-attention.webp" width="960" height="557" alt="ตาราง app ในหน้า Overview กรอบ 1 เหตุผลว่ามีคำขอ AI รอ admin กรอบ 2 ป้าย pending ในคอลัมน์ AI กรอบ 3 เหตุผลสีแดงว่า webhook หยุดทำงาน กรอบ 4 ป้าย off ข้างชื่อ app กรอบ 5 ป้าย unused" loading="lazy"></figure>
+<ol class="callouts">
+  <li><span class="n">1</span> <b>เหตุผล</b> เช่น <span class="ui">an AI access request is waiting for an admin's decision</span> (มีคำขอรอ), <span class="ui">88% of its audio transcription quota used this month</span> (ใกล้เต็ม), <span class="ui">its backend is blocked</span> (server code ถูกปิด)</li>
+  <li><span class="n">2</span> <b><span class="ui">pending</span></b>: กดป้ายเพื่อไปที่คิวคำขอนั้นใน Reviews ทันที</li>
+  <li><span class="n">3</span> <b>เหตุผลสีแดง</b> เช่น webhook หรือ scheduled job หยุดหลังจากล้มเหลวหลายครั้ง เปิด app เพื่อสั่งให้ทำงานต่อ</li>
+  <li><span class="n">4</span> <b><span class="ui">off</span></b> ข้างชื่อ: app ไม่ได้เผยแพร่ใน Store (Published in store ปิดอยู่ หรือยังไม่เคย live)</li>
+  <li><span class="n">5</span> <b><span class="ui">unused</span></b>: app live แต่ไม่มีใครเปิดใน 30 วันที่ผ่านมา</li>
+</ol>
+<p>ป้ายอื่นในตาราง: <span class="ui">off</span> สีแดงในคอลัมน์ AI หรือ Audio = admin ปิดบริการนั้นของ app ไว้, <span class="ui">blocked</span> / <span class="ui">auto-blocked</span> ในคอลัมน์ Server = server code ถูกปิดโดย admin หรือโดยระบบ (กดป้ายเพื่อเปิด app) ขีด <span class="ui">—</span> = app ไม่ได้ใช้บริการนั้น</p>
+<ol class="steps">
+  <li><b>กดชื่อ app ในตาราง</b> เพื่อเปิดหน้า app (เหมือนที่ builder เห็น บวกปุ่ม <span class="ui">App Settings →</span> ของ admin ดู <a href="#admin-apps">จัดการ app</a>)</li>
+  <li><b>กดหัวคอลัมน์</b> เพื่อเรียงตามคอลัมน์นั้น กดซ้ำเพื่อสลับมากไปน้อย / น้อยไปมาก (ค่าเริ่มต้นเรียง app ที่ต้องดูแลขึ้นก่อน)</li>
+</ol>
+
+<h3 id="admin-overview-filter">กรองและเลือกคอลัมน์</h3>
+<div class="shots2">
+<figure class="shot"><img src="img/admin-overview/ov-filter.webp" width="420" height="560" alt="รายการตัวกรองที่เปิดอยู่ All, Needs attention, Unused (30d), AI, Storage, Database, Server, Scheduled, Webhooks พร้อมจำนวน app" loading="lazy">
+  <figcaption>ตัวกรอง พร้อมจำนวน app ในวงเล็บ</figcaption></figure>
+<figure class="shot"><img src="img/admin-overview/ov-columns.webp" width="524" height="560" alt="เมนู Columns แสดงคอลัมน์ทั้งหมดพร้อมช่องติ๊กและที่จับสำหรับลากเรียงลำดับ" loading="lazy">
+  <figcaption>เมนู Columns</figcaption></figure>
+</div>
+<ul>
+  <li><b>ตัวกรอง</b>: <span class="ui">All</span>, <span class="ui">Needs attention</span>, <span class="ui">Unused (30d)</span> (live แต่ไม่มีคนเปิด), <span class="ui">AI</span> (ได้รับหรือขอ AI), <span class="ui">Storage</span>, <span class="ui">Database</span>, <span class="ui">Server</span>, <span class="ui">Scheduled</span>, <span class="ui">Webhooks</span>, <span class="ui">Emails</span>, <span class="ui">OCR</span> ตัวที่ไม่มี app เลยจะไม่แสดง</li>
+  <li><b><span class="ui">Columns</span></b>: ติ๊กเพื่อแสดงหรือซ่อน ลากที่จุด ⠿ เพื่อเรียงลำดับ ค่าเริ่มต้นแสดง <span class="ui">Usage (30d)</span>, <span class="ui">AI (credits)</span>, <span class="ui">Storage</span>, <span class="ui">Database</span> คอลัมน์อื่น: <span class="ui">Server</span>, <span class="ui">Scheduled</span>, <span class="ui">Webhooks</span>, <span class="ui">Emails</span>, <span class="ui">OCR</span>, <span class="ui">Audio</span>, <span class="ui">Code check (credits)</span> (credits ที่การตรวจ code ของ app นี้ใช้เดือนนี้) และ <span class="ui">Avg per check</span> การตั้งค่าคอลัมน์จำไว้ใน browser ของคุณ</li>
+</ul>
+
+<h3 id="admin-overview-export">ส่งออกเป็น CSV</h3>
+<ol class="steps">
+  <li><b>กด <span class="ui">Export</span></b> แล้วเลือกหนึ่งในสองแบบ
+    <figure class="shot"><img src="img/admin-overview/ov-export.webp" width="560" height="260" alt="เมนู Export ที่เปิดอยู่ มีสองรายการ Apps และ AI by model" loading="lazy">
+      <figcaption>เมนู Export</figcaption></figure>
+    <ul>
+      <li><span class="ui">Apps</span>: หนึ่งแถวต่อ app ตาม filter และการค้นหาที่ใช้อยู่ มีการใช้งาน 30 วัน, credits ของ AI และของการตรวจ code, server call, storage, database, email, OCR, scheduled job, webhook และเหตุผลที่ต้องดูแล</li>
+      <li><span class="ui">AI by model</span>: credits และจำนวนครั้งที่เรียก AI ของเดือนนี้ แยกตาม app, การใช้ (App AI หรือ Code check), provider และ model</li>
+    </ul></li>
+  <li><b>ไฟล์ CSV ถูก download</b> ชื่อไฟล์มีเดือนกำกับ เปิดด้วย Excel หรือ Google Sheets ได้เลย</li>
+</ol>
+
+<h2 id="admin-overview-usage">Overview: tab Store usage</h2>
+<div class="tags"><span class="path">Console <i>›</i> Overview <i>›</i> Store usage</span><span class="role a">admin</span></div>
+<p class="lede">การใช้ทรัพยากรรวมทั้ง store ของเดือนนี้ และสถานะของบริการเบื้องหลัง หน้านี้อ่านอย่างเดียว กด <span class="ui">Refresh</span> เพื่อโหลดตัวเลขล่าสุด</p>
+<h3 id="admin-overview-services">Services</h3>
+<p>กล่อง <span class="ui">Services</span> แสดงบริการเบื้องหลังของ store (console, gateway, scheduled jobs, webhooks, scanner ฯลฯ) แต่ละตัวมีสถานะหนึ่งในสี่แบบ ถ้ามีบริการที่ต้องตั้งค่า จะมีกล่องคำเตือนสีส้มอยู่ด้านบนของ tab</p>
+<div class="tw"><table>
+  <thead><tr><th>สถานะ</th><th>ความหมาย</th></tr></thead>
+  <tbody>
+    <tr><td><span class="st ok">ok</span></td><td>ทำงานและตอบสนองปกติ</td></tr>
+    <tr><td><span class="st bad">unreachable</span></td><td>ตั้งค่าไว้แล้วแต่ไม่ตอบสนอง แจ้งทีมที่ดูแลระบบ</td></tr>
+    <tr><td><span class="st warn">needs setup</span></td><td>ต้องใช้แต่ยังไม่ได้เชื่อมต่อ</td></tr>
+    <tr><td><span class="st info">off</span></td><td>Store นี้ไม่ได้ใช้บริการนี้</td></tr>
+  </tbody>
+</table></div>
+<h3 id="admin-overview-resources">Resource usage</h3>
+<p>การใช้รวมทั้ง store: <span class="ui">AI spend (this month)</span> เป็น credits, <span class="ui">Server invocations (this month)</span>, <span class="ui">OCR calls (this month)</span>, <span class="ui">Audio transcribed (this month)</span>, <span class="ui">Storage (total)</span>, <span class="ui">Database (total)</span> และ <span class="ui">Apps</span> ตัวเลข <span class="ui">lifetime</span> คือยอดสะสมทั้งหมด ถ้ามีเพดาน จะแสดงเพดานพร้อมเปอร์เซ็นต์และแถบ <span class="ui">no cap</span> = ไม่มีเพดาน</p>
+<figure class="shot"><img src="img/admin-overview/usage-resources.webp" width="924" height="312" alt="กล่อง Resource usage แสดง AI spend เป็น credits, Server invocations, OCR calls, Audio transcribed พร้อมแถบเปอร์เซ็นต์, Storage, Database และจำนวน Apps" loading="lazy"></figure>
+<p>ตัวเลข AI ในหน้านี้นับจากบัญชีรวมของ store ส่วนการ์ด <span class="ui">AI spend</span> ใน tab Apps รวมจาก app ทีละตัว สองตัวเลขนี้จึงไม่จำเป็นต้องเท่ากัน</p>
+<h3 id="admin-overview-jobs">Webhooks และ Scheduled jobs</h3>
+<div class="shots2">
+<figure class="shot"><img src="img/admin-overview/usage-webhooks.webp" width="940" height="228" alt="กล่อง Webhooks แสดงจำนวน app ที่ใช้ จำนวน webhook และจำนวนครั้งที่ส่งเข้ามาในรอบนี้" loading="lazy">
+  <figcaption>Webhooks: ข้อมูลที่ระบบอื่นส่งเข้า app</figcaption></figure>
+<figure class="shot"><img src="img/admin-overview/usage-jobs.webp" width="940" height="257" alt="กล่อง Scheduled jobs แสดงจำนวน app ที่ใช้ จำนวน job จำนวนครั้งที่รันในรอบนี้ และจำนวนครั้งที่คาดว่าจะรันต่อวันเทียบกับที่ store รันได้" loading="lazy">
+  <figcaption>Scheduled jobs: งานที่ app ตั้งให้รันตามเวลา</figcaption></figure>
+</div>
+<p><span class="ui">expected runs a day</span> บอกว่า job ทั้งหมดจะรันกี่ครั้งต่อวัน เทียบกับจำนวนที่ store รันได้ต่อวัน ถ้าใกล้เต็ม ให้คุยกับ builder ของ app ที่ตั้ง job ถี่</p>
+
+<h2 id="admin-overview-deleted">Overview: tab Deleted apps</h2>
+<div class="tags"><span class="path">Console <i>›</i> Overview <i>›</i> Deleted apps</span><span class="role s">super admin</span><span class="role a">admin ที่มี Delete any app</span></div>
+<p>App ที่ถูกลบจะถูกเก็บไว้ 7 วัน ปิดและซ่อนจากทุกคน ระหว่างนี้กด <span class="ui">Restore</span> เพื่อกู้คืนได้ ครบ 7 วันแล้ว file, database และ code จะถูกลบถาวร tab นี้แสดงเฉพาะเมื่อมี app รอลบอยู่ ขั้นตอนลบและกู้คืนดูที่ <a href="#admin-apps.admin-apps-delete">ลบและกู้คืน app</a></p>
+
+</div><nav class="pager" aria-label="หน้าก่อนหน้าและถัดไป"><a class="pv" href="#kit-reference"><small>← ก่อนหน้า</small>Kit reference</a><a class="nx" href="#admin-apps"><small>ถัดไป →</small>จัดการ app</a></nav></article>
